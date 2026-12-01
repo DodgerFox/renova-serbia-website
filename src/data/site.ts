@@ -129,7 +129,7 @@ export const crewConditions: L[] = [
 export const jobsCopy = {
   ru: {
     title: "Работа для мастеров",
-    lead: "Ищем людей в бригаду RENOVA. Нужен чистый результат и умение держать этап, а не обещание «сделаем быстро».",
+    lead: "Ищем людей в бригаду NOVA. Нужен чистый результат и умение держать этап, а не обещание «сделаем быстро».",
     conditions: "Условия",
     openings: "Открытые места",
     apply: "Связаться",
@@ -137,7 +137,7 @@ export const jobsCopy = {
   },
   en: {
     title: "Work for trades",
-    lead: "RENOVA is hiring people for the crew. We need a clean finish and a stage you can hold, not a promise to go faster.",
+    lead: "NOVA is hiring people for the crew. We need a clean finish and a stage you can hold, not a promise to go faster.",
     conditions: "Conditions",
     openings: "Open roles",
     apply: "Get in touch",
@@ -145,7 +145,7 @@ export const jobsCopy = {
   },
   sr: {
     title: "Posao za majstore",
-    lead: "RENOVA traži ljude u ekipu. Treba čist rezultat i faza koja se drži, ne obećanje da će biti brzo.",
+    lead: "NOVA traži ljude u ekipu. Treba čist rezultat i faza koja se drži, ne obećanje da će biti brzo.",
     conditions: "Uslovi",
     openings: "Otvorena mesta",
     apply: "Kontakt",
@@ -194,7 +194,7 @@ export const ui = {
     nav: ["Работы", "Как идём", "Смета", "Результат", "Вакансии", "Вопросы", "Заявка"],
     cities: "Белград · Нови-Сад",
     h1: "Ремонт квартиры без сюрпризов в смете",
-    lead: "Бригада RENOVA закрывает объект целиком: от демонтажа до плитки и покраски. Все работы считаются за квадратный метр.",
+    lead: "Бригада NOVA закрывает объект целиком: от демонтажа до плитки и покраски. Все работы считаются за квадратный метр.",
     ctaEstimate: "Посчитать за м²",
     ctaVisit: "Вызвать на замер",
     stats: [
@@ -254,7 +254,7 @@ export const ui = {
     menuOpen: "Открыть меню",
     menuClose: "Закрыть меню",
     heroAlt: "Квартира до чистовой отделки, чистый пол у лестницы",
-    meta: "Ремонт квартир в Белграде и Нови-Саде — RENOVA",
+    meta: "Ремонт квартир в Белграде и Нови-Саде — NOVA",
     description:
       "Ремонт квартир под ключ в Белграде и Нови-Саде: электрика, сантехника, штукатурка, плитка и покраска. Цены за м², оплата 50/50 по этапам, бесплатный замер.",
   },
@@ -262,7 +262,7 @@ export const ui = {
     nav: ["Work", "Process", "Quote", "Results", "Jobs", "FAQ", "Enquiry"],
     cities: "Belgrade · Novi Sad",
     h1: "Apartment renovation with a quote you can read",
-    lead: "RENOVA takes the whole job: strip-out through tile and paint. Every trade is priced per square metre.",
+    lead: "NOVA takes the whole job: strip-out through tile and paint. Every trade is priced per square metre.",
     ctaEstimate: "Price per m²",
     ctaVisit: "Book a measure",
     stats: [
@@ -322,7 +322,7 @@ export const ui = {
     menuOpen: "Open menu",
     menuClose: "Close menu",
     heroAlt: "Apartment before finishes, clear floor by the stairs",
-    meta: "Apartment renovation in Belgrade and Novi Sad — RENOVA",
+    meta: "Apartment renovation in Belgrade and Novi Sad — NOVA",
     description:
       "Turnkey apartment renovation in Belgrade and Novi Sad. Electrics, plumbing, plaster, tile and paint, priced per m². Free site measure. Each stage is 50% before and 50% after.",
   },
@@ -330,7 +330,7 @@ export const ui = {
     nav: ["Radovi", "Tok", "Predračun", "Rezultat", "Posao", "Pitanja", "Upit"],
     cities: "Beograd · Novi Sad",
     h1: "Renoviranje stana bez iznenađenja u predračunu",
-    lead: "Ekipa RENOVA zatvara objekat od rušenja do pločica i krečenja. Svi radovi se računaju po kvadratnom metru.",
+    lead: "Ekipa NOVA zatvara objekat od rušenja do pločica i krečenja. Svi radovi se računaju po kvadratnom metru.",
     ctaEstimate: "Cena po m²",
     ctaVisit: "Zakaži merenje",
     stats: [
@@ -390,7 +390,7 @@ export const ui = {
     menuOpen: "Otvori meni",
     menuClose: "Zatvori meni",
     heroAlt: "Stan pre završnice, čist pod pored stepenica",
-    meta: "Renoviranje stanova u Beogradu i Novom Sadu — RENOVA",
+    meta: "Renoviranje stanova u Beogradu i Novom Sadu — NOVA",
     description:
       "Renoviranje stanova ključ u ruke u Beogradu i Novom Sadu: elektrika, vodovod, malter, pločice i krečenje. Cena po m², plaćanje 50/50 po fazama, merenje besplatno.",
   },

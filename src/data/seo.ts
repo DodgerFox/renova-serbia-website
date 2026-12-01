@@ -45,7 +45,7 @@ export function seoHead(lang: Lang, origin: string) {
               : "ремонт квартир Белград, ремонт Нови-Сад, санузел под ключ, плитка, штукатурка, электрик",
       },
       { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
-      { name: "author", content: "RENOVA" },
+      { name: "author", content: "NOVA" },
       { name: "geo.region", content: "RS" },
       { name: "geo.placename", content: "Belgrade, Novi Sad" },
       { property: "og:title", content: copy.meta },
@@ -58,7 +58,7 @@ export function seoHead(lang: Lang, origin: string) {
       { property: "og:image", content: image },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:site_name", content: "RENOVA" },
+      { property: "og:site_name", content: "NOVA" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: copy.meta },
       { name: "twitter:description", content: copy.description },
@@ -89,7 +89,7 @@ function jsonLd(lang: Lang, origin: string, url: string) {
     "@graph": [
       {
         "@type": "HomeAndConstructionBusiness",
-        name: "RENOVA",
+        name: "NOVA",
         url,
         image: origin ? `${origin}/og.jpg` : undefined,
         telephone: PHONE_DISPLAY,
@@ -140,7 +140,7 @@ function jsonLd(lang: Lang, origin: string, url: string) {
         employmentType: "CONTRACTOR",
         hiringOrganization: {
           "@type": "Organization",
-          name: "RENOVA",
+          name: "NOVA",
           sameAs: url,
           email: EMAIL,
           telephone: PHONE_DISPLAY,

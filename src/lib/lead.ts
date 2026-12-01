@@ -40,7 +40,7 @@ export const sendLead = createServerFn({ method: "POST" })
     if (now - (lastSent.get(key) ?? 0) < 20_000) return { ok: true as const };
 
     const text = [
-      "Заявка RENOVA",
+      "Заявка NOVA",
       `${channelLabel[data.channel]}: ${data.contact}`,
       data.comment ? `Комментарий: ${data.comment}` : "",
       data.quote ? `Смета:\n${data.quote}` : "",

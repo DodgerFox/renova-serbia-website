@@ -80,7 +80,7 @@ export function JournalArticle({ lang, slug }: { lang: Lang; slug: string }) {
       </nav>
       <h1 className="mt-4 max-w-3xl font-display text-4xl font-extrabold leading-tight sm:text-5xl">{article.title[lang]}</h1>
       <p className="mt-4 text-sm text-muted">
-        {copy.updated} {article.updated} · RENOVA
+        {copy.updated} {article.updated} · NOVA
       </p>
       <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{article.lead[lang]}</p>
       <div className="mt-8 max-w-2xl">
@@ -179,8 +179,8 @@ function Shell({ lang, tail, children }: { lang: Lang; tail: string; children: R
       <header className="border-b border-line/80">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5">
           <a href={homePath(lang)} className="flex items-center gap-2">
-            <span className="grid size-8 place-items-center rounded-full bg-ink font-display text-sm font-bold text-cream">R</span>
-            <span className="font-display text-lg font-bold tracking-tight">RENOVA</span>
+            <span className="grid size-8 place-items-center rounded-full bg-ink font-display text-sm font-bold text-cream">N</span>
+            <span className="font-display text-lg font-bold tracking-tight">NOVA</span>
           </a>
           <nav className="flex items-center gap-4 text-sm">
             <a href={articlesPath(lang)} className="font-semibold">

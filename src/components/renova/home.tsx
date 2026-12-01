@@ -63,9 +63,9 @@ export function HomePage({ lang }: { lang: Lang }) {
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5">
           <a href="#top" className="flex items-center gap-2">
             <span className="grid size-8 place-items-center rounded-full bg-ink font-display text-sm font-bold text-cream">
-              R
+              N
             </span>
-            <span className="font-display text-lg font-bold tracking-tight">RENOVA</span>
+            <span className="font-display text-lg font-bold tracking-tight">NOVA</span>
           </a>
           <nav className="hidden items-center gap-5 text-sm text-muted xl:flex">
             {copy.nav.map((label, i) => (
@@ -270,7 +270,7 @@ export function HomePage({ lang }: { lang: Lang }) {
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="font-display font-bold">RENOVA</p>
+            <p className="font-display font-bold">NOVA</p>
             <p className="text-sm text-muted">{copy.footer}</p>
           </div>
           <Contacts />
@@ -357,9 +357,9 @@ function Jobs({ lang, onContact }: { lang: Lang; onContact: (message: string) =>
 }
 
 function applyText(lang: Lang, role: string) {
-  if (lang === "en") return `Hello! I want to join the RENOVA crew. Trade: ${role}.`;
-  if (lang === "sr") return `Zdravo! Želim u ekipu RENOVA. Specijalnost: ${role}.`;
-  return `Здравствуйте! Хочу в бригаду RENOVA. Специальность: ${role}.`;
+  if (lang === "en") return `Hello! I want to join the NOVA crew. Trade: ${role}.`;
+  if (lang === "sr") return `Zdravo! Želim u ekipu NOVA. Specijalnost: ${role}.`;
+  return `Здравствуйте! Хочу в бригаду NOVA. Специальность: ${role}.`;
 }
 
 function ContactModal({
@@ -406,7 +406,7 @@ function ContactModal({
     {
       label: copy.email,
       detail: EMAIL,
-      href: `mailto:${EMAIL}?subject=${encodeURIComponent("RENOVA")}&body=${encodeURIComponent(message)}`,
+      href: `mailto:${EMAIL}?subject=${encodeURIComponent("NOVA")}&body=${encodeURIComponent(message)}`,
       icon: Mail,
     },
   ];
