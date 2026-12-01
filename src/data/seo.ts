@@ -39,10 +39,10 @@ export function seoHead(lang: Lang, origin: string) {
         name: "keywords",
         content:
           lang === "en"
-            ? "apartment renovation Belgrade, Novi Sad renovation, bathroom remodel Serbia, tile, plaster, electrician"
+            ? "NOVA, apartment renovation Belgrade, Novi Sad renovation, bathroom remodel Serbia, tile, plaster, electrician"
             : lang === "sr"
-              ? "renoviranje stanova Beograd, Novi Sad, kupatilo, pločice, malterisanje, električar"
-              : "ремонт квартир Белград, ремонт Нови-Сад, санузел под ключ, плитка, штукатурка, электрик",
+              ? "NOVA, renoviranje stanova Beograd, Novi Sad, kupatilo, pločice, malterisanje, električar"
+              : "NOVA, ремонт квартир Белград, ремонт Нови-Сад, санузел под ключ, плитка, штукатурка, электрик, смета за м²",
       },
       { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
       { name: "author", content: "NOVA" },
@@ -90,6 +90,9 @@ function jsonLd(lang: Lang, origin: string, url: string) {
       {
         "@type": "HomeAndConstructionBusiness",
         name: "NOVA",
+        alternateName: ["Nova"],
+        slogan: copy.h1,
+        brand: { "@type": "Brand", name: "NOVA" },
         url,
         image: origin ? `${origin}/og.jpg` : undefined,
         telephone: PHONE_DISPLAY,

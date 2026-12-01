@@ -256,7 +256,7 @@ export const ui = {
     heroAlt: "Квартира до чистовой отделки, чистый пол у лестницы",
     meta: "Ремонт квартир в Белграде и Нови-Саде — NOVA",
     description:
-      "Ремонт квартир под ключ в Белграде и Нови-Саде: электрика, сантехника, штукатурка, плитка и покраска. Цены за м², оплата 50/50 по этапам, бесплатный замер.",
+      "NOVA — ремонт квартир под ключ в Белграде и Нови-Саде: электрика, сантехника, штукатурка, плитка и покраска. Цена за м², оплата 50/50 по этапам, замер бесплатный.",
   },
   en: {
     nav: ["Work", "Process", "Quote", "Results", "Jobs", "FAQ", "Enquiry"],
@@ -324,7 +324,7 @@ export const ui = {
     heroAlt: "Apartment before finishes, clear floor by the stairs",
     meta: "Apartment renovation in Belgrade and Novi Sad — NOVA",
     description:
-      "Turnkey apartment renovation in Belgrade and Novi Sad. Electrics, plumbing, plaster, tile and paint, priced per m². Free site measure. Each stage is 50% before and 50% after.",
+      "NOVA does turnkey apartment renovation in Belgrade and Novi Sad. Electrics, plumbing, plaster, tile and paint, priced per m². Free site measure. Each stage is 50% before and 50% after.",
   },
   sr: {
     nav: ["Radovi", "Tok", "Predračun", "Rezultat", "Posao", "Pitanja", "Upit"],
@@ -392,6 +392,6 @@ export const ui = {
     heroAlt: "Stan pre završnice, čist pod pored stepenica",
     meta: "Renoviranje stanova u Beogradu i Novom Sadu — NOVA",
     description:
-      "Renoviranje stanova ključ u ruke u Beogradu i Novom Sadu: elektrika, vodovod, malter, pločice i krečenje. Cena po m², plaćanje 50/50 po fazama, merenje besplatno.",
+      "NOVA — renoviranje stanova ključ u ruke u Beogradu i Novom Sadu: elektrika, vodovod, malter, pločice i krečenje. Cena po m², plaćanje 50/50 po fazama, merenje besplatno.",
   },
 } as const;

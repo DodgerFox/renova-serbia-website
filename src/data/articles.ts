@@ -4468,6 +4468,15 @@ function pageHead(lang: Lang, origin: string, path: string, title: string, descr
     meta: [
       { title: fullTitle },
       { name: "description", content: description },
+      {
+        name: "keywords",
+        content:
+          lang === "en"
+            ? "NOVA, apartment renovation Belgrade, Novi Sad, bathroom, tile, plaster"
+            : lang === "sr"
+              ? "NOVA, renoviranje stanova Beograd, Novi Sad, kupatilo, pločice"
+              : "NOVA, ремонт квартир Белград, Нови-Сад, санузел, плитка, смета",
+      },
       { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
       { name: "author", content: "NOVA" },
       { property: "og:type", content: "article" },
