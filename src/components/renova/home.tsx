@@ -60,8 +60,8 @@ export function HomePage({ lang }: { lang: Lang }) {
   return (
     <div className="min-h-screen bg-paper text-ink">
       <header className="sticky top-0 z-40 border-b border-line/80 bg-paper/90 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5">
-          <a href="#top" className="flex items-center gap-2">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-3 min-[360px]:gap-3 min-[360px]:px-5">
+          <a href="#top" className="flex shrink-0 items-center gap-2">
             <span className="grid size-8 place-items-center rounded-full bg-ink font-display text-sm font-bold text-cream">
               N
             </span>
@@ -77,20 +77,20 @@ export function HomePage({ lang }: { lang: Lang }) {
               {journalCopy[lang].nav}
             </a>
           </nav>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 min-[360px]:gap-2">
             <LangSwitch lang={lang} />
             <button
               type="button"
               onClick={() => openContact()}
               aria-label={contactCopy[lang].button}
-              className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-3 text-sm font-semibold text-cream sm:px-4"
+              className="grid size-11 shrink-0 place-items-center rounded-full bg-ink text-sm font-semibold text-cream sm:inline-flex sm:w-auto sm:items-center sm:gap-2 sm:px-4"
             >
               <Phone className="size-4" aria-hidden="true" />
               <span className="hidden sm:inline">{contactCopy[lang].button}</span>
             </button>
             <button
               type="button"
-              className="grid size-11 place-items-center rounded-full border border-line xl:hidden"
+              className="grid size-11 shrink-0 place-items-center rounded-full border border-line xl:hidden"
               aria-expanded={open}
               aria-controls="site-menu"
               aria-label={open ? copy.menuClose : copy.menuOpen}
@@ -475,12 +475,12 @@ function ContactModal({
 
 function LangSwitch({ lang }: { lang: Lang }) {
   return (
-    <div className="flex h-11 items-center rounded-full border border-line p-1 text-xs font-bold" role="group" aria-label={lang === "en" ? "Language" : lang === "sr" ? "Jezik" : "Язык"}>
+    <div className="flex h-11 shrink-0 items-center rounded-full border border-line p-0.5 text-xs font-bold min-[360px]:p-1" role="group" aria-label={lang === "en" ? "Language" : lang === "sr" ? "Jezik" : "Язык"}>
       {langs.map((code) => (
         <Link
           key={code}
           to={langTo[code]}
-          className={`grid h-9 place-items-center rounded-full px-2.5 uppercase ${lang === code ? "bg-ink text-cream" : "text-muted"}`}
+          className={`grid h-9 place-items-center rounded-full px-2 uppercase min-[360px]:px-2.5 ${lang === code ? "bg-ink text-cream" : "text-muted"}`}
           aria-current={lang === code ? "page" : undefined}
         >
           {code}
