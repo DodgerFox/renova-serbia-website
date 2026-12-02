@@ -3916,7 +3916,7 @@ export const articles: Article[] = [
     updated: "2026-12-01",
     title: {
       ru: "Шумоизоляция квартиры при ремонте: стены, пол, потолок и стояки",
-      en: "Soundproofing a flat during renovation: walls, floor, ceiling and risers",
+      en: "Sound­proofing a flat during renovation: walls, floor, ceiling and risers",
       sr: "Zvučna izolacija stana tokom renoviranja: zidovi, pod, plafon i vertikale",
     },
     description: {
