@@ -41,7 +41,7 @@ export function JournalCategory({ lang, id }: { lang: Lang; id: string }) {
   const list = articlesIn(category.id);
   return (
     <Shell lang={lang} tail={`/category/${category.id}`}>
-      <p className="text-sm font-semibold uppercase tracking-widest text-copper">{copy.title}</p>
+      <p className="text-sm font-semibold uppercase tracking-widest text-copper-text">{copy.title}</p>
       <h1 className="mt-3 font-display text-4xl font-extrabold">{category.title[lang]}</h1>
       <p className="mt-4 max-w-xl text-lg text-muted">{category.text[lang]}</p>
       <CategoryNav lang={lang} current={category.id} />
@@ -145,7 +145,7 @@ function ArticleCard({ lang, slug }: { lang: Lang; slug: string }) {
   const category = categories.find((item) => item.id === article.category)!;
   return (
     <a href={articlePath(lang, slug)} className="block h-full rounded-card border border-line bg-cream p-5">
-      <p className="text-sm font-semibold text-copper">{category.title[lang]}</p>
+      <p className="text-sm font-semibold text-copper-text">{category.title[lang]}</p>
       <h2 className="mt-2 font-display text-2xl font-bold leading-tight">{article.title[lang]}</h2>
       <p className="mt-3 text-sm leading-relaxed text-muted">{article.description[lang]}</p>
       <p className="mt-4 text-sm font-semibold">{copy.read}</p>

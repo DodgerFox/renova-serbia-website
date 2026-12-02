@@ -122,7 +122,7 @@ export function HomePage({ lang }: { lang: Lang }) {
       <main id="top">
         <section className="mx-auto grid max-w-6xl gap-10 px-5 pb-16 pt-10 lg:grid-cols-12 lg:pt-16">
           <div className="min-w-0 lg:col-span-6">
-            <p className="text-sm font-semibold uppercase tracking-widest text-copper">{copy.cities}</p>
+            <p className="text-sm font-semibold uppercase tracking-widest text-copper-text">{copy.cities}</p>
             <h1 className="mt-4 max-w-full font-display text-[clamp(1.75rem,9vw,2.35rem)] font-extrabold leading-[0.95] tracking-tight text-balance sm:text-5xl lg:text-[2.65rem] xl:text-5xl">
               {copy.h1}
             </h1>
@@ -165,7 +165,7 @@ export function HomePage({ lang }: { lang: Lang }) {
             <ul className="mt-10 divide-y divide-line border-y border-line">
               {services.map((item) => (
                 <li key={item.n} className="grid gap-2 py-5 sm:grid-cols-12 sm:items-baseline">
-                  <span className="font-display text-sm font-bold text-copper sm:col-span-1">{item.n}</span>
+                  <span className="font-display text-sm font-bold text-copper-text sm:col-span-1">{item.n}</span>
                   <h3 className="font-display text-xl font-bold sm:col-span-4">{item.title[lang]}</h3>
                   <p className="text-muted sm:col-span-4">{item.text[lang]}</p>
                   <p className="font-display text-lg font-bold tabular-nums sm:col-span-3 sm:text-right">
@@ -182,7 +182,7 @@ export function HomePage({ lang }: { lang: Lang }) {
           <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((step) => (
               <li key={step.n} className="rounded-card border border-line bg-cream p-5">
-                <span className="font-display text-sm font-bold text-copper">{step.n}</span>
+                <span className="font-display text-sm font-bold text-copper-text">{step.n}</span>
                 <h3 className="mt-3 font-display text-2xl font-bold">{step.title[lang]}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{step.text[lang]}</p>
               </li>
@@ -191,7 +191,7 @@ export function HomePage({ lang }: { lang: Lang }) {
           <ul className="mt-8 grid gap-3 sm:grid-cols-2">
             {included.map((line) => (
               <li key={line.ru} className="flex items-start gap-3 text-sm">
-                <Check className="mt-0.5 size-4 shrink-0 text-copper" />
+                <Check className="mt-0.5 size-4 shrink-0 text-copper-text" />
                 {line[lang]}
               </li>
             ))}
@@ -231,7 +231,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         <section id="journal" className="mx-auto max-w-6xl px-5 py-16">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 className="max-w-md font-display text-4xl font-bold">{journalCopy[lang].title}</h2>
-            <a href={articlesPath(lang)} className="text-sm font-semibold text-copper">
+            <a href={articlesPath(lang)} className="text-sm font-semibold text-copper-text">
               {journalCopy[lang].nav}
             </a>
           </div>
@@ -240,7 +240,7 @@ export function HomePage({ lang }: { lang: Lang }) {
             {articles.slice(0, 3).map((item) => (
               <li key={item.slug}>
                 <a href={articlePath(lang, item.slug)} className="block h-full rounded-card border border-line bg-cream p-5">
-                  <p className="text-sm font-semibold text-copper">
+                  <p className="text-sm font-semibold text-copper-text">
                     {categories.find((category) => category.id === item.category)?.title[lang]}
                   </p>
                   <h3 className="mt-2 font-display text-xl font-bold leading-tight">{item.title[lang]}</h3>
@@ -257,7 +257,7 @@ export function HomePage({ lang }: { lang: Lang }) {
               <details key={item.q.ru} className="group py-4">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-bold">
                   {item.q[lang]}
-                  <span className="text-copper group-open:rotate-45">+</span>
+                  <span className="text-copper-text group-open:rotate-45">+</span>
                 </summary>
                 <p className="max-w-2xl pt-3 text-muted">{item.a[lang]}</p>
               </details>
@@ -325,7 +325,7 @@ function Jobs({ lang, onContact }: { lang: Lang; onContact: (message: string) =>
         <ul className="mt-4 grid gap-3 sm:grid-cols-2">
           {crewConditions.map((line) => (
             <li key={line.ru} className="flex items-start gap-3 text-sm">
-              <Check className="mt-0.5 size-4 shrink-0 text-copper" />
+              <Check className="mt-0.5 size-4 shrink-0 text-copper-text" />
               {line[lang]}
             </li>
           ))}
@@ -494,19 +494,19 @@ function Contacts() {
   return (
     <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold">
       <a href={`tel:+${PHONE_E164}`} className="inline-flex items-center gap-1.5">
-        <Phone className="size-4 text-copper" />
+        <Phone className="size-4 text-copper-text" />
         {PHONE_DISPLAY}
       </a>
       <a href={TELEGRAM_URL} className="inline-flex items-center gap-1.5" target="_blank" rel="noopener noreferrer">
-        <Send className="size-4 text-copper" />
+        <Send className="size-4 text-copper-text" />
         {TELEGRAM_LABEL}
       </a>
       <a href={VIBER_URL} className="inline-flex items-center gap-1.5">
-        <Phone className="size-4 text-copper" />
+        <Phone className="size-4 text-copper-text" />
         Viber
       </a>
       <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-1.5">
-        <Mail className="size-4 text-copper" />
+        <Mail className="size-4 text-copper-text" />
         {EMAIL}
       </a>
     </div>
@@ -651,10 +651,10 @@ function Estimate({ lang, onOpenQuote, onLock }: { lang: Lang; onOpenQuote: () =
                   }`}
                 >
                   <span className="flex items-center gap-2 font-semibold">
-                    <ChevronDown className={`size-4 shrink-0 text-copper transition ${open ? "rotate-180" : ""}`} />
+                    <ChevronDown className={`size-4 shrink-0 text-copper-text transition ${open ? "rotate-180" : ""}`} />
                     <span>{item.title[lang]}</span>
                   </span>
-                  <span className="text-right font-display font-bold tabular-nums text-copper">
+                  <span className="text-right font-display font-bold tabular-nums text-copper-text">
                     {item.low}–{item.high}
                   </span>
                 </button>
@@ -669,7 +669,7 @@ function Estimate({ lang, onOpenQuote, onLock }: { lang: Lang; onOpenQuote: () =
 
         <div className="mt-16 grid gap-10 lg:grid-cols-2">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-widest text-copper">{copy.estimateKicker}</p>
+            <p className="text-sm font-semibold uppercase tracking-widest text-copper-text">{copy.estimateKicker}</p>
             <h2 className="mt-3 font-display text-4xl font-bold">{copy.estimateTitle}</h2>
             <p className="mt-4 max-w-md text-muted">{copy.estimateLead}</p>
             <div className="mt-8 flex flex-wrap gap-2">
@@ -687,7 +687,7 @@ function Estimate({ lang, onOpenQuote, onLock }: { lang: Lang; onOpenQuote: () =
               ))}
             </div>
             <p className="mt-3 text-sm text-muted">{jobKinds.find((j) => j.id === kind)?.hint[lang]}</p>
-            <button type="button" onClick={onOpenQuote} className="mt-4 text-sm font-semibold text-copper">
+            <button type="button" onClick={onOpenQuote} className="mt-4 text-sm font-semibold text-copper-text">
               {copy.quoteOpen}
             </button>
             <label className="mt-8 block text-sm font-semibold" htmlFor="area">
@@ -986,7 +986,7 @@ function Request({ lang, quote }: { lang: Lang; quote: string | null }) {
                 className="h-12 w-0 min-w-0 flex-1 rounded-2xl border border-line bg-paper px-4 font-medium"
               />
             </div>
-            {invalid ? <p id="lead-contact-error" role="alert" className="text-sm text-copper">{copy.badContact}</p> : null}
+            {invalid ? <p id="lead-contact-error" role="alert" className="text-sm text-copper-text">{copy.badContact}</p> : null}
           </div>
           <label className="grid gap-1 text-sm font-semibold">
             {copy.note}
