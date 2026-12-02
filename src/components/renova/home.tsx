@@ -82,9 +82,10 @@ export function HomePage({ lang }: { lang: Lang }) {
             <button
               type="button"
               onClick={() => openContact()}
+              aria-label={contactCopy[lang].button}
               className="inline-flex h-11 items-center gap-2 rounded-full bg-ink px-3 text-sm font-semibold text-cream sm:px-4"
             >
-              <Phone className="size-4" />
+              <Phone className="size-4" aria-hidden="true" />
               <span className="hidden sm:inline">{contactCopy[lang].button}</span>
             </button>
             <button
@@ -122,7 +123,7 @@ export function HomePage({ lang }: { lang: Lang }) {
         <section className="mx-auto grid max-w-6xl gap-10 px-5 pb-16 pt-10 lg:grid-cols-12 lg:pt-16">
           <div className="min-w-0 lg:col-span-6">
             <p className="text-sm font-semibold uppercase tracking-widest text-copper">{copy.cities}</p>
-            <h1 className="mt-4 max-w-full font-display text-[2.35rem] font-extrabold leading-[0.95] tracking-tight text-balance sm:text-5xl lg:text-[2.65rem] xl:text-5xl">
+            <h1 className="mt-4 max-w-full font-display text-[clamp(1.75rem,9vw,2.35rem)] font-extrabold leading-[0.95] tracking-tight text-balance sm:text-5xl lg:text-[2.65rem] xl:text-5xl">
               {copy.h1}
             </h1>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">{copy.lead}</p>
@@ -148,7 +149,7 @@ export function HomePage({ lang }: { lang: Lang }) {
           <dl className="grid grid-cols-3 gap-4 border-t border-line pt-6 lg:col-span-12">
             {copy.stats.map(([k, v]) => (
               <div key={k}>
-                <dt className="font-display text-xl font-bold leading-tight sm:text-2xl">{k}</dt>
+                <dt className="font-display text-lg font-bold leading-tight hyphens-auto break-words sm:text-2xl">{k}</dt>
                 <dd className="mt-1 max-w-xs text-sm leading-snug text-muted">{v}</dd>
               </div>
             ))}
@@ -982,7 +983,7 @@ function Request({ lang, quote }: { lang: Lang; quote: string | null }) {
                   setInvalid(false);
                   setState("idle");
                 }}
-                className="h-12 min-w-0 flex-1 rounded-2xl border border-line bg-paper px-4 font-medium"
+                className="h-12 w-0 min-w-0 flex-1 rounded-2xl border border-line bg-paper px-4 font-medium"
               />
             </div>
             {invalid ? <p id="lead-contact-error" role="alert" className="text-sm text-copper">{copy.badContact}</p> : null}
