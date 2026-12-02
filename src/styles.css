@@ -79,6 +79,7 @@
   h4 {
     font-family: var(--font-display);
     text-wrap: balance;
+    overflow-wrap: break-word;
   }
 
   p {

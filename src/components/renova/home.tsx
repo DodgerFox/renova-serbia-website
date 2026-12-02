@@ -243,7 +243,7 @@ export function HomePage({ lang }: { lang: Lang }) {
                   <p className="text-sm font-semibold text-copper-text">
                     {categories.find((category) => category.id === item.category)?.title[lang]}
                   </p>
-                  <h3 className="mt-2 font-display text-xl font-bold leading-tight">{item.title[lang]}</h3>
+                  <h3 className="mt-2 font-display text-xl font-bold leading-tight break-words">{item.title[lang]}</h3>
                 </a>
               </li>
             ))}

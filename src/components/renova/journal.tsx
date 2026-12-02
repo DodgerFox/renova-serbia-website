@@ -20,7 +20,7 @@ export function JournalIndex({ lang }: { lang: Lang }) {
   const copy = journalCopy[lang];
   return (
     <Shell lang={lang} tail="">
-      <h1 className="font-display text-4xl font-extrabold sm:text-5xl">{copy.title}</h1>
+      <h1 className="font-display text-[clamp(1.85rem,9vw,2.25rem)] font-extrabold break-words sm:text-5xl">{copy.title}</h1>
       <p className="mt-4 max-w-xl text-lg text-muted">{copy.lead}</p>
       <CategoryNav lang={lang} />
       <ul className="mt-10 grid gap-4 sm:grid-cols-2">
@@ -42,7 +42,7 @@ export function JournalCategory({ lang, id }: { lang: Lang; id: string }) {
   return (
     <Shell lang={lang} tail={`/category/${category.id}`}>
       <p className="text-sm font-semibold uppercase tracking-widest text-copper-text">{copy.title}</p>
-      <h1 className="mt-3 font-display text-4xl font-extrabold">{category.title[lang]}</h1>
+      <h1 className="mt-3 font-display text-[clamp(1.85rem,9vw,2.25rem)] font-extrabold break-words">{category.title[lang]}</h1>
       <p className="mt-4 max-w-xl text-lg text-muted">{category.text[lang]}</p>
       <CategoryNav lang={lang} current={category.id} />
       {list.length === 0 ? <p className="mt-8 text-muted">{copy.empty}</p> : null}
@@ -78,7 +78,7 @@ export function JournalArticle({ lang, slug }: { lang: Lang; slug: string }) {
           {category.title[lang]}
         </a>
       </nav>
-      <h1 className="mt-4 max-w-3xl font-display text-4xl font-extrabold leading-tight sm:text-5xl">{article.title[lang]}</h1>
+      <h1 className="mt-4 max-w-3xl font-display text-4xl font-extrabold leading-tight break-words hyphens-auto sm:text-5xl">{article.title[lang]}</h1>
       <p className="mt-4 text-sm text-muted">
         {copy.updated} {article.updated} · NOVA
       </p>
@@ -146,7 +146,7 @@ function ArticleCard({ lang, slug }: { lang: Lang; slug: string }) {
   return (
     <a href={articlePath(lang, slug)} className="block h-full rounded-card border border-line bg-cream p-5">
       <p className="text-sm font-semibold text-copper-text">{category.title[lang]}</p>
-      <h2 className="mt-2 font-display text-2xl font-bold leading-tight">{article.title[lang]}</h2>
+      <h2 className="mt-2 font-display text-2xl font-bold leading-tight break-words">{article.title[lang]}</h2>
       <p className="mt-3 text-sm leading-relaxed text-muted">{article.description[lang]}</p>
       <p className="mt-4 text-sm font-semibold">{copy.read}</p>
     </a>
