@@ -3,6 +3,17 @@ import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { langFromPath } from "@/data/seo";
 import appCss from "../styles.css?url";
+import manropeLatin from "../assets/fonts/manrope-latin.woff2?url";
+import manropeCyrillic from "../assets/fonts/manrope-cyrillic.woff2?url";
+import syneLatin from "../assets/fonts/syne-latin.woff2?url";
+
+const fontPreloads = [manropeLatin, manropeCyrillic, syneLatin].map((href) => ({
+  rel: "preload",
+  href,
+  as: "font",
+  type: "font/woff2",
+  crossOrigin: "anonymous" as const,
+}));
 
 export const Route = createRootRoute({
   head: () => ({
@@ -20,13 +31,8 @@ export const Route = createRootRoute({
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "apple-touch-icon", sizes: "180x180", href: "/icons/icon-180.png" },
       { rel: "manifest", href: "/manifest.webmanifest" },
+      ...fontPreloads,
       { rel: "stylesheet", href: appCss },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap",
-      },
     ],
   }),
   component: Root,
