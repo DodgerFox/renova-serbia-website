@@ -172,6 +172,13 @@ export default defineConfig(({ command, isPreview }) => ({
           nitro({
             preset: process.env.NITRO_PRESET || (process.env.RAILWAY_ENVIRONMENT ? "node_server" : "vercel"),
             compressPublicAssets: { gzip: true },
+            // /public/photos are plain (unhashed) files, so cache them for a
+            // week rather than not at all; revalidate in the background after.
+            routeRules: {
+              "/photos/**": {
+                headers: { "cache-control": "public, max-age=604800, stale-while-revalidate=86400" },
+              },
+            },
             // Auto-registers server/middleware/* (the PWA install page +
             // manifest + head-tag middleware). Nitro v3 defaults serverDir to
             // false, so removing this silently unwires /?install=1 on deploys.
