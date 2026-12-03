@@ -1,10 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { HomePage } from "@/components/renova/home";
 import { seoHead } from "@/data/seo";
-import { getSiteOrigin } from "@/lib/site-origin";
+import { getHomeJournal } from "@/lib/journal-data";
 
 export const Route = createFileRoute("/sr/")({
-  loader: () => getSiteOrigin(),
-  head: ({ loaderData }) => seoHead("sr", loaderData ?? ""),
-  component: () => <HomePage lang="sr" />,
+  loader: () => getHomeJournal({ data: "sr" }),
+  head: ({ loaderData }) => seoHead("sr", loaderData?.origin ?? ""),
+  component: Home,
 });
+
+function Home() {
+  const { latest } = Route.useLoaderData();
+  return <HomePage lang="sr" latest={latest} />;
+}

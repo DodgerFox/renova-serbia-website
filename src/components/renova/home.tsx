@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Check, ChevronDown, ChevronLeft, ChevronRight, Mail, Menu, MessageCircle, Phone, Ruler, Send, X } from "lucide-react";
-import { articles, articlePath, articlesPath, categories, journalCopy } from "@/data/articles";
+import { articlePath, articlesPath, categories, journalCopy, type ArticleCardView } from "@/data/journal";
 import { sendLead } from "@/lib/lead";
 import {
   crewConditions,
@@ -31,7 +31,7 @@ const navHref = ["#services", "#process", "#estimate", "#work", "#jobs", "#faq",
 const langs: Lang[] = ["ru", "en", "sr"];
 const langTo = { ru: "/", en: "/en", sr: "/sr" } as const;
 
-export function HomePage({ lang }: { lang: Lang }) {
+export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView[] }) {
   const [open, setOpen] = useState(false);
   const [quoteOpen, setQuoteOpen] = useState(false);
   const [savedQuote, setSavedQuote] = useState<string | null>(null);
@@ -237,13 +237,13 @@ export function HomePage({ lang }: { lang: Lang }) {
           </div>
           <p className="mt-3 max-w-xl text-muted">{journalCopy[lang].lead}</p>
           <ul className="mt-8 grid gap-4 sm:grid-cols-3">
-            {articles.slice(0, 3).map((item) => (
+            {latest.map((item) => (
               <li key={item.slug}>
                 <a href={articlePath(lang, item.slug)} className="block h-full rounded-card border border-line bg-cream p-5">
                   <p className="text-sm font-semibold text-copper-text">
                     {categories.find((category) => category.id === item.category)?.title[lang]}
                   </p>
-                  <h3 className="mt-2 font-display text-xl font-bold leading-tight break-words">{item.title[lang]}</h3>
+                  <h3 className="mt-2 font-display text-xl font-bold leading-tight break-words">{item.title}</h3>
                 </a>
               </li>
             ))}

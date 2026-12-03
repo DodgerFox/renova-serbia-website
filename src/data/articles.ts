@@ -1,72 +1,10 @@
 import type { Lang } from "@/data/site";
+import type { Article, Block, CategoryId } from "@/data/journal";
 
-export type Block =
-  | { type: "p"; text: string }
-  | { type: "h2"; text: string }
-  | { type: "ul"; items: string[] };
-
-export type CategoryId = "prices" | "bath" | "engineering" | "handover" | "prep";
-
-type L = Record<Lang, string>;
-
-export const categories: { id: CategoryId; title: L; text: L }[] = [
-  {
-    id: "prices",
-    title: { ru: "Цены", en: "Prices", sr: "Cene" },
-    text: {
-      ru: "Ставки за м² в Белграде и Нови-Саде: только работа, без материалов.",
-      en: "Rates per m² in Belgrade and Novi Sad: labour only, materials apart.",
-      sr: "Cene po m² u Beogradu i Novom Sadu: samo rad, materijal odvojeno.",
-    },
-  },
-  {
-    id: "bath",
-    title: { ru: "Санузел", en: "Bathrooms", sr: "Kupatilo" },
-    text: {
-      ru: "Мокрые зоны: гидроизоляция, скрытая разводка и плитка.",
-      en: "Wet rooms: tanking, concealed pipes and tile.",
-      sr: "Mokre zone: hidroizolacija, skrivena instalacija i pločice.",
-    },
-  },
-  {
-    id: "engineering",
-    title: { ru: "Инженерия", en: "Services", sr: "Instalacije" },
-    text: {
-      ru: "Электрика и сантехника: что входит в работу мастера.",
-      en: "Electrics and plumbing: what the labour rate covers.",
-      sr: "Elektrika i vodovod: šta ulazi u cenu rada.",
-    },
-  },
-  {
-    id: "handover",
-    title: { ru: "Приёмка", en: "Handover", sr: "Prijem" },
-    text: {
-      ru: "Как закрывать этап и когда платить вторые 50%.",
-      en: "How to close a stage and when the second 50% is due.",
-      sr: "Kako se zatvara faza i kada se plaća drugih 50%.",
-    },
-  },
-  {
-    id: "prep",
-    title: { ru: "Подготовка", en: "Preparation", sr: "Priprema" },
-    text: {
-      ru: "Новостройка под чистовую и порядок работ до покраски.",
-      en: "A new flat before the finishes, and the order of work.",
-      sr: "Novogradnja pre završnice i redosled radova.",
-    },
-  },
-];
-
-export type Article = {
-  slug: string;
-  category: CategoryId;
-  updated: string;
-  title: L;
-  description: L;
-  lead: L;
-  body: Record<Lang, Block[]>;
-  faq?: { q: L; a: L }[];
-};
+// Article texts. Server-only: import this file from server functions
+// (src/lib/journal-data.ts) or server routes, never from components or route
+// head/loader code, or the whole archive ships to every visitor.
+export * from "@/data/journal";
 
 const p = (text: string): Block => ({ type: "p", text });
 const h2 = (text: string): Block => ({ type: "h2", text });
@@ -5704,196 +5642,33 @@ const writtenOrder = new Map(articles.map((item, index) => [item.slug, index]));
 articles.sort(
   (a, b) => b.updated.localeCompare(a.updated) || (writtenOrder.get(b.slug) ?? 0) - (writtenOrder.get(a.slug) ?? 0),
 );
-
-export const journalCopy = {
-  ru: {
-    nav: "Статьи",
-    title: "Разбор ремонта",
-    lead: "Цены, санузел, электрика и приёмка по Белграду и Нови-Саду. Конкретно, без общих советов.",
-    all: "Все темы",
-    read: "Читать",
-    updated: "Обновлено",
-    home: "На главную",
-    more: "Ещё по теме",
-    empty: "В этой теме пока нет статей.",
-  },
-  en: {
-    nav: "Guides",
-    title: "Renovation notes",
-    lead: "Prices, bathrooms, electrics and handover in Belgrade and Novi Sad. Specific, not generic advice.",
-    all: "All topics",
-    read: "Read",
-    updated: "Updated",
-    home: "Home",
-    more: "More in this topic",
-    empty: "No articles in this topic yet.",
-  },
-  sr: {
-    nav: "Tekstovi",
-    title: "Beleške o renoviranju",
-    lead: "Cene, kupatilo, elektrika i prijem u Beogradu i Novom Sadu. Konkretno, bez opštih saveta.",
-    all: "Sve teme",
-    read: "Čitaj",
-    updated: "Ažurirano",
-    home: "Početna",
-    more: "Još iz teme",
-    empty: "U ovoj temi još nema tekstova.",
-  },
-} as const;
-
-export function homePath(lang: Lang) {
-  return lang === "ru" ? "/" : `/${lang}`;
-}
-
-export function articlesPath(lang: Lang) {
-  return lang === "ru" ? "/articles" : `/${lang}/articles`;
-}
-
-export function articlePath(lang: Lang, slug: string) {
-  return `${articlesPath(lang)}/${slug}`;
-}
-
-export function categoryPath(lang: Lang, id: CategoryId) {
-  return `${articlesPath(lang)}/category/${id}`;
-}
-
 export function getArticle(slug: string) {
   return articles.find((item) => item.slug === slug);
-}
-
-export function getCategory(id: string) {
-  return categories.find((item) => item.id === id);
 }
 
 export function articlesIn(id: CategoryId) {
   return articles.filter((item) => item.category === id);
 }
 
-export function articleHead(lang: Lang, origin: string, slug: string) {
-  const article = getArticle(slug);
-  if (!article) return { meta: [] };
-  return pageHead(lang, origin, articlePath(lang, slug), article.title[lang], article.description[lang], articleJson(lang, origin, article));
-}
-
-export function categoryHead(lang: Lang, origin: string, id: string) {
-  const category = getCategory(id);
-  if (!category) return { meta: [] };
-  const title = `${category.title[lang]} — ${journalCopy[lang].title}`;
-  return pageHead(lang, origin, categoryPath(lang, category.id), title, category.text[lang], breadcrumbJson(lang, origin, [
-    [journalCopy[lang].title, articlesPath(lang)],
-    [category.title[lang], categoryPath(lang, category.id)],
-  ]));
-}
-
-export function articlesIndexHead(lang: Lang, origin: string) {
-  return pageHead(lang, origin, articlesPath(lang), journalCopy[lang].title, journalCopy[lang].lead, breadcrumbJson(lang, origin, [
-    [journalCopy[lang].title, articlesPath(lang)],
-  ]));
-}
-
-function pageHead(lang: Lang, origin: string, path: string, title: string, description: string, json: unknown) {
-  const url = origin ? `${origin}${path}` : path;
-  const image = origin ? `${origin}/og.jpg` : "/og.jpg";
-  const fullTitle = `${title} | NOVA`;
-  const locale = lang === "ru" ? "ru_RU" : lang === "sr" ? "sr_RS" : "en_GB";
-  const alternates = (["ru", "en", "sr"] as const).map((code) => ({
-    rel: "alternate" as const,
-    hrefLang: code,
-    href: origin ? `${origin}${pathFor(code, path, lang)}` : pathFor(code, path, lang),
-  }));
+export function articleView(article: Article, lang: Lang) {
   return {
-    meta: [
-      { title: fullTitle },
-      { name: "description", content: description },
-      {
-        name: "keywords",
-        content:
-          lang === "en"
-            ? "NOVA, apartment renovation Belgrade, Novi Sad, bathroom, tile, plaster"
-            : lang === "sr"
-              ? "NOVA, renoviranje stanova Beograd, Novi Sad, kupatilo, pločice"
-              : "NOVA, ремонт квартир Белград, Нови-Сад, санузел, плитка, смета",
-      },
-      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
-      { name: "author", content: "NOVA" },
-      { property: "og:type", content: "article" },
-      { property: "og:title", content: fullTitle },
-      { property: "og:description", content: description },
-      { property: "og:url", content: url },
-      { property: "og:image", content: image },
-      { property: "og:locale", content: locale },
-      { property: "og:site_name", content: "NOVA" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: fullTitle },
-      { name: "twitter:description", content: description },
-      { name: "twitter:image", content: image },
-    ],
-    links: [
-      { rel: "canonical", href: url },
-      ...alternates,
-      { rel: "alternate", hrefLang: "x-default", href: origin ? `${origin}${pathFor("ru", path, lang)}` : pathFor("ru", path, lang) },
-    ],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(json) }],
+    slug: article.slug,
+    category: article.category,
+    updated: article.updated,
+    title: article.title[lang],
+    description: article.description[lang],
+    lead: article.lead[lang],
+    body: article.body[lang],
+    faq: article.faq?.map((item) => ({ q: item.q[lang], a: item.a[lang] })),
   };
 }
 
-function pathFor(target: Lang, path: string, from: Lang) {
-  const stripped = path.replace(articlesPath(from), "") || "";
-  return `${articlesPath(target)}${stripped}`;
-}
-
-function articleJson(lang: Lang, origin: string, article: Article) {
-  const path = articlePath(lang, article.slug);
-  const url = origin ? `${origin}${path}` : path;
-  const graph: object[] = [
-    {
-      "@type": "Article",
-      headline: article.title[lang],
-      description: article.description[lang],
-      datePublished: article.updated,
-      dateModified: article.updated,
-      inLanguage: lang,
-      mainEntityOfPage: url,
-      author: { "@type": "Organization", name: "NOVA", url: origin ? `${origin}${homePath(lang)}` : homePath(lang) },
-      publisher: { "@type": "Organization", name: "NOVA" },
-      image: origin ? `${origin}/og.jpg` : "/og.jpg",
-    },
-    ...(breadcrumbJson(lang, origin, [
-      [journalCopy[lang].title, articlesPath(lang)],
-      [categories.find((item) => item.id === article.category)!.title[lang], categoryPath(lang, article.category)],
-      [article.title[lang], path],
-    ])["@graph"] as object[]),
-  ];
-  if (article.faq?.length) {
-    graph.push({
-      "@type": "FAQPage",
-      mainEntity: article.faq.map((item) => ({
-        "@type": "Question",
-        name: item.q[lang],
-        acceptedAnswer: { "@type": "Answer", text: item.a[lang] },
-      })),
-    });
-  }
-  return { "@context": "https://schema.org", "@graph": graph };
-}
-
-function breadcrumbJson(lang: Lang, origin: string, crumbs: [string, string][]) {
+export function articleCardView(article: Article, lang: Lang) {
   return {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: journalCopy[lang].home, item: origin ? `${origin}${homePath(lang)}` : homePath(lang) },
-          ...crumbs.map(([name, path], index) => ({
-            "@type": "ListItem",
-            position: index + 2,
-            name,
-            item: origin ? `${origin}${path}` : path,
-          })),
-        ],
-      },
-    ],
+    slug: article.slug,
+    category: article.category,
+    updated: article.updated,
+    title: article.title[lang],
+    description: article.description[lang],
   };
 }
-

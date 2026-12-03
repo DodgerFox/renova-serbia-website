@@ -1,22 +1,21 @@
 import type { ReactNode } from "react";
 import {
-  articles,
-  articlesIn,
   articlesPath,
   articlePath,
   categories,
   categoryPath,
-  getArticle,
   getCategory,
   homePath,
   journalCopy,
+  type ArticleCardView,
+  type ArticleView,
   type CategoryId,
-} from "@/data/articles";
+} from "@/data/journal";
 import type { Lang } from "@/data/site";
 
 const langs: Lang[] = ["ru", "en", "sr"];
 
-export function JournalIndex({ lang }: { lang: Lang }) {
+export function JournalIndex({ lang, list }: { lang: Lang; list: ArticleCardView[] }) {
   const copy = journalCopy[lang];
   return (
     <Shell lang={lang} tail="">
@@ -24,9 +23,9 @@ export function JournalIndex({ lang }: { lang: Lang }) {
       <p className="mt-4 max-w-xl text-lg text-muted">{copy.lead}</p>
       <CategoryNav lang={lang} />
       <ul className="mt-10 grid gap-4 sm:grid-cols-2">
-        {articles.map((item) => (
+        {list.map((item) => (
           <li key={item.slug}>
-            <ArticleCard lang={lang} slug={item.slug} />
+            <ArticleCard lang={lang} article={item} />
           </li>
         ))}
       </ul>
@@ -34,11 +33,10 @@ export function JournalIndex({ lang }: { lang: Lang }) {
   );
 }
 
-export function JournalCategory({ lang, id }: { lang: Lang; id: string }) {
+export function JournalCategory({ lang, id, list }: { lang: Lang; id: string; list: ArticleCardView[] }) {
   const copy = journalCopy[lang];
   const category = getCategory(id);
   if (!category) return null;
-  const list = articlesIn(category.id);
   return (
     <Shell lang={lang} tail={`/category/${category.id}`}>
       <p className="text-sm font-semibold uppercase tracking-widest text-copper-text">{copy.title}</p>
@@ -49,7 +47,7 @@ export function JournalCategory({ lang, id }: { lang: Lang; id: string }) {
       <ul className="mt-8 grid gap-4">
         {list.map((item) => (
           <li key={item.slug}>
-            <ArticleCard lang={lang} slug={item.slug} />
+            <ArticleCard lang={lang} article={item} />
           </li>
         ))}
       </ul>
@@ -57,12 +55,9 @@ export function JournalCategory({ lang, id }: { lang: Lang; id: string }) {
   );
 }
 
-export function JournalArticle({ lang, slug }: { lang: Lang; slug: string }) {
+export function JournalArticle({ lang, article, related }: { lang: Lang; article: ArticleView; related: ArticleCardView[] }) {
   const copy = journalCopy[lang];
-  const article = getArticle(slug);
-  if (!article) return null;
   const category = categories.find((item) => item.id === article.category)!;
-  const related = articlesIn(article.category).filter((item) => item.slug !== slug);
   return (
     <Shell lang={lang} tail={`/${article.slug}`}>
       <nav className="text-sm text-muted">
@@ -78,13 +73,13 @@ export function JournalArticle({ lang, slug }: { lang: Lang; slug: string }) {
           {category.title[lang]}
         </a>
       </nav>
-      <h1 className="mt-4 max-w-3xl font-display text-4xl font-extrabold leading-tight break-words hyphens-auto sm:text-5xl">{article.title[lang]}</h1>
+      <h1 className="mt-4 max-w-3xl font-display text-4xl font-extrabold leading-tight break-words hyphens-auto sm:text-5xl">{article.title}</h1>
       <p className="mt-4 text-sm text-muted">
         {copy.updated} {article.updated} · NOVA
       </p>
-      <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{article.lead[lang]}</p>
+      <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{article.lead}</p>
       <div className="mt-8 max-w-2xl">
-        {article.body[lang].map((block, index) => {
+        {article.body.map((block, index) => {
           if (block.type === "h2") {
             return (
               <h2 key={index} className="mt-8 font-display text-2xl font-bold">
@@ -111,9 +106,9 @@ export function JournalArticle({ lang, slug }: { lang: Lang; slug: string }) {
       {article.faq?.length ? (
         <div className="mt-10 max-w-2xl divide-y divide-line border-y border-line">
           {article.faq.map((item) => (
-            <details key={item.q[lang]} className="group py-4">
-              <summary className="cursor-pointer list-none font-display text-lg font-bold">{item.q[lang]}</summary>
-              <p className="pt-3 leading-relaxed text-muted">{item.a[lang]}</p>
+            <details key={item.q} className="group py-4">
+              <summary className="cursor-pointer list-none font-display text-lg font-bold">{item.q}</summary>
+              <p className="pt-3 leading-relaxed text-muted">{item.a}</p>
             </details>
           ))}
         </div>
@@ -124,7 +119,7 @@ export function JournalArticle({ lang, slug }: { lang: Lang; slug: string }) {
           <ul className="mt-4 grid gap-4 sm:grid-cols-2">
             {related.map((item) => (
               <li key={item.slug}>
-                <ArticleCard lang={lang} slug={item.slug} />
+                <ArticleCard lang={lang} article={item} />
               </li>
             ))}
           </ul>
@@ -139,15 +134,14 @@ export function JournalArticle({ lang, slug }: { lang: Lang; slug: string }) {
   );
 }
 
-function ArticleCard({ lang, slug }: { lang: Lang; slug: string }) {
+function ArticleCard({ lang, article }: { lang: Lang; article: ArticleCardView }) {
   const copy = journalCopy[lang];
-  const article = getArticle(slug)!;
   const category = categories.find((item) => item.id === article.category)!;
   return (
-    <a href={articlePath(lang, slug)} className="block h-full rounded-card border border-line bg-cream p-5">
+    <a href={articlePath(lang, article.slug)} className="block h-full rounded-card border border-line bg-cream p-5">
       <p className="text-sm font-semibold text-copper-text">{category.title[lang]}</p>
-      <h2 className="mt-2 font-display text-2xl font-bold leading-tight break-words">{article.title[lang]}</h2>
-      <p className="mt-3 text-sm leading-relaxed text-muted">{article.description[lang]}</p>
+      <h2 className="mt-2 font-display text-2xl font-bold leading-tight break-words">{article.title}</h2>
+      <p className="mt-3 text-sm leading-relaxed text-muted">{article.description}</p>
       <p className="mt-4 text-sm font-semibold">{copy.read}</p>
     </a>
   );
