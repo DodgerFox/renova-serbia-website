@@ -31,6 +31,12 @@ const navHref = ["#services", "#process", "#estimate", "#work", "#jobs", "#faq",
 const langs: Lang[] = ["ru", "en", "sr"];
 const langTo = { ru: "/", en: "/en", sr: "/sr" } as const;
 
+/** `/photos/x.webp` ships with `x-640.webp` and `x-960.webp` downscales so phones skip the 1280w original. */
+function photoSrcSet(src: string) {
+  const base = src.replace(/\.webp$/, "");
+  return `${base}-640.webp 640w, ${base}-960.webp 960w, ${src} 1280w`;
+}
+
 export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView[] }) {
   const [open, setOpen] = useState(false);
   const [quoteOpen, setQuoteOpen] = useState(false);
@@ -209,6 +215,8 @@ export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView
                 <figure key={shot.src} className="overflow-hidden rounded-card bg-ink">
                   <img
                     src={shot.src}
+                    srcSet={photoSrcSet(shot.src)}
+                    sizes="(min-width: 1152px) 360px, (min-width: 1024px) calc((100vw - 72px) / 3), (min-width: 640px) calc((100vw - 56px) / 2), calc(100vw - 40px)"
                     alt={shot.title[lang]}
                     width={1280}
                     height={720}
@@ -561,6 +569,8 @@ function WorkSlider({ lang }: { lang: Lang }) {
       >
         <img
           src={slide.src}
+          srcSet={photoSrcSet(slide.src)}
+          sizes="(min-width: 1152px) 536px, (min-width: 1024px) 46vw, calc(100vw - 40px)"
           alt={slide.title[lang]}
           width={1280}
           height={720}
