@@ -539,3 +539,21 @@ test("vite plugin bakes og identity as a virtual module", () => {
   assert.match(plugin, /snapshotOgIdentity/);
 });
 
+
+test('site.json share="app" keeps the page\'s own share tags', () => {
+  const page =
+    '<html><head><title>Article</title><meta property="og:title" content="Article"><meta property="og:description" content="Own"><meta property="og:image" content="https://x.example/og.jpg"><meta property="og:url" content="https://x.example/a"></head></html>';
+  const out = injectGrokPwaHead(page, { site: { share: "app", description: "Site-wide" }, host: "x.example" });
+  assert.match(out, /property="og:description" content="Own"/);
+  assert.match(out, /property="og:url" content="https:\/\/x\.example\/a"/);
+  assert.doesNotMatch(out, /Site-wide/);
+  assert.equal(out.split('property="og:title"').length - 1, 1);
+});
+
+test('share="app" still injects the site card when the page has no og:image', () => {
+  const out = injectGrokPwaHead('<html><head><title>T</title><meta property="og:title" content="T"></head></html>', {
+    site: { share: "app", description: "Site-wide" },
+  });
+  assert.match(out, /property="og:description" content="Site-wide"/);
+  assert.equal(out.split('property="og:title"').length - 1, 1);
+});

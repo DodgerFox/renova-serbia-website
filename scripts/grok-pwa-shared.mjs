@@ -435,6 +435,17 @@ export function normalizeHeadContext(ctx = {}) {
   };
 }
 
+/**
+ * Opt-in (`"share": "app"` in site.json): a page that renders its own og:title
+ * and og:image keeps its share tags (per-page description, og:url, twitter:*)
+ * instead of getting the site-wide card.
+ */
+export function appOwnsShareTags(site = {}, html = "") {
+  if (String(site.share ?? "").toLowerCase() !== "app") return false;
+  const doc = String(html);
+  return /<meta\b[^>]*\bproperty\s*=\s*["']og:title["']/i.test(doc) && /<meta\b[^>]*\bproperty\s*=\s*["']og:image["']/i.test(doc);
+}
+
 export function injectGrokPwaHead(html, ctx = {}) {
   if (typeof html !== "string") return html;
   const { site, projectId, creator, creatorId, host, cwd } = normalizeHeadContext(ctx);
@@ -445,7 +456,8 @@ export function injectGrokPwaHead(html, ctx = {}) {
     host,
     documentTitle,
   );
-  let next = stripShareMetaTags(html);
+  const appShare = appOwnsShareTags(site, html);
+  let next = appShare ? html : stripShareMetaTags(html);
   if (!readGrokExtensionsEnabled()) next = stripGrokExtensionsScript(next);
 
   const missing = grokPwaHeadTags(appName)
@@ -456,10 +468,12 @@ export function injectGrokPwaHead(html, ctx = {}) {
     })
     .map(([, tag]) => tag);
 
-  next = insertAfterHeadOpen(
-    next,
-    grokOgHeadTags({ host, appName, site, documentTitle, cwd }).join(""),
-  );
+  if (!appShare) {
+    next = insertAfterHeadOpen(
+      next,
+      grokOgHeadTags({ host, appName, site, documentTitle, cwd }).join(""),
+    );
+  }
 
   if (readGrokExtensionsEnabled() && !next.includes("/grok-app-builder/extensions.js")) {
     missing.push(...grokExtensionsHeadTags(projectId));
