@@ -17,7 +17,7 @@ export const photoCredits: { file: string; use: string; author: string; page: st
   { file: "living-warm", use: "home gallery, interior", author: "Bozica Uglesic", page: "https://unsplash.com/photos/a-living-room-with-a-couch-and-a-table-8tOPzx3k62g", source: "photo-1663756915304-40b7eda63e41" },
   { file: "tile-teal", use: "home gallery, cladding", author: "Marcus Lenk", page: "https://unsplash.com/photos/green-wooden-frame-on-white-ceramic-tiles-JBycEca_Fu4", source: "photo-1625646333826-c30c4e4d73d2" },
   { file: "shop-hall", use: "/commercial/shop hero and hub type card", author: "Declan Sun", page: "https://unsplash.com/photos/modern-white-interior-with-large-cylindrical-columns-rM-x_2Lz3eo", source: "photo-1771678039697-be711cc352e0" },
-  { file: "cafe-bar", use: "/commercial/cafe hero", author: "Jacob Baltierra", page: "https://unsplash.com/photos/a-restaurant-with-a-long-counter-and-wooden-chairs-eGa-akClgIw", source: "photo-1633583960343-e258fb899aef" },
+  { file: "cafe-modern", use: "/commercial/cafe hero", author: "Jacob Baltierra", page: "https://unsplash.com/photos/a-restaurant-with-a-long-counter-and-wooden-chairs-eGa-akClgIw", source: "photo-1633583960343-e258fb899aef" },
   { file: "restaurant-hall", use: "/commercial/restaurant hero", author: "insung yoon", page: "https://unsplash.com/photos/modern-dining-room-with-warm-natural-light-raTBX-Mo4x8", source: "photo-1768836180164-070b4c1a8f94" },
   { file: "office-light", use: "/commercial/office and /commercial/clinic heroes", author: "Deliberate Directions", page: "https://unsplash.com/photos/modern-office-space-with-a-bright-sunny-interior-yTrgkVaY1TM", source: "photo-1746021451691-4385f318ec13" },
 ];
