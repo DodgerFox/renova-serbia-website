@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Check, ChevronDown, ChevronLeft, ChevronRight, Mail, Menu, MessageCircle, Phone, Ruler, Send, X } from "lucide-react";
 import { articlePath, articlesPath, categories, journalCopy, type ArticleCardView } from "@/data/journal";
+import { clientsCopy, clientsPath } from "@/data/clients";
 import { sendLead } from "@/lib/lead";
 import {
   crewConditions,
@@ -79,6 +80,9 @@ export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView
                 {label}
               </a>
             ))}
+            <a href={clientsPath(lang)} className="transition-colors hover:text-ink">
+              {clientsCopy[lang].nav}
+            </a>
             <a href={articlesPath(lang)} className="transition-colors hover:text-ink">
               {journalCopy[lang].nav}
             </a>
@@ -118,6 +122,9 @@ export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView
                 {label}
               </a>
             ))}
+            <a href={clientsPath(lang)} className="block py-3 text-base" onClick={() => setOpen(false)}>
+              {clientsCopy[lang].nav}
+            </a>
             <a href={articlesPath(lang)} className="block py-3 text-base" onClick={() => setOpen(false)}>
               {journalCopy[lang].nav}
             </a>

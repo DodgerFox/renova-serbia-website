@@ -25,6 +25,15 @@ import { Route as SrArticlesIndexRouteImport } from './routes/sr.articles.index'
 import { Route as SrArticlesSlugRouteImport } from './routes/sr.articles.$slug'
 import { Route as EnArticlesCategoryIdRouteImport } from './routes/en.articles.category.$id'
 import { Route as SrArticlesCategoryIdRouteImport } from './routes/sr.articles.category.$id'
+import { Route as ClientsIndexRouteImport } from './routes/clients.index'
+import { Route as ClientsLightRouteImport } from './routes/clients.light'
+import { Route as ClientsEstimateRouteImport } from './routes/clients.estimate'
+import { Route as EnClientsIndexRouteImport } from './routes/en.clients.index'
+import { Route as EnClientsLightRouteImport } from './routes/en.clients.light'
+import { Route as EnClientsEstimateRouteImport } from './routes/en.clients.estimate'
+import { Route as SrClientsIndexRouteImport } from './routes/sr.clients.index'
+import { Route as SrClientsLightRouteImport } from './routes/sr.clients.light'
+import { Route as SrClientsEstimateRouteImport } from './routes/sr.clients.estimate'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -101,6 +110,53 @@ const EnArticlesCategoryIdRoute = EnArticlesCategoryIdRouteImport.update({
   path: '/articles/category/$id',
   getParentRoute: () => EnRoute,
 } as any)
+
+const ClientsIndexRoute = ClientsIndexRouteImport.update({
+  id: '/clients/',
+  path: '/clients/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClientsLightRoute = ClientsLightRouteImport.update({
+  id: '/clients/light',
+  path: '/clients/light',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClientsEstimateRoute = ClientsEstimateRouteImport.update({
+  id: '/clients/estimate',
+  path: '/clients/estimate',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnClientsIndexRoute = EnClientsIndexRouteImport.update({
+  id: '/clients/',
+  path: '/clients/',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnClientsLightRoute = EnClientsLightRouteImport.update({
+  id: '/clients/light',
+  path: '/clients/light',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnClientsEstimateRoute = EnClientsEstimateRouteImport.update({
+  id: '/clients/estimate',
+  path: '/clients/estimate',
+  getParentRoute: () => EnRoute,
+} as any)
+const SrClientsIndexRoute = SrClientsIndexRouteImport.update({
+  id: '/clients/',
+  path: '/clients/',
+  getParentRoute: () => SrRoute,
+} as any)
+const SrClientsLightRoute = SrClientsLightRouteImport.update({
+  id: '/clients/light',
+  path: '/clients/light',
+  getParentRoute: () => SrRoute,
+} as any)
+const SrClientsEstimateRoute = SrClientsEstimateRouteImport.update({
+  id: '/clients/estimate',
+  path: '/clients/estimate',
+  getParentRoute: () => SrRoute,
+} as any)
+
 const SrArticlesCategoryIdRoute = SrArticlesCategoryIdRouteImport.update({
   id: '/articles/category/$id',
   path: '/articles/category/$id',
@@ -124,6 +180,15 @@ export interface FileRoutesByFullPath {
   '/sr/articles/': typeof SrArticlesIndexRoute
   '/en/articles/category/$id': typeof EnArticlesCategoryIdRoute
   '/sr/articles/category/$id': typeof SrArticlesCategoryIdRoute
+  '/clients/': typeof ClientsIndexRoute
+  '/clients/light': typeof ClientsLightRoute
+  '/clients/estimate': typeof ClientsEstimateRoute
+  '/en/clients/': typeof EnClientsIndexRoute
+  '/en/clients/light': typeof EnClientsLightRoute
+  '/en/clients/estimate': typeof EnClientsEstimateRoute
+  '/sr/clients/': typeof SrClientsIndexRoute
+  '/sr/clients/light': typeof SrClientsLightRoute
+  '/sr/clients/estimate': typeof SrClientsEstimateRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -140,6 +205,15 @@ export interface FileRoutesByTo {
   '/sr/articles': typeof SrArticlesIndexRoute
   '/en/articles/category/$id': typeof EnArticlesCategoryIdRoute
   '/sr/articles/category/$id': typeof SrArticlesCategoryIdRoute
+  '/clients': typeof ClientsIndexRoute
+  '/clients/light': typeof ClientsLightRoute
+  '/clients/estimate': typeof ClientsEstimateRoute
+  '/en/clients': typeof EnClientsIndexRoute
+  '/en/clients/light': typeof EnClientsLightRoute
+  '/en/clients/estimate': typeof EnClientsEstimateRoute
+  '/sr/clients': typeof SrClientsIndexRoute
+  '/sr/clients/light': typeof SrClientsLightRoute
+  '/sr/clients/estimate': typeof SrClientsEstimateRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -159,6 +233,15 @@ export interface FileRoutesById {
   '/sr/articles/': typeof SrArticlesIndexRoute
   '/en/articles/category/$id': typeof EnArticlesCategoryIdRoute
   '/sr/articles/category/$id': typeof SrArticlesCategoryIdRoute
+  '/clients/': typeof ClientsIndexRoute
+  '/clients/light': typeof ClientsLightRoute
+  '/clients/estimate': typeof ClientsEstimateRoute
+  '/en/clients/': typeof EnClientsIndexRoute
+  '/en/clients/light': typeof EnClientsLightRoute
+  '/en/clients/estimate': typeof EnClientsEstimateRoute
+  '/sr/clients/': typeof SrClientsIndexRoute
+  '/sr/clients/light': typeof SrClientsLightRoute
+  '/sr/clients/estimate': typeof SrClientsEstimateRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -179,6 +262,15 @@ export interface FileRouteTypes {
     | '/sr/articles/'
     | '/en/articles/category/$id'
     | '/sr/articles/category/$id'
+    | '/clients/'
+    | '/clients/light'
+    | '/clients/estimate'
+    | '/en/clients/'
+    | '/en/clients/light'
+    | '/en/clients/estimate'
+    | '/sr/clients/'
+    | '/sr/clients/light'
+    | '/sr/clients/estimate'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -195,6 +287,15 @@ export interface FileRouteTypes {
     | '/sr/articles'
     | '/en/articles/category/$id'
     | '/sr/articles/category/$id'
+    | '/clients'
+    | '/clients/light'
+    | '/clients/estimate'
+    | '/en/clients'
+    | '/en/clients/light'
+    | '/en/clients/estimate'
+    | '/sr/clients'
+    | '/sr/clients/light'
+    | '/sr/clients/estimate'
   id:
     | '__root__'
     | '/'
@@ -213,6 +314,15 @@ export interface FileRouteTypes {
     | '/sr/articles/'
     | '/en/articles/category/$id'
     | '/sr/articles/category/$id'
+    | '/clients/'
+    | '/clients/light'
+    | '/clients/estimate'
+    | '/en/clients/'
+    | '/en/clients/light'
+    | '/en/clients/estimate'
+    | '/sr/clients/'
+    | '/sr/clients/light'
+    | '/sr/clients/estimate'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -224,6 +334,9 @@ export interface RootRouteChildren {
   ArticlesSlugRoute: typeof ArticlesSlugRoute
   ArticlesIndexRoute: typeof ArticlesIndexRoute
   ArticlesCategoryIdRoute: typeof ArticlesCategoryIdRoute
+  ClientsIndexRoute: typeof ClientsIndexRoute
+  ClientsLightRoute: typeof ClientsLightRoute
+  ClientsEstimateRoute: typeof ClientsEstimateRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -340,6 +453,69 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SrArticlesCategoryIdRouteImport
       parentRoute: typeof SrRoute
     }
+    '/clients/': {
+      id: '/clients/'
+      path: '/clients'
+      fullPath: '/clients/'
+      preLoaderRoute: typeof ClientsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clients/light': {
+      id: '/clients/light'
+      path: '/clients/light'
+      fullPath: '/clients/light'
+      preLoaderRoute: typeof ClientsLightRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clients/estimate': {
+      id: '/clients/estimate'
+      path: '/clients/estimate'
+      fullPath: '/clients/estimate'
+      preLoaderRoute: typeof ClientsEstimateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/clients/': {
+      id: '/en/clients/'
+      path: '/clients'
+      fullPath: '/en/clients/'
+      preLoaderRoute: typeof EnClientsIndexRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/clients/light': {
+      id: '/en/clients/light'
+      path: '/clients/light'
+      fullPath: '/en/clients/light'
+      preLoaderRoute: typeof EnClientsLightRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/clients/estimate': {
+      id: '/en/clients/estimate'
+      path: '/clients/estimate'
+      fullPath: '/en/clients/estimate'
+      preLoaderRoute: typeof EnClientsEstimateRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/sr/clients/': {
+      id: '/sr/clients/'
+      path: '/clients'
+      fullPath: '/sr/clients/'
+      preLoaderRoute: typeof SrClientsIndexRouteImport
+      parentRoute: typeof SrRoute
+    }
+    '/sr/clients/light': {
+      id: '/sr/clients/light'
+      path: '/clients/light'
+      fullPath: '/sr/clients/light'
+      preLoaderRoute: typeof SrClientsLightRouteImport
+      parentRoute: typeof SrRoute
+    }
+    '/sr/clients/estimate': {
+      id: '/sr/clients/estimate'
+      path: '/clients/estimate'
+      fullPath: '/sr/clients/estimate'
+      preLoaderRoute: typeof SrClientsEstimateRouteImport
+      parentRoute: typeof SrRoute
+    }
   }
 }
 
@@ -348,6 +524,9 @@ interface EnRouteChildren {
   EnArticlesSlugRoute: typeof EnArticlesSlugRoute
   EnArticlesIndexRoute: typeof EnArticlesIndexRoute
   EnArticlesCategoryIdRoute: typeof EnArticlesCategoryIdRoute
+  EnClientsIndexRoute: typeof EnClientsIndexRoute
+  EnClientsLightRoute: typeof EnClientsLightRoute
+  EnClientsEstimateRoute: typeof EnClientsEstimateRoute
 }
 
 const EnRouteChildren: EnRouteChildren = {
@@ -355,6 +534,9 @@ const EnRouteChildren: EnRouteChildren = {
   EnArticlesSlugRoute: EnArticlesSlugRoute,
   EnArticlesIndexRoute: EnArticlesIndexRoute,
   EnArticlesCategoryIdRoute: EnArticlesCategoryIdRoute,
+  EnClientsIndexRoute: EnClientsIndexRoute,
+  EnClientsLightRoute: EnClientsLightRoute,
+  EnClientsEstimateRoute: EnClientsEstimateRoute,
 }
 
 const EnRouteWithChildren = EnRoute._addFileChildren(EnRouteChildren)
@@ -364,6 +546,9 @@ interface SrRouteChildren {
   SrArticlesSlugRoute: typeof SrArticlesSlugRoute
   SrArticlesIndexRoute: typeof SrArticlesIndexRoute
   SrArticlesCategoryIdRoute: typeof SrArticlesCategoryIdRoute
+  SrClientsIndexRoute: typeof SrClientsIndexRoute
+  SrClientsLightRoute: typeof SrClientsLightRoute
+  SrClientsEstimateRoute: typeof SrClientsEstimateRoute
 }
 
 const SrRouteChildren: SrRouteChildren = {
@@ -371,6 +556,9 @@ const SrRouteChildren: SrRouteChildren = {
   SrArticlesSlugRoute: SrArticlesSlugRoute,
   SrArticlesIndexRoute: SrArticlesIndexRoute,
   SrArticlesCategoryIdRoute: SrArticlesCategoryIdRoute,
+  SrClientsIndexRoute: SrClientsIndexRoute,
+  SrClientsLightRoute: SrClientsLightRoute,
+  SrClientsEstimateRoute: SrClientsEstimateRoute,
 }
 
 const SrRouteWithChildren = SrRoute._addFileChildren(SrRouteChildren)
@@ -384,6 +572,9 @@ const rootRouteChildren: RootRouteChildren = {
   ArticlesSlugRoute: ArticlesSlugRoute,
   ArticlesIndexRoute: ArticlesIndexRoute,
   ArticlesCategoryIdRoute: ArticlesCategoryIdRoute,
+  ClientsIndexRoute: ClientsIndexRoute,
+  ClientsLightRoute: ClientsLightRoute,
+  ClientsEstimateRoute: ClientsEstimateRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
