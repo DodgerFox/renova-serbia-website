@@ -9,7 +9,7 @@ import {
   optionsFor,
   scenarios,
   scopeJob,
-  scopeRates,
+  scopeRatesByKind,
   type OptId,
   type Picks,
   type Scenario,
@@ -34,7 +34,8 @@ export function CommercialEstimator({ lang, id, onLock }: { lang: Lang; id: Land
   const [area, setArea] = useState(range.start);
   const [scope, setScope] = useState<Scope>("full");
   const [picks, setPicks] = useState<Picks>({});
-  const result = useMemo(() => commercialEstimate(area, scope, picks), [area, scope, picks]);
+  const rates = scopeRatesByKind[id];
+  const result = useMemo(() => commercialEstimate(area, scope, picks, id), [area, scope, picks, id]);
   const options = optionsFor[id].filter((opt) => !(optionDefs[opt].refreshOnly && scope === "full"));
   const noun = copy.nouns[id];
   const scopeLabel = (value: Scope) => jobKinds.find((item) => item.id === scopeJob[value])!.label[lang];
@@ -106,7 +107,7 @@ export function CommercialEstimator({ lang, id, onLock }: { lang: Lang; id: Land
                     onClick={() => setScope(value)}
                     className={`h-11 rounded-full px-4 text-sm font-semibold ${scope === value ? "bg-ink text-cream" : "border border-line bg-cream"}`}
                   >
-                    {scopeLabel(value)} · {rangeText(scopeRates[value].low, scopeRates[value].high)} {copy.rateUnit.area}
+                    {scopeLabel(value)} · {rangeText(rates[value].low, rates[value].high)} {copy.rateUnit.area}
                   </button>
                 ))}
               </div>
@@ -214,7 +215,7 @@ export function CommercialEstimator({ lang, id, onLock }: { lang: Lang; id: Land
         <p className="mt-2 max-w-xl text-sm text-muted">{copy.examplesLead}</p>
         <ul className="mt-6 grid gap-4 md:grid-cols-3">
           {scenarios[id].map((item, index) => {
-            const out = commercialEstimate(item.area, item.scope, item.picks);
+            const out = commercialEstimate(item.area, item.scope, item.picks, id);
             const extras = (Object.keys(item.picks) as OptId[]).filter((opt) => !(optionDefs[opt].refreshOnly && item.scope === "full"));
             return (
               <li key={index} className="flex flex-col rounded-card border border-line bg-cream p-5">

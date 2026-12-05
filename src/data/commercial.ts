@@ -1014,14 +1014,14 @@ const costQuestion: Record<LandingId, Record<Lang, string>> = {
 /** One FAQ answer per page, computed from the same rates as the calculator so the two never disagree. */
 function costAnswer(id: LandingId, lang: Lang) {
   const area = scenarios[id][1].area;
-  const out = commercialEstimate(area, "full", {});
+  const out = commercialEstimate(area, "full", {}, id);
   const range = `${money(out.low, lang)}–${money(out.high, lang)} €`;
   const noun = estimateCopy[lang].nouns[id];
   if (lang === "en")
-    return `The calculator on this page gives a labour guide. For example, ${/^[aeiou]/i.test(noun) ? "an" : "a"} ${noun.toLowerCase()} of ${area} m² on the turnkey level is roughly ${range} for labour, materials separate. It is a guide at the same rates as the home-page calculator; we fix the exact quote after a free site visit.`;
+    return `The calculator on this page gives a labour guide for this format. For example, ${/^[aeiou]/i.test(noun) ? "an" : "a"} ${noun.toLowerCase()} of ${area} m² on the full level is roughly ${range} for labour, materials separate. A café sits lower than an office, a restaurant higher. We fix the exact quote after a free site visit.`;
   if (lang === "sr")
-    return `Kalkulator na ovoj stranici daje orijentir za rad. Na primer, ${noun.toLowerCase()} od ${area} m² na nivou „ključ u ruke“ je okvirno ${range} za rad, materijal odvojeno. To je orijentir po istim cenama kao kalkulator na početnoj; tačan predračun fiksiramo posle besplatnog merenja.`;
-  return `Ориентир по работе считает калькулятор на этой странице. Например, ${noun.toLowerCase()} ${area} м² на уровне «под ключ» — примерно ${range} за работу, материалы отдельно. Это ориентир по тем же ставкам, что в калькуляторе на главной; точную смету фиксируем после бесплатного замера.`;
+    return `Kalkulator na ovoj stranici daje orijentir za rad za ovaj format. Na primer, ${noun.toLowerCase()} od ${area} m² na punom nivou je okvirno ${range} za rad, materijal odvojeno. Kafić je niže od kancelarije, restoran više. Tačan predračun fiksiramo posle besplatnog merenja.`;
+  return `Ориентир по работе считает калькулятор на этой странице, под этот формат. Например, ${noun.toLowerCase()} ${area} м² на полном уровне — примерно ${range} за работу, материалы отдельно. Кофейня ниже офиса, ресторан выше. Точную смету фиксируем после бесплатного замера.`;
 }
 
 export const landings: Record<LandingId, Record<Lang, LandingCopy>> = Object.fromEntries(

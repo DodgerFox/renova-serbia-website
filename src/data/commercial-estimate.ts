@@ -1,4 +1,4 @@
-import { jobKinds, services, type Lang } from "@/data/site";
+import { services, type Lang } from "@/data/site";
 import type { LandingId } from "@/data/commercial-paths";
 
 /**
@@ -18,17 +18,25 @@ const rate = (id: string) => {
   const item = services.find((s) => s.n === id)!;
   return { low: item.low, high: item.high };
 };
-const job = (id: "cosmetic" | "turnkey") => jobKinds.find((j) => j.id === id)!;
 
 export type Scope = "refresh" | "full";
 export type OptId = "partitions" | "ceilings" | "wet" | "power" | "data" | "floor";
 
 export const WALL_HEIGHT = 2.7;
 
-export const scopeRates: Record<Scope, { low: number; high: number }> = {
-  refresh: { low: job("cosmetic").low, high: job("cosmetic").high },
-  full: { low: job("turnkey").low, high: job("turnkey").high },
+/**
+ * Labour for commercial fit-outs, by format. Cafés pay less than offices, restaurants more
+ * because of the kitchen and wet rooms — but not the apartment turnkey band of 250–400.
+ * Checked against what small operators in Belgrade actually take, 2026-12-05.
+ * Extras still use the home trade rates (drywall, tile, points).
+ */
+export const scopeRatesByKind: Record<LandingId, Record<Scope, { low: number; high: number }>> = {
+  cafe: { refresh: { low: 25, high: 40 }, full: { low: 130, high: 180 } },
+  office: { refresh: { low: 30, high: 50 }, full: { low: 150, high: 220 } },
+  restaurant: { refresh: { low: 90, high: 140 }, full: { low: 200, high: 280 } },
+  hub: { refresh: { low: 30, high: 50 }, full: { low: 150, high: 220 } },
 };
+export const scopeRates = scopeRatesByKind.hub;
 export const scopeJob = { refresh: "cosmetic", full: "turnkey" } as const;
 
 type OptDef = {
@@ -61,7 +69,7 @@ export const optionsFor: Record<LandingId, OptId[]> = {
 
 export const areaRange: Record<LandingId, { min: number; max: number; start: number }> = {
   hub: { min: 15, max: 300, start: 80 },
-  cafe: { min: 15, max: 200, start: 60 },
+  cafe: { min: 15, max: 200, start: 30 },
   restaurant: { min: 30, max: 400, start: 120 },
   office: { min: 20, max: 400, start: 100 },
 };
@@ -76,9 +84,9 @@ export const scenarios: Record<LandingId, Scenario[]> = {
     { area: 80, scope: "full", picks: { partitions: 20, ceilings: 1 } },
   ],
   cafe: [
-    { area: 40, scope: "refresh", picks: {} },
-    { area: 60, scope: "full", picks: {} },
-    { area: 60, scope: "full", picks: { wet: 8, power: 6, ceilings: 1 } },
+    { area: 30, scope: "refresh", picks: {} },
+    { area: 30, scope: "full", picks: {} },
+    { area: 40, scope: "full", picks: { wet: 8, power: 6, ceilings: 1 } },
   ],
   restaurant: [
     { area: 80, scope: "refresh", picks: {} },
@@ -97,8 +105,8 @@ export type Line = { id: "base" | OptId; qty: number; low: number; high: number 
 const round100 = (n: number) => Math.round(n / 100) * 100;
 
 /** Labour range in EUR, rounded to 100. Lines are the exact (unrounded) parts. */
-export function commercialEstimate(area: number, scope: Scope, picks: Picks) {
-  const base = scopeRates[scope];
+export function commercialEstimate(area: number, scope: Scope, picks: Picks, id: LandingId = "hub") {
+  const base = scopeRatesByKind[id][scope];
   const lines: Line[] = [{ id: "base", qty: area, low: base.low * area, high: base.high * area }];
   for (const id of Object.keys(picks) as OptId[]) {
     const def = optionDefs[id];
