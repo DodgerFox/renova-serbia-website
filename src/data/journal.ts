@@ -146,7 +146,7 @@ export function getCategory(id: string) {
 
 export function articleHead(lang: Lang, origin: string, article: ArticleHeadData | undefined) {
   if (!article) return { meta: [] };
-  return pageHead(lang, origin, articlePath(lang, article.slug), article.title, article.description, articleJson(lang, origin, article));
+  return pageHead(lang, origin, articlePath(lang, article.slug), article.title, article.description, articleJson(lang, origin, article), "article");
 }
 
 export function categoryHead(lang: Lang, origin: string, id: string) {
@@ -165,7 +165,7 @@ export function articlesIndexHead(lang: Lang, origin: string) {
   ]));
 }
 
-function pageHead(lang: Lang, origin: string, path: string, title: string, description: string, json: unknown) {
+function pageHead(lang: Lang, origin: string, path: string, title: string, description: string, json: unknown, ogType: "article" | "website" = "website") {
   const url = origin ? `${origin}${path}` : path;
   const image = origin ? `${origin}/og.jpg` : "/og.jpg";
   const fullTitle = `${title} | NOVA`;
@@ -190,7 +190,7 @@ function pageHead(lang: Lang, origin: string, path: string, title: string, descr
       },
       { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
       { name: "author", content: "NOVA" },
-      { property: "og:type", content: "article" },
+      { property: "og:type", content: ogType },
       { property: "og:title", content: fullTitle },
       { property: "og:description", content: description },
       { property: "og:url", content: url },
