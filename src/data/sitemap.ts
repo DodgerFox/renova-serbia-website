@@ -1,6 +1,7 @@
 // Server-only: reads the full article list (see src/data/articles.ts).
 import { articlePath, articles, articlesPath, categories, categoryPath } from "@/data/articles";
 import { clientsPath, estimatePath, lightPath } from "@/data/clients";
+import { commercialKinds, commercialPath } from "@/data/commercial-paths";
 import type { Lang } from "@/data/site";
 
 const paths: Record<Lang, string> = { ru: "/", en: "/en", sr: "/sr" };
@@ -24,6 +25,10 @@ export function sitemapXml(origin: string) {
     }
   };
   journal(articlesPath, "0.8");
+  journal((lang) => commercialPath(lang), "0.8");
+  for (const kind of commercialKinds) {
+    journal((lang) => commercialPath(lang, kind), "0.8");
+  }
   journal(clientsPath, "0.7");
   journal(lightPath, "0.7");
   journal(estimatePath, "0.7");

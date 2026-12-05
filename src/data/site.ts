@@ -49,7 +49,7 @@ export const faqs: { q: L; a: L }[] = [
   { q: t("Есть гарантия?", "Is there a warranty?", "Ima li garancije?"), a: t("Да, на работы бригады. Срок фиксируем в договоре вместе с перечнем работ.", "Yes, on our work. The term sits in the contract with the scope.", "Da, na naše radove. Rok stoji u ugovoru uz spisak radova.") },
 ];
 
-export const showcases: { src: string; label: L; kicker: L; title: L; text: L }[] = [
+export const showcases: { src: string; label: L; kicker: L; title: L; text: L; commercial?: boolean }[] = [
   {
     src: "/photos/hero-clean.webp",
     label: t("Под чистовую", "To finish", "Za završnicu"),
@@ -59,6 +59,7 @@ export const showcases: { src: string; label: L; kicker: L; title: L; text: L }[
   },
   {
     src: "/photos/commercial.webp",
+    commercial: true,
     label: t("Коммерция", "Commercial", "Komercijala"),
     kicker: t("Помещения", "Premises", "Lokali"),
     title: t("Офис, кафе, магазин", "Office, café, shop", "Kancelarija, kafić, radnja"),

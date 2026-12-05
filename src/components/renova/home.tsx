@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Check, ChevronDown, ChevronLeft, ChevronRight, Mail, Menu, MessageCircle, Phone, Ruler, Send, X } from "lucide-react";
 import { articlePath, articlesPath, categories, journalCopy, type ArticleCardView } from "@/data/journal";
 import { clientsCopy, clientsPath } from "@/data/clients";
+import { commercialMore, commercialNav, commercialPath } from "@/data/commercial-paths";
 import { sendLead } from "@/lib/lead";
 import {
   crewConditions,
@@ -80,6 +81,9 @@ export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView
                 {label}
               </a>
             ))}
+            <a href={commercialPath(lang)} className="transition-colors hover:text-ink">
+              {commercialNav[lang]}
+            </a>
             <a href={clientsPath(lang)} className="transition-colors hover:text-ink">
               {clientsCopy[lang].nav}
             </a>
@@ -122,6 +126,9 @@ export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView
                 {label}
               </a>
             ))}
+            <a href={commercialPath(lang)} className="block py-3 text-base" onClick={() => setOpen(false)}>
+              {commercialNav[lang]}
+            </a>
             <a href={clientsPath(lang)} className="block py-3 text-base" onClick={() => setOpen(false)}>
               {clientsCopy[lang].nav}
             </a>
@@ -288,6 +295,9 @@ export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView
           <div>
             <p className="font-display font-bold">NOVA</p>
             <p className="text-sm text-muted">{copy.footer}</p>
+            <a href={commercialPath(lang)} className="mt-1 inline-block text-sm font-semibold text-copper-text">
+              {commercialMore[lang]}
+            </a>
           </div>
           <Contacts />
         </div>
@@ -378,7 +388,7 @@ function applyText(lang: Lang, role: string) {
   return `Здравствуйте! Хочу в бригаду NOVA. Специальность: ${role}.`;
 }
 
-function ContactModal({
+export function ContactModal({
   lang,
   message,
   onClose,
@@ -505,7 +515,7 @@ function LangSwitch({ lang }: { lang: Lang }) {
   );
 }
 
-function Contacts() {
+export function Contacts() {
   return (
     <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold">
       <a href={`tel:+${PHONE_E164}`} className="inline-flex items-center gap-1.5">
@@ -633,6 +643,14 @@ function WorkSlider({ lang }: { lang: Lang }) {
         ))}
       </div>
       <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">{slide.text[lang]}</p>
+      <div className="mt-1 min-h-11">
+        {slide.commercial ? (
+          <a href={commercialPath(lang)} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-copper-text">
+            {commercialMore[lang]}
+            <ArrowUpRight className="size-4" aria-hidden="true" />
+          </a>
+        ) : null}
+      </div>
     </div>
   );
 }
@@ -877,8 +895,26 @@ function QuoteModal({ lang, onClose, onLock }: { lang: Lang; onClose: () => void
   );
 }
 
-function Request({ lang, quote }: { lang: Lang; quote: string | null }) {
+/** Optional "type of premises" chips; the picked label is prepended to the comment sent with the lead. */
+export type RequestKinds = { label: string; options: { id: string; label: string }[]; initial: string };
+
+export function Request({
+  lang,
+  quote,
+  title,
+  lead,
+  notePh,
+  kinds,
+}: {
+  lang: Lang;
+  quote: string | null;
+  title?: string;
+  lead?: string;
+  notePh?: string;
+  kinds?: RequestKinds;
+}) {
   const copy = ui[lang];
+  const [kind, setKind] = useState(kinds?.initial ?? "");
   const [channel, setChannel] = useState<Channel>("phone");
   const [dial, setDial] = useState("381");
   const [national, setNational] = useState("");
@@ -913,7 +949,9 @@ function Request({ lang, quote }: { lang: Lang; quote: string | null }) {
     setInvalid(false);
     setState("sending");
     try {
-      const result = await sendLead({ data: { channel, contact: value, comment, quote: quote ?? "" } });
+      const kindLabel = kinds?.options.find((item) => item.id === kind)?.label;
+      const fullComment = kinds && kindLabel ? `${kinds.label}: ${kindLabel}. ${comment}`.trim() : comment;
+      const result = await sendLead({ data: { channel, contact: value, comment: fullComment, quote: quote ?? "" } });
       setState(result.ok ? "sent" : "error");
       setToast(result.ok ? "sent" : "error");
     } catch {
@@ -934,8 +972,8 @@ function Request({ lang, quote }: { lang: Lang; quote: string | null }) {
     <section id="request" className="border-t border-line bg-cream">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 lg:grid-cols-2">
         <div>
-          <h2 className="font-display text-4xl font-bold">{copy.requestTitle}</h2>
-          <p className="mt-4 text-muted">{copy.requestLead}</p>
+          <h2 className="font-display text-4xl font-bold break-words">{title ?? copy.requestTitle}</h2>
+          <p className="mt-4 text-muted">{lead ?? copy.requestLead}</p>
           <div className="mt-6">
             <Contacts />
           </div>
@@ -1005,6 +1043,26 @@ function Request({ lang, quote }: { lang: Lang; quote: string | null }) {
             </div>
             {invalid ? <p id="lead-contact-error" role="alert" className="text-sm text-copper-text">{copy.badContact}</p> : null}
           </div>
+          {kinds ? (
+            <fieldset className="grid gap-2">
+              <legend className="text-sm font-semibold">{kinds.label}</legend>
+              <div className="flex flex-wrap gap-2">
+                {kinds.options.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    aria-pressed={kind === item.id}
+                    onClick={() => setKind(item.id)}
+                    className={`h-10 rounded-full px-4 text-sm font-semibold ${
+                      kind === item.id ? "bg-ink text-cream" : "border border-line bg-paper"
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+            </fieldset>
+          ) : null}
           <label className="grid gap-1 text-sm font-semibold">
             {copy.note}
             <textarea
@@ -1013,7 +1071,7 @@ function Request({ lang, quote }: { lang: Lang; quote: string | null }) {
               rows={3}
               maxLength={1000}
               className="rounded-2xl border border-line bg-paper px-4 py-3 font-medium"
-              placeholder={copy.notePh}
+              placeholder={notePh ?? copy.notePh}
             />
           </label>
           {quote ? <p className="text-sm text-muted">{copy.quoteAttached}</p> : null}
