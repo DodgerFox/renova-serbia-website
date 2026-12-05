@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Check, Phone } from "lucide-react";
+import { CommercialEstimator } from "@/components/renova/commercial-estimate";
 import { ContactModal, Contacts, Request, type RequestKinds } from "@/components/renova/home";
 import { commercialUi, landings } from "@/data/commercial";
 import { commercialKinds, commercialPath, type LandingId } from "@/data/commercial-paths";
@@ -15,6 +16,7 @@ export function CommercialLanding({ lang, id, articles }: { lang: Lang; id: Land
   const copy = landings[id][lang];
   const ui = commercialUi[lang];
   const [contactOpen, setContactOpen] = useState(false);
+  const [savedQuote, setSavedQuote] = useState<string | null>(null);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -136,6 +138,10 @@ export function CommercialLanding({ lang, id, articles }: { lang: Lang; id: Land
                 {ui.ctaSecondary}
               </button>
             </div>
+            <a href="#estimator" className="mt-3 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-copper-text">
+              {ui.ctaCalc}
+              <ArrowUpRight className="size-4" aria-hidden="true" />
+            </a>
           </div>
           <div className="min-w-0 lg:col-span-6">
             <img
@@ -277,6 +283,15 @@ export function CommercialLanding({ lang, id, articles }: { lang: Lang; id: Land
           </div>
         </section>
 
+        <CommercialEstimator
+          lang={lang}
+          id={id}
+          onLock={(text) => {
+            setSavedQuote(text);
+            window.setTimeout(() => document.getElementById("request")?.scrollIntoView({ behavior: "smooth", block: "start" }), 40);
+          }}
+        />
+
         <section className="mx-auto max-w-6xl px-5 py-16">
           <h2 className={sectionTitle}>{ui.trustTitle}</h2>
           <p className="mt-3 max-w-xl text-muted">{ui.trustLead}</p>
@@ -346,7 +361,7 @@ export function CommercialLanding({ lang, id, articles }: { lang: Lang; id: Land
           </section>
         ) : null}
 
-        <Request lang={lang} quote={null} title={copy.formTitle} lead={copy.formLead} notePh={copy.notePh} kinds={kinds} />
+        <Request lang={lang} quote={savedQuote} title={copy.formTitle} lead={copy.formLead} notePh={copy.notePh} kinds={kinds} />
       </main>
 
       <footer className="border-t border-line">

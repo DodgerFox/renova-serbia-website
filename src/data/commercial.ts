@@ -1,5 +1,7 @@
 import type { Lang } from "@/data/site";
 import type { CommercialKind, LandingId } from "@/data/commercial-paths";
+import { commercialEstimate, money, scenarios } from "@/data/commercial-estimate";
+import { estimateCopy } from "@/data/commercial-estimate-copy";
 
 type Pair = readonly [string, string];
 
@@ -36,6 +38,7 @@ export type LandingCopy = {
 };
 
 export type CommercialUi = {
+  ctaCalc: string;
   home: string;
   hub: string;
   ctaPrimary: string;
@@ -65,6 +68,7 @@ export type CommercialUi = {
 
 export const commercialUi: Record<Lang, CommercialUi> = {
   ru: {
+    ctaCalc: "Прикинуть стоимость",
     home: "Главная",
     hub: "Коммерческие помещения",
     ctaPrimary: "Бесплатный замер",
@@ -106,6 +110,7 @@ export const commercialUi: Record<Lang, CommercialUi> = {
     footer: "Ремонт квартир и коммерческих помещений · Белград и Нови-Сад",
   },
   en: {
+    ctaCalc: "Estimate the cost",
     home: "Home",
     hub: "Commercial premises",
     ctaPrimary: "Book a free site visit",
@@ -147,6 +152,7 @@ export const commercialUi: Record<Lang, CommercialUi> = {
     footer: "Apartment and commercial renovation · Belgrade and Novi Sad",
   },
   sr: {
+    ctaCalc: "Okvirna cena",
     home: "Početna",
     hub: "Poslovni prostori",
     ctaPrimary: "Besplatno merenje",
@@ -232,7 +238,7 @@ const hub: Record<Lang, LandingCopy> = {
       ["Сдача", "Совместный осмотр, устранение замечаний, гарантия на работы."],
     ],
     priceTitle: "Из чего складывается цена",
-    priceLead: "Точную сумму называем после замера. На итог влияет:",
+    priceLead: "Ориентир по работе посчитает калькулятор ниже, точную сумму называем после замера. На итог влияет:",
     price: [
       "Исходное состояние: «бетонная коробка» или помещение после прошлого арендатора и сколько демонтировать",
       "Инженерия: сколько линий и мощности нужно, где вода и слив, трассы под вентиляцию",
@@ -299,7 +305,7 @@ const hub: Record<Lang, LandingCopy> = {
       ["Handover", "A walkthrough together, snagging, and a warranty on the work."],
     ],
     priceTitle: "What sets the price",
-    priceLead: "We name the exact figure after the site visit. The total depends on:",
+    priceLead: "A labour guide is in the calculator below; we name the exact figure after the site visit. The total depends on:",
     price: [
       "The starting point: a bare shell or a unit after the last tenant, and how much comes out",
       "Services: how many circuits and how much power, where water and drains go, routes for ventilation",
@@ -366,7 +372,7 @@ const hub: Record<Lang, LandingCopy> = {
       ["Primopredaja", "Zajednički pregled, otklanjanje primedbi, garancija na rad."],
     ],
     priceTitle: "Od čega zavisi cena",
-    priceLead: "Tačan iznos dajemo posle merenja. Na zbir utiču:",
+    priceLead: "Orijentir za rad je u kalkulatoru ispod, a tačan iznos dajemo posle merenja. Na zbir utiču:",
     price: [
       "Polazno stanje: siva faza ili lokal posle prethodnog zakupca i koliko treba rušiti",
       "Instalacije: koliko vodova i snage treba, gde su voda i odvod, trase za ventilaciju",
@@ -435,7 +441,7 @@ const cafe: Record<Lang, LandingCopy> = {
       ["Сдача под монтаж бара", "Совместный осмотр, замечания, гарантия на работы. Дальше заезжают мебель и техника."],
     ],
     priceTitle: "Что влияет на цену кофейни",
-    priceLead: "Точную сумму называем после замера. На итог влияет:",
+    priceLead: "Ориентир по работе посчитает калькулятор ниже, точную сумму называем после замера. На итог влияет:",
     price: [
       "Сколько техники и какая мощность нужна",
       "Где бар относительно воды и канализации",
@@ -500,7 +506,7 @@ const cafe: Record<Lang, LandingCopy> = {
       ["Ready for the bar", "A walkthrough, snagging, warranty on the work. Then furniture and equipment go in."],
     ],
     priceTitle: "What sets the price of a coffee shop",
-    priceLead: "We name the exact figure after the site visit. The total depends on:",
+    priceLead: "A labour guide is in the calculator below; we name the exact figure after the site visit. The total depends on:",
     price: [
       "How much equipment and how much power it needs",
       "Where the bar sits relative to water and drains",
@@ -565,7 +571,7 @@ const cafe: Record<Lang, LandingCopy> = {
       ["Predaja za montažu šanka", "Zajednički pregled, primedbe, garancija na rad. Zatim ulaze nameštaj i oprema."],
     ],
     priceTitle: "Šta utiče na cenu kafića",
-    priceLead: "Tačan iznos dajemo posle merenja. Na zbir utiču:",
+    priceLead: "Orijentir za rad je u kalkulatoru ispod, a tačan iznos dajemo posle merenja. Na zbir utiču:",
     price: [
       "Koliko opreme i koja snaga je potrebna",
       "Gde je šank u odnosu na vodu i kanalizaciju",
@@ -634,7 +640,7 @@ const restaurant: Record<Lang, LandingCopy> = {
       ["Сдача под оборудование", "Совместный осмотр, замечания, гарантия на работы. Дальше монтаж кухни и мебели."],
     ],
     priceTitle: "Что влияет на цену ресторана",
-    priceLead: "Точную сумму называем после замера. На итог влияет:",
+    priceLead: "Ориентир по работе посчитает калькулятор ниже, точную сумму называем после замера. На итог влияет:",
     price: [
       "Площадь и набор зон: кухня, заготовочная, зал, бар, санузлы",
       "Оборудование кухни и нужная мощность",
@@ -701,7 +707,7 @@ const restaurant: Record<Lang, LandingCopy> = {
       ["Ready for equipment", "A walkthrough, snagging, warranty on the work. Then the kitchen and furniture go in."],
     ],
     priceTitle: "What sets the price of a restaurant",
-    priceLead: "We name the exact figure after the site visit. The total depends on:",
+    priceLead: "A labour guide is in the calculator below; we name the exact figure after the site visit. The total depends on:",
     price: [
       "Size and zones: kitchen, prep, dining room, bar, toilets",
       "Kitchen equipment and the power it needs",
@@ -768,7 +774,7 @@ const restaurant: Record<Lang, LandingCopy> = {
       ["Predaja za opremu", "Zajednički pregled, primedbe, garancija na rad. Zatim montaža kuhinje i nameštaja."],
     ],
     priceTitle: "Šta utiče na cenu restorana",
-    priceLead: "Tačan iznos dajemo posle merenja. Na zbir utiču:",
+    priceLead: "Orijentir za rad je u kalkulatoru ispod, a tačan iznos dajemo posle merenja. Na zbir utiču:",
     price: [
       "Površina i zone: kuhinja, priprema, sala, šank, toaleti",
       "Oprema kuhinje i potrebna snaga",
@@ -838,7 +844,7 @@ const office: Record<Lang, LandingCopy> = {
       ["Сдача под переезд", "Совместный осмотр, замечания, уборка, гарантия на работы."],
     ],
     priceTitle: "Что влияет на цену офиса",
-    priceLead: "Точную сумму называем после замера. На итог влияет:",
+    priceLead: "Ориентир по работе посчитает калькулятор ниже, точную сумму называем после замера. На итог влияет:",
     price: [
       "Площадь и сколько перегородок нужно",
       "Звукоизоляция: где и насколько",
@@ -904,7 +910,7 @@ const office: Record<Lang, LandingCopy> = {
       ["Ready to move in", "A walkthrough, snagging, cleaning and a warranty on the work."],
     ],
     priceTitle: "What sets the price of an office",
-    priceLead: "We name the exact figure after the site visit. The total depends on:",
+    priceLead: "A labour guide is in the calculator below; we name the exact figure after the site visit. The total depends on:",
     price: [
       "Size and how many partitions you need",
       "Sound insulation: where and how much",
@@ -970,7 +976,7 @@ const office: Record<Lang, LandingCopy> = {
       ["Predaja za useljenje", "Zajednički pregled, primedbe, čišćenje, garancija na rad."],
     ],
     priceTitle: "Šta utiče na cenu kancelarije",
-    priceLead: "Tačan iznos dajemo posle merenja. Na zbir utiču:",
+    priceLead: "Orijentir za rad je u kalkulatoru ispod, a tačan iznos dajemo posle merenja. Na zbir utiču:",
     price: [
       "Površina i koliko pregrada treba",
       "Zvučna izolacija: gde i koliko",
@@ -996,4 +1002,37 @@ const office: Record<Lang, LandingCopy> = {
   },
 };
 
-export const landings: Record<LandingId, Record<Lang, LandingCopy>> = { hub, cafe, restaurant, office };
+const raw: Record<LandingId, Record<Lang, LandingCopy>> = { hub, cafe, restaurant, office };
+
+const costQuestion: Record<LandingId, Record<Lang, string>> = {
+  hub: { ru: "Сколько стоит ремонт коммерческого помещения?", en: "How much does a commercial fit-out cost?", sr: "Koliko košta renoviranje poslovnog prostora?" },
+  cafe: { ru: "Сколько стоит ремонт кофейни?", en: "How much does a coffee shop fit-out cost?", sr: "Koliko košta renoviranje kafića?" },
+  restaurant: { ru: "Сколько стоит ремонт ресторана?", en: "How much does a restaurant fit-out cost?", sr: "Koliko košta renoviranje restorana?" },
+  office: { ru: "Сколько стоит ремонт офиса?", en: "How much does an office fit-out cost?", sr: "Koliko košta renoviranje kancelarije?" },
+};
+
+/** One FAQ answer per page, computed from the same rates as the calculator so the two never disagree. */
+function costAnswer(id: LandingId, lang: Lang) {
+  const area = scenarios[id][1].area;
+  const out = commercialEstimate(area, "full", {});
+  const range = `${money(out.low, lang)}–${money(out.high, lang)} €`;
+  const noun = estimateCopy[lang].nouns[id];
+  if (lang === "en")
+    return `The calculator on this page gives a labour guide. For example, ${/^[aeiou]/i.test(noun) ? "an" : "a"} ${noun.toLowerCase()} of ${area} m² on the turnkey level is roughly ${range} for labour, materials separate. It is a guide at the same rates as the home-page calculator; we fix the exact quote after a free site visit.`;
+  if (lang === "sr")
+    return `Kalkulator na ovoj stranici daje orijentir za rad. Na primer, ${noun.toLowerCase()} od ${area} m² na nivou „ključ u ruke“ je okvirno ${range} za rad, materijal odvojeno. To je orijentir po istim cenama kao kalkulator na početnoj; tačan predračun fiksiramo posle besplatnog merenja.`;
+  return `Ориентир по работе считает калькулятор на этой странице. Например, ${noun.toLowerCase()} ${area} м² на уровне «под ключ» — примерно ${range} за работу, материалы отдельно. Это ориентир по тем же ставкам, что в калькуляторе на главной; точную смету фиксируем после бесплатного замера.`;
+}
+
+export const landings: Record<LandingId, Record<Lang, LandingCopy>> = Object.fromEntries(
+  (Object.keys(raw) as LandingId[]).map((id) => [
+    id,
+    Object.fromEntries(
+      (["ru", "en", "sr"] as const).map((lang) => {
+        const copy = raw[id][lang];
+        const faq: Pair[] = [[costQuestion[id][lang], costAnswer(id, lang)], ...copy.faq];
+        return [lang, { ...copy, faq }];
+      }),
+    ),
+  ]),
+) as unknown as Record<LandingId, Record<Lang, LandingCopy>>;
