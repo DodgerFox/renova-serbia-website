@@ -1,13 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { EstimateLanding } from "@/components/renova/clients";
-import { estimateCopy } from "@/data/clients";
+import { clientsHead } from "@/data/clients-seo";
+import { getClientsHead } from "@/lib/clients-data";
 
 export const Route = createFileRoute("/clients/estimate")({
-  head: () => ({
-    meta: [
-      { title: estimateCopy.ru.h1 + " — NOVA" },
-      { name: "description", content: estimateCopy.ru.lead },
-    ],
-  }),
+  loader: () => getClientsHead({ data: { lang: "ru", page: "estimate" } }),
+  head: ({ loaderData }) => clientsHead("ru", "estimate", loaderData),
   component: () => <EstimateLanding lang="ru" />,
 });

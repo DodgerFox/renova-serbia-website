@@ -1,6 +1,6 @@
 // Server-only: reads the full article list (see src/data/articles.ts).
 import { articlePath, articles, articlesPath, categories, categoryPath } from "@/data/articles";
-import { clientsPath, estimatePath, lightPath } from "@/data/clients";
+import { clientsPath, estimatePath, lightPath } from "@/data/clients-paths";
 import { commercialKinds, commercialPath } from "@/data/commercial-paths";
 import type { Lang } from "@/data/site";
 

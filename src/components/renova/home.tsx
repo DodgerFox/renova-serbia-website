@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Check, ChevronDown, ChevronLeft, ChevronRight, Mail, Menu, MessageCircle, Phone, Ruler, Send, X } from "lucide-react";
 import { articlePath, articlesPath, categories, journalCopy, type ArticleCardView } from "@/data/journal";
-import { clientsCopy, clientsPath } from "@/data/clients";
+import { clientsCopy, clientsPath } from "@/data/clients-paths";
 import { commercialMore, commercialNav, commercialPath } from "@/data/commercial-paths";
 import { sendLead } from "@/lib/lead";
 import {

@@ -1,13 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { LightLanding } from "@/components/renova/clients";
-import { lightCopy } from "@/data/clients";
+import { clientsHead } from "@/data/clients-seo";
+import { getClientsHead } from "@/lib/clients-data";
 
 export const Route = createFileRoute("/clients/light")({
-  head: () => ({
-    meta: [
-      { title: lightCopy.ru.h1 + " — NOVA" },
-      { name: "description", content: lightCopy.ru.lead },
-    ],
-  }),
+  loader: () => getClientsHead({ data: { lang: "ru", page: "light" } }),
+  head: ({ loaderData }) => clientsHead("ru", "light", loaderData),
   component: () => <LightLanding lang="ru" />,
 });
