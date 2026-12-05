@@ -1413,6 +1413,7 @@ const costQuestion: Record<LandingId, Record<Lang, string>> = {
   hub: { ru: "Сколько стоит ремонт коммерческого помещения?", en: "How much does a commercial fit-out cost?", sr: "Koliko košta renoviranje poslovnog prostora?" },
   cafe: { ru: "Сколько стоит ремонт кофейни?", en: "How much does a coffee shop fit-out cost?", sr: "Koliko košta renoviranje kafića?" },
   restaurant: { ru: "Сколько стоит ремонт ресторана?", en: "How much does a restaurant fit-out cost?", sr: "Koliko košta renoviranje restorana?" },
+  office: { ru: "Сколько стоит ремонт офиса?", en: "How much does an office fit-out cost?", sr: "Koliko košta renoviranje kancelarije?" },
   shop: { ru: "Сколько стоит ремонт магазина?", en: "How much does a shop fit-out cost?", sr: "Koliko košta renoviranje prodavnice?" },
   salon: { ru: "Сколько стоит ремонт салона?", en: "How much does a salon fit-out cost?", sr: "Koliko košta renoviranje salona?" },
   clinic: { ru: "Сколько стоит ремонт кабинета?", en: "How much does a clinic fit-out cost?", sr: "Koliko košta renoviranje ordinacije?" },
