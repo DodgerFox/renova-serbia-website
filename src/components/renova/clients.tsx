@@ -110,6 +110,53 @@ export function ClientsIndex({ lang }: { lang: Lang }) {
   );
 }
 
+function Trust({ items }: { items: readonly string[] }) {
+  return (
+    <ul className="mt-8 grid grid-cols-2 gap-3 text-sm">
+      {items.map((item) => (
+        <li key={item} className="rounded-2xl border border-line bg-cream px-3 py-3 font-semibold">
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Steps({ title, steps }: { title: string; steps: readonly (readonly [string, string])[] }) {
+  return (
+    <section className="mt-12">
+      <h2 className="font-display text-3xl font-bold">{title}</h2>
+      <ol className="mt-4 grid gap-3">
+        {steps.map(([name, text], index) => (
+          <li key={name} className="grid grid-cols-[2rem_1fr] gap-3 rounded-2xl border border-line bg-cream px-4 py-3">
+            <span className="font-display text-lg font-bold text-copper">{index + 1}</span>
+            <span>
+              <span className="font-semibold">{name}. </span>
+              <span className="text-muted">{text}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+function Faq({ title, items }: { title: string; items: readonly (readonly [string, string])[] }) {
+  return (
+    <section className="mt-12">
+      <h2 className="font-display text-3xl font-bold">{title}</h2>
+      <dl className="mt-4 divide-y divide-line border-y border-line">
+        {items.map(([q, a]) => (
+          <div key={q} className="py-4">
+            <dt className="font-semibold">{q}</dt>
+            <dd className="mt-1 text-muted">{a}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
 export function LightLanding({ lang }: { lang: Lang }) {
   const copy = lightCopy[lang];
   const [kwh, setKwh] = useState(900);
@@ -123,6 +170,16 @@ export function LightLanding({ lang }: { lang: Lang }) {
       <p className="mt-4 text-sm font-semibold uppercase tracking-widest text-copper">{copy.kicker}</p>
       <h1 className="mt-3 font-display text-4xl font-bold">{copy.h1}</h1>
       <p className="mt-4 text-lg text-muted">{copy.lead}</p>
+      <Trust items={copy.trust} />
+
+      <h2 className="mt-12 font-display text-3xl font-bold">{copy.problemTitle}</h2>
+      <div className="mt-4 grid gap-3">
+        {copy.problem.map((paragraph) => (
+          <p key={paragraph} className="text-muted">
+            {paragraph}
+          </p>
+        ))}
+      </div>
 
       <section className="mt-10 rounded-card border border-line bg-cream p-6">
         <label className="text-sm font-semibold" htmlFor="kwh">
@@ -149,23 +206,29 @@ export function LightLanding({ lang }: { lang: Lang }) {
         </dl>
         <p className="mt-4 text-sm">
           {copy.zone}: <strong>{zone}</strong>
-          {result.zone === "red" ? " · +21,8%" : ""}
           {" · "}
           {Math.round((result.after - result.now) * 12).toLocaleString("sr-RS")} RSD {copy.year}
         </p>
+        {result.zone === "red" ? <p className="mt-2 text-sm font-semibold text-copper">{copy.redHint}</p> : null}
         <p className="mt-3 text-xs text-muted">{copy.note}</p>
       </section>
 
       <h2 className="mt-12 font-display text-3xl font-bold">{copy.works}</h2>
       <ul className="mt-4 divide-y divide-line border-y border-line">
-        {copy.items.map(([name, text, price]) => (
-          <li key={name} className="grid gap-1 py-4 sm:grid-cols-[8rem_1fr_auto] sm:items-baseline">
-            <span className="font-display font-bold">{name}</span>
-            <span className="text-muted">{text}</span>
-            <span className="font-semibold">{price}</span>
+        {copy.items.map(([name, text, price, why]) => (
+          <li key={name} className="py-4">
+            <div className="grid gap-1 sm:grid-cols-[8rem_1fr_auto] sm:items-baseline">
+              <span className="font-display font-bold">{name}</span>
+              <span className="text-muted">{text}</span>
+              <span className="font-semibold">{price}</span>
+            </div>
+            <p className="mt-1 text-sm text-muted">{why}</p>
           </li>
         ))}
       </ul>
+
+      <Steps title={copy.stepsTitle} steps={copy.steps} />
+      <Faq title={copy.faqTitle} items={copy.faq} />
       <LeadForm lang={lang} source="лендинг: счёт за свет" />
     </Shell>
   );
@@ -181,8 +244,18 @@ export function EstimateLanding({ lang }: { lang: Lang }) {
       <p className="mt-4 text-sm font-semibold uppercase tracking-widest text-copper">{copy.kicker}</p>
       <h1 className="mt-3 font-display text-4xl font-bold">{copy.h1}</h1>
       <p className="mt-4 text-lg text-muted">{copy.lead}</p>
+      <Trust items={copy.trust} />
 
-      <h2 className="mt-10 font-display text-2xl font-bold">{copy.why}</h2>
+      <h2 className="mt-12 font-display text-3xl font-bold">{copy.problemTitle}</h2>
+      <div className="mt-4 grid gap-3">
+        {copy.problem.map((paragraph) => (
+          <p key={paragraph} className="text-muted">
+            {paragraph}
+          </p>
+        ))}
+      </div>
+
+      <h2 className="mt-12 font-display text-3xl font-bold">{copy.why}</h2>
       <ul className="mt-4 grid gap-3">
         {copy.points.map((point) => (
           <li key={point} className="rounded-2xl border border-line bg-cream px-4 py-3">
@@ -191,18 +264,24 @@ export function EstimateLanding({ lang }: { lang: Lang }) {
         ))}
       </ul>
 
-      <h2 className="mt-10 font-display text-2xl font-bold">{copy.levels}</h2>
+      <h2 className="mt-12 font-display text-3xl font-bold">{copy.levels}</h2>
       <ul className="mt-4 divide-y divide-line border-y border-line">
         {copy.rows.map(([name, text, price]) => (
-          <li key={name} className="grid gap-1 py-4 sm:grid-cols-[8rem_1fr_auto] sm:items-baseline">
-            <span className="font-display font-bold">{name}</span>
-            <span className="text-muted">{text}</span>
-            <span className="font-semibold">{price}</span>
+          <li key={name} className="py-4">
+            <div className="grid gap-1 sm:grid-cols-[8rem_1fr_auto] sm:items-baseline">
+              <span className="font-display font-bold">{name}</span>
+              <span className="text-muted">{text}</span>
+              <span className="font-semibold">{price}</span>
+            </div>
           </li>
         ))}
       </ul>
       <p className="mt-3 text-sm text-muted">{copy.foot}</p>
+
+      <Steps title={copy.stepsTitle} steps={copy.steps} />
+      <Faq title={copy.faqTitle} items={copy.faq} />
       <LeadForm lang={lang} source="лендинг: смета для агентства" />
     </Shell>
   );
+
 }
