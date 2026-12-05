@@ -34,6 +34,9 @@ export const scopeRatesByKind: Record<LandingId, Record<Scope, { low: number; hi
   cafe: { refresh: { low: 25, high: 40 }, full: { low: 130, high: 180 } },
   office: { refresh: { low: 30, high: 50 }, full: { low: 150, high: 220 } },
   restaurant: { refresh: { low: 90, high: 140 }, full: { low: 200, high: 280 } },
+  shop: { refresh: { low: 25, high: 45 }, full: { low: 100, high: 160 } },
+  salon: { refresh: { low: 30, high: 50 }, full: { low: 120, high: 190 } },
+  clinic: { refresh: { low: 40, high: 60 }, full: { low: 160, high: 240 } },
   hub: { refresh: { low: 30, high: 50 }, full: { low: 150, high: 220 } },
 };
 export const scopeRates = scopeRatesByKind.hub;
@@ -65,6 +68,9 @@ export const optionsFor: Record<LandingId, OptId[]> = {
   cafe: ["wet", "power", "ceilings", "partitions", "floor"],
   restaurant: ["wet", "power", "ceilings", "partitions", "floor"],
   office: ["partitions", "ceilings", "data", "power", "wet", "floor"],
+  shop: ["partitions", "ceilings", "power", "floor"],
+  salon: ["wet", "power", "ceilings", "partitions", "floor"],
+  clinic: ["wet", "power", "partitions", "ceilings", "floor"],
 };
 
 export const areaRange: Record<LandingId, { min: number; max: number; start: number }> = {
@@ -72,6 +78,9 @@ export const areaRange: Record<LandingId, { min: number; max: number; start: num
   cafe: { min: 15, max: 200, start: 30 },
   restaurant: { min: 30, max: 400, start: 120 },
   office: { min: 20, max: 400, start: 100 },
+  shop: { min: 20, max: 300, start: 50 },
+  salon: { min: 15, max: 150, start: 35 },
+  clinic: { min: 20, max: 200, start: 40 },
 };
 
 export type Picks = Partial<Record<OptId, number>>;
@@ -97,6 +106,21 @@ export const scenarios: Record<LandingId, Scenario[]> = {
     { area: 60, scope: "refresh", picks: { floor: 1 } },
     { area: 100, scope: "full", picks: { partitions: 30, data: 20 } },
     { area: 150, scope: "full", picks: { partitions: 50, ceilings: 1, data: 40 } },
+  ],
+  shop: [
+    { area: 40, scope: "refresh", picks: {} },
+    { area: 50, scope: "full", picks: {} },
+    { area: 60, scope: "full", picks: { partitions: 12, ceilings: 1 } },
+  ],
+  salon: [
+    { area: 25, scope: "refresh", picks: {} },
+    { area: 35, scope: "full", picks: {} },
+    { area: 40, scope: "full", picks: { wet: 10, power: 6 } },
+  ],
+  clinic: [
+    { area: 30, scope: "refresh", picks: {} },
+    { area: 40, scope: "full", picks: {} },
+    { area: 50, scope: "full", picks: { wet: 8, partitions: 10, power: 6 } },
   ],
 };
 

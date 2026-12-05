@@ -1,7 +1,7 @@
 import type { Lang } from "@/data/site";
 
 /** Commercial landings: a hub plus one page per business type. Kept tiny so the home page can link without pulling the copy. */
-export const commercialKinds = ["cafe", "restaurant", "office"] as const;
+export const commercialKinds = ["cafe", "restaurant", "office", "shop", "salon", "clinic"] as const;
 export type CommercialKind = (typeof commercialKinds)[number];
 export type LandingId = "hub" | CommercialKind;
 

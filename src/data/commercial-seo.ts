@@ -13,9 +13,9 @@ export function commercialHead(lang: Lang, origin: string, id: LandingId) {
   const image = abs("/og.jpg");
   const title = `${copy.meta} | NOVA`;
   const keywords: Record<Lang, string> = {
-    ru: "NOVA, ремонт коммерческих помещений Белград, ремонт кафе, ремонт кофейни, ремонт ресторана, ремонт офиса, Нови-Сад",
-    en: "NOVA, commercial renovation Belgrade, coffee shop fit-out, restaurant fit-out, office fit-out, Novi Sad",
-    sr: "NOVA, renoviranje lokala Beograd, adaptacija kafića, renoviranje restorana, renoviranje kancelarija, Novi Sad",
+    ru: "NOVA, ремонт коммерческих помещений Белград, ремонт кафе, ремонт магазина, ремонт салона, ремонт офиса, Нови-Сад",
+    en: "NOVA, commercial renovation Belgrade, shop fit-out, salon fit-out, clinic fit-out, office fit-out, Novi Sad",
+    sr: "NOVA, renoviranje lokala Beograd, adaptacija prodavnice, renoviranje salona, renoviranje ordinacije, Novi Sad",
   };
   return {
     meta: [
