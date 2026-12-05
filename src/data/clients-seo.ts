@@ -23,7 +23,7 @@ export function clientsHead(lang: Lang, page: ClientsPage, copy: ClientsHeadData
   const { origin } = copy;
   const abs = (path: string) => (origin ? `${origin}${path}` : path);
   const url = abs(pathOf[page](lang));
-  const image = abs("/og.jpg");
+  const image = abs("/og-nova.jpg");
   const title = `${copy.title} — NOVA`;
 
   const crumbs: [string, string][] = [

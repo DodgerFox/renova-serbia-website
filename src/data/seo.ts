@@ -21,7 +21,7 @@ export function seoHead(lang: Lang, origin: string) {
   const copy = ui[lang];
   const path = paths[lang];
   const url = origin ? `${origin}${path}` : path;
-  const image = origin ? `${origin}/og.jpg` : "/og.jpg";
+  const image = origin ? `${origin}/og-nova.jpg` : "/og-nova.jpg";
   const locale = lang === "ru" ? "ru_RU" : lang === "sr" ? "sr_RS" : "en_GB";
 
   return {
@@ -87,7 +87,7 @@ function jsonLd(lang: Lang, origin: string, url: string) {
         slogan: copy.h1,
         brand: { "@type": "Brand", name: "NOVA" },
         url,
-        image: origin ? `${origin}/og.jpg` : undefined,
+        image: origin ? `${origin}/og-nova.jpg` : undefined,
         telephone: PHONE_DISPLAY,
         email: EMAIL,
         priceRange: "€€",

@@ -10,7 +10,7 @@ export function commercialHead(lang: Lang, origin: string, id: LandingId) {
   const copy = landings[id][lang];
   const abs = (path: string) => (origin ? `${origin}${path}` : path);
   const url = abs(commercialPath(lang, id));
-  const image = abs("/og.jpg");
+  const image = abs("/og-nova.jpg");
   const title = `${copy.meta} | NOVA`;
   const keywords: Record<Lang, string> = {
     ru: "NOVA, ремонт коммерческих помещений Белград, ремонт кафе, ремонт магазина, ремонт салона, ремонт офиса, Нови-Сад",
@@ -81,7 +81,7 @@ function jsonLd(lang: Lang, id: LandingId, abs: (path: string) => string, url: s
           "@type": "HomeAndConstructionBusiness",
           name: "NOVA",
           url: abs(homeOf[lang]),
-          image: abs("/og.jpg"),
+          image: abs("/og-nova.jpg"),
           telephone: PHONE_DISPLAY,
           email: EMAIL,
           sameAs: [TELEGRAM_URL],

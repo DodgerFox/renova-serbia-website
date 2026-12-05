@@ -167,7 +167,7 @@ export function articlesIndexHead(lang: Lang, origin: string) {
 
 function pageHead(lang: Lang, origin: string, path: string, title: string, description: string, json: unknown, ogType: "article" | "website" = "website") {
   const url = origin ? `${origin}${path}` : path;
-  const image = origin ? `${origin}/og.jpg` : "/og.jpg";
+  const image = origin ? `${origin}/og-nova.jpg` : "/og-nova.jpg";
   const fullTitle = `${title} | NOVA`;
   const locale = lang === "ru" ? "ru_RU" : lang === "sr" ? "sr_RS" : "en_GB";
   const alternates = (["ru", "en", "sr"] as const).map((code) => ({
@@ -230,7 +230,7 @@ function articleJson(lang: Lang, origin: string, article: ArticleHeadData) {
       mainEntityOfPage: url,
       author: { "@type": "Organization", name: "NOVA", url: origin ? `${origin}${homePath(lang)}` : homePath(lang) },
       publisher: { "@type": "Organization", name: "NOVA" },
-      image: origin ? `${origin}/og.jpg` : "/og.jpg",
+      image: origin ? `${origin}/og-nova.jpg` : "/og-nova.jpg",
     },
     ...(breadcrumbJson(lang, origin, [
       [journalCopy[lang].title, articlesPath(lang)],
