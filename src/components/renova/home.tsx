@@ -28,6 +28,7 @@ import {
   type JobKind,
   type Lang,
 } from "@/data/site";
+import { photoCreditLabel } from "@/data/photo-credits";
 
 const navHref = ["#services", "#process", "#estimate", "#work", "#jobs", "#faq", "#request"];
 const langs: Lang[] = ["ru", "en", "sr"];
@@ -231,7 +232,7 @@ export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView
                     src={shot.src}
                     srcSet={photoSrcSet(shot.src)}
                     sizes="(min-width: 1152px) 360px, (min-width: 1024px) calc((100vw - 72px) / 3), (min-width: 640px) calc((100vw - 56px) / 2), calc(100vw - 40px)"
-                    alt={shot.title[lang]}
+                    alt={shot.alt[lang]}
                     width={1280}
                     height={720}
                     loading="lazy"
@@ -295,6 +296,11 @@ export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView
           <div>
             <p className="font-display font-bold">NOVA</p>
             <p className="text-sm text-muted">{copy.footer}</p>
+            <p className="mt-1 text-xs text-muted">
+              <a href="https://unsplash.com/?utm_source=nova&utm_medium=referral" rel="noopener" className="inline-block py-2 underline underline-offset-2">
+                {photoCreditLabel[lang]}
+              </a>
+            </p>
             <a href={commercialPath(lang)} className="mt-1 inline-block text-sm font-semibold text-copper-text">
               {commercialMore[lang]}
             </a>
@@ -588,7 +594,7 @@ function WorkSlider({ lang }: { lang: Lang }) {
           src={slide.src}
           srcSet={photoSrcSet(slide.src)}
           sizes="(min-width: 1152px) 536px, (min-width: 1024px) 46vw, calc(100vw - 40px)"
-          alt={slide.title[lang]}
+          alt={slide.alt[lang]}
           width={1280}
           height={720}
           fetchPriority={index === 0 ? "high" : "low"}

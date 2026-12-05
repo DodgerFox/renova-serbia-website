@@ -49,16 +49,19 @@ export const faqs: { q: L; a: L }[] = [
   { q: t("Есть гарантия?", "Is there a warranty?", "Ima li garancije?"), a: t("Да, на работы бригады. Срок фиксируем в договоре вместе с перечнем работ.", "Yes, on our work. The term sits in the contract with the scope.", "Da, na naše radove. Rok stoji u ugovoru uz spisak radova.") },
 ];
 
-export const showcases: { src: string; label: L; kicker: L; title: L; text: L; commercial?: boolean }[] = [
+/** Photos are Unsplash stock (see photo-credits.ts), not NOVA projects: captions describe the level, never "our work". */
+export const showcases: { src: string; alt: L; label: L; kicker: L; title: L; text: L; commercial?: boolean }[] = [
   {
-    src: "/photos/hero-clean.webp",
-    label: t("Под чистовую", "To finish", "Za završnicu"),
+    src: "/photos/living-beige.webp",
+    alt: t("Светлая гостиная в бежевых тонах с большим окном", "A light beige living room with a large window", "Svetla dnevna soba u bež tonovima sa velikim prozorom"),
+    label: t("Квартиры", "Apartments", "Stanovi"),
     kicker: t("Квартиры", "Apartments", "Stanovi"),
-    title: t("Подготовка под чистовую", "Ready for the finish", "Priprema za završnicu"),
-    text: t("Новостройка: стены, стяжка и инженерия до покраски и пола.", "A new flat: walls, screed and services, before paint and floors.", "Novogradnja: zidovi, košuljica i instalacije, pre krečenja i poda."),
+    title: t("Квартира под ключ", "A flat, turnkey", "Stan ključ u ruke"),
+    text: t("От демонтажа и инженерии до стен, плитки и покраски. Цена за м² после замера.", "From strip-out and services to walls, tile and paint. Priced per m² after a measure.", "Od rušenja i instalacija do zidova, pločica i krečenja. Cena po m² posle merenja."),
   },
   {
-    src: "/photos/commercial.webp",
+    src: "/photos/retail-store.webp",
+    alt: t("Светлый магазин с островными стеллажами и деревянным полом", "A bright shop with island display units and a pale wood floor", "Svetla radnja sa ostrvskim policama i svetlim drvenim podom"),
     commercial: true,
     label: t("Коммерция", "Commercial", "Komercijala"),
     kicker: t("Помещения", "Premises", "Lokali"),
@@ -66,14 +69,16 @@ export const showcases: { src: string; label: L; kicker: L; title: L; text: L; c
     text: t("Отделка коммерции под сдачу арендатору или под открытие.", "A commercial fit-out for a tenant handover or an opening.", "Završnica komercijalnog prostora za predaju zakupcu ili otvaranje."),
   },
   {
-    src: "/photos/bath-finish.webp",
+    src: "/photos/bath-light.webp",
+    alt: t("Светлый санузел с окном, раковиной и плиткой на полу", "A bright bathroom with a window, a sink and tiled floor", "Svetlo kupatilo sa prozorom, lavaboom i pločicama na podu"),
     label: t("Санузел", "Bathroom", "Kupatilo"),
     kicker: t("Мокрые зоны", "Wet rooms", "Mokre zone"),
     title: t("Санузел под ключ", "A full bathroom", "Kupatilo ključ u ruke"),
     text: t("Гидроизоляция, скрытая разводка, плитка и подключение сантехники.", "Tanking, concealed pipes, tile and fitting the sanitaryware.", "Hidroizolacija, skrivena instalacija, pločice i priključak sanitarija."),
   },
   {
-    src: "/photos/kitchen-finish.webp",
+    src: "/photos/kitchen-white.webp",
+    alt: t("Светлая кухня с островом, барными стульями и техникой", "A light kitchen with an island, bar stools and appliances", "Svetla kuhinja sa ostrvom, barskim stolicama i aparatima"),
     label: t("Кухня", "Kitchen", "Kuhinja"),
     kicker: t("Кухни", "Kitchens", "Kuhinje"),
     title: t("Кухня без мебели", "Kitchen, furniture aside", "Kuhinja bez nameštaja"),
@@ -81,13 +86,44 @@ export const showcases: { src: string; label: L; kicker: L; title: L; text: L; c
   },
 ];
 
-export const gallery: { src: string; title: L; caption: L }[] = [
-  { src: "/photos/bath.webp", title: t("Санузел", "Bathroom", "Kupatilo"), caption: t("Плитка, скрытая сантехника, ниша", "Tile, concealed plumbing, niche", "Pločice, skrivena instalacija, niša") },
-  { src: "/photos/kitchen.webp", title: t("Кухня", "Kitchen", "Kuhinja"), caption: t("Чистовая отделка и столешница", "Finish and worktop", "Završna obrada i radna ploča") },
-  { src: "/photos/living.webp", title: t("Комнаты", "Rooms", "Sobe"), caption: t("Шпаклёвка и покраска", "Skim and paint", "Glet i krečenje") },
-  { src: "/photos/tile-laid.webp", title: t("Плитка", "Tile", "Pločice"), caption: t("Крупный формат, ровная плоскость", "Large format, flat plane", "Veliki format, ravna površina") },
-  { src: "/photos/plaster.webp", title: t("Штукатурка", "Plaster", "Malter"), caption: t("Стены под чистовую", "Walls ready to finish", "Zidovi spremni za završnicu") },
-  { src: "/photos/hero-clean.webp", title: t("Подготовка", "Prep", "Priprema"), caption: t("Объект до чистовых работ", "Before the finish coats", "Pre završnih radova") },
+/** Reference level, illustrated with stock photos. */
+export const gallery: { src: string; alt: L; title: L; caption: L }[] = [
+  {
+    src: "/photos/tile-hand.webp",
+    alt: t("Рука кладёт белую плитку на клей, между плитками крестики", "A hand sets a white tile on adhesive with spacers between the tiles", "Ruka postavlja belu pločicu na lepak, između pločica su krstići"),
+    title: t("Плитка", "Tile", "Pločice"),
+    caption: t("Ровные швы: крестики и контроль плоскости", "Even joints: spacers and a flat plane", "Ravne fuge: krstići i kontrola ravni"),
+  },
+  {
+    src: "/photos/plaster-hands.webp",
+    alt: t("Мастер выравнивает стену шпателем, крупный план рук", "A tradesman skims a wall with a trowel, close-up of hands", "Majstor gleta zid špahtlom, krupni plan ruku"),
+    title: t("Штукатурка", "Plaster", "Malter"),
+    caption: t("Стены под чистовую: ровная плоскость и углы", "Walls ready to finish: a flat plane and true corners", "Zidovi spremni za završnicu: ravna površina i uglovi"),
+  },
+  {
+    src: "/photos/kitchen-marble.webp",
+    alt: t("Светлая кухня с мраморным фартуком, островом и подсветкой", "A light kitchen with a marble splashback, an island and under-cabinet lighting", "Svetla kuhinja sa mermernom trakom, ostrvom i osvetljenjem"),
+    title: t("Кухня", "Kitchen", "Kuhinja"),
+    caption: t("Фартук, пол и аккуратные выводы под технику", "Splashback, floor and tidy outlets for appliances", "Traka, pod i uredni izvodi za aparate"),
+  },
+  {
+    src: "/photos/paint-tray.webp",
+    alt: t("Валик и ванночка с белой краской на деревянном столике", "A roller and a tray of white paint on a wooden table", "Valjak i posuda sa belom bojom na drvenom stolu"),
+    title: t("Покраска", "Paint", "Krečenje"),
+    caption: t("Подготовка и два слоя по ровному основанию", "Prep and two coats on an even base", "Priprema i dva sloja na ravnoj podlozi"),
+  },
+  {
+    src: "/photos/living-warm.webp",
+    alt: t("Уютная комната с бежевым диваном, журнальным столиком и тёплым светом", "A cosy room with a beige sofa, a coffee table and warm light", "Udobna soba sa bež sofom, klub stolom i toplim svetlom"),
+    title: t("Интерьер", "Interior", "Enterijer"),
+    caption: t("Тёплые тона и мягкий дневной свет", "Warm tones and soft daylight", "Topli tonovi i meka dnevna svetlost"),
+  },
+  {
+    src: "/photos/tile-teal.webp",
+    alt: t("Белая плитка со вставкой из зелёной плитки в рамке", "White tile with a framed insert of green tile", "Bele pločice sa ugrađenim okvirom od zelenih pločica"),
+    title: t("Облицовка", "Cladding", "Obloga"),
+    caption: t("Акцентная вставка и чёткие линии швов", "An accent insert and crisp joint lines", "Akcenat u pločicama i oštre linije fuga"),
+  },
 ];
 
 export type JobKind = "cosmetic" | "turnkey" | "bath" | "kitchen";
@@ -230,8 +266,8 @@ export const ui = {
     fixedTitle: "Замер зафиксирован",
     fixedText: "Осталось заполнить форму, чтобы отправить замер.",
     quoteAttached: "Смета из калькулятора уйдёт вместе с заявкой.",
-    workTitle: "Как выглядит результат",
-    workLead: "Формат отделки, который сдаём. Ориентир по уровню, не каталог чужих адресов.",
+    workTitle: "Ориентир по уровню отделки",
+    workLead: "Иллюстрации уровня и аккуратности отделки. Это стоковые фото, не наши объекты.",
     faqTitle: "Вопросы до замера",
     requestTitle: "Замер в Белграде или Нови-Саде",
     requestLead: "Контакт и пара слов о задаче. Заявка придёт в Telegram, замер бесплатный.",
@@ -298,8 +334,8 @@ export const ui = {
     fixedTitle: "Measure saved",
     fixedText: "Fill in the form to send the measure.",
     quoteAttached: "The calculator quote will go with the enquiry.",
-    workTitle: "What the finish looks like",
-    workLead: "The standard we hand over. A level to expect, not a list of other people’s addresses.",
+    workTitle: "The level of finish to expect",
+    workLead: "Illustrations of the finish quality we aim for. These are stock photos, not our projects.",
     faqTitle: "Before we visit",
     requestTitle: "A measure in Belgrade or Novi Sad",
     requestLead: "A contact and a short note. The enquiry arrives on Telegram. The visit is free.",
@@ -366,8 +402,8 @@ export const ui = {
     fixedTitle: "Merenje je sačuvano",
     fixedText: "Ostalo je da popunite formu i pošaljete merenje.",
     quoteAttached: "Predračun iz kalkulatora ide uz upit.",
-    workTitle: "Kako izgleda rezultat",
-    workLead: "Nivo završnice koji predajemo. Orijentir, ne spisak tuđih adresa.",
+    workTitle: "Orijentir za nivo završnice",
+    workLead: "Ilustracije nivoa i urednosti završnice. To su stok fotografije, ne naši objekti.",
     faqTitle: "Pre dolaska",
     requestTitle: "Merenje u Beogradu ili Novom Sadu",
     requestLead: "Kontakt i par reči o zadatku. Upit stiže na Telegram, merenje je besplatno.",

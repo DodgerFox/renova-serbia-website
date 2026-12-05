@@ -1,3 +1,4 @@
+import { photoCreditLabel } from "@/data/photo-credits";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Check, Phone } from "lucide-react";
 import { CommercialEstimator } from "@/components/renova/commercial-estimate";
@@ -371,6 +372,11 @@ export function CommercialLanding({ lang, id, articles }: { lang: Lang; id: Land
               NOVA
             </a>
             <p className="text-sm text-muted">{ui.footer}</p>
+            <p className="mt-1 text-xs text-muted">
+              <a href="https://unsplash.com/?utm_source=nova&utm_medium=referral" rel="noopener" className="inline-block py-2 underline underline-offset-2">
+                {photoCreditLabel[lang]}
+              </a>
+            </p>
           </div>
           <Contacts />
         </div>
