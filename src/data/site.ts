@@ -60,8 +60,8 @@ export const showcases: { src: string; alt: L; label: L; kicker: L; title: L; te
     text: t("От демонтажа и инженерии до стен, плитки и покраски. Цена за м² после замера.", "From strip-out and services to walls, tile and paint. Priced per m² after a measure.", "Od rušenja i instalacija do zidova, pločica i krečenja. Cena po m² posle merenja."),
   },
   {
-    src: "/photos/retail-store.webp",
-    alt: t("Светлый магазин с островными стеллажами и деревянным полом", "A bright shop with island display units and a pale wood floor", "Svetla radnja sa ostrvskim policama i svetlim drvenim podom"),
+    src: "/photos/commercial-hall.webp",
+    alt: t("Светлый коммерческий зал с колоннами, витражами и галереей, готовый к отделке", "A bright commercial hall with columns, tall windows and a mezzanine, ready for fit-out", "Svetao poslovni prostor sa stubovima, visokim prozorima i galerijom, spreman za obradu"),
     commercial: true,
     label: t("Коммерция", "Commercial", "Komercijala"),
     kicker: t("Помещения", "Premises", "Lokali"),

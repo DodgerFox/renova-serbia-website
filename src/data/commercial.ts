@@ -205,8 +205,8 @@ const hub: Record<Lang, LandingCopy> = {
     h1: "Ремонт коммерческих помещений под открытие",
     lead: "Кофейни, рестораны, офисы и магазины. Берём помещение после прошлого арендатора или «бетонную коробку» и доводим до состояния, в котором можно завозить мебель и оборудование.",
     points: ["Смета по видам работ до старта", "График от даты открытия", "Фото скрытых работ по этапам"],
-    image: "/photos/retail-store.webp",
-    imageAlt: "Светлый магазин с островными стеллажами и деревянным полом",
+    image: "/photos/commercial-hall.webp",
+    imageAlt: "Светлый коммерческий зал с колоннами, витражами и галереей, готовый к отделке",
     painsTitle: "Что обычно мешает открыться вовремя",
     painsLead: "Ремонт коммерции дорожает не только из-за материалов. Чаще — из-за простоя и переделок.",
     pains: [
@@ -272,8 +272,8 @@ const hub: Record<Lang, LandingCopy> = {
     h1: "Commercial renovation, ready to open",
     lead: "Coffee shops, restaurants, offices and shops. We take a unit after the last tenant, or a bare shell, to the point where furniture and equipment can go in.",
     points: ["A quote by trade before we start", "A schedule built back from opening day", "Photos of hidden work at every stage"],
-    image: "/photos/retail-store.webp",
-    imageAlt: "A bright shop with island display units and a pale wood floor",
+    image: "/photos/commercial-hall.webp",
+    imageAlt: "A bright commercial hall with columns, tall windows and a mezzanine, ready for fit-out",
     painsTitle: "What usually stops you opening on time",
     painsLead: "A commercial fit-out gets expensive not only from materials. More often it is downtime and rework.",
     pains: [
@@ -339,8 +339,8 @@ const hub: Record<Lang, LandingCopy> = {
     h1: "Renoviranje lokala za otvaranje",
     lead: "Kafići, restorani, kancelarije i prodavnice. Preuzimamo prostor posle prethodnog zakupca ili u sivoj fazi i dovodimo ga do stanja u koje se unose nameštaj i oprema.",
     points: ["Predračun po radovima pre početka", "Raspored od datuma otvaranja", "Fotografije skrivenih radova po fazama"],
-    image: "/photos/retail-store.webp",
-    imageAlt: "Svetla radnja sa ostrvskim policama i svetlim drvenim podom",
+    image: "/photos/commercial-hall.webp",
+    imageAlt: "Svetao poslovni prostor sa stubovima, visokim prozorima i galerijom, spreman za obradu",
     painsTitle: "Šta obično koči otvaranje na vreme",
     painsLead: "Adaptacija lokala ne poskupljuje samo zbog materijala. Češće zbog zastoja i prepravki.",
     pains: [
@@ -410,7 +410,7 @@ const cafe: Record<Lang, LandingCopy> = {
     lead: "Готовим помещение под бар, кофемашину и зал: электрика и вода под оборудование, моющиеся поверхности, свет и отделка зала. График строим от даты открытия.",
     points: ["Линии и выводы по списку оборудования", "Моющиеся поверхности в рабочей зоне", "Смета и этапы в договоре"],
     image: "/photos/cafe-bar.webp",
-    imageAlt: "Кофейня с деревянной барной стойкой, кофемашинами и бариста за работой",
+    imageAlt: "Современная кофейня со светлой деревянной барной стойкой, высокими стульями и полом из терраццо",
     painsTitle: "Где кофейни теряют время и деньги",
     painsLead: "Небольшое помещение, но инженерии на квадратный метр больше, чем в квартире.",
     pains: [
@@ -475,7 +475,7 @@ const cafe: Record<Lang, LandingCopy> = {
     lead: "We prepare the space for the bar, the espresso machine and the seating area: electrics and water for the equipment, wipe-clean surfaces, lighting and finishes. The schedule starts from opening day.",
     points: ["Circuits and outlets to the equipment list", "Wipe-clean surfaces behind the bar", "Quote and stages in the contract"],
     image: "/photos/cafe-bar.webp",
-    imageAlt: "A coffee shop with a wooden bar counter, grinders and baristas at work",
+    imageAlt: "A modern café with a light-wood bar, high stools and a terrazzo floor",
     painsTitle: "Where coffee shops lose time and money",
     painsLead: "A small unit, but more services per square metre than a flat.",
     pains: [
@@ -540,7 +540,7 @@ const cafe: Record<Lang, LandingCopy> = {
     lead: "Spremamo prostor za šank, aparat za kafu i salu: elektrika i voda za opremu, površine koje se lako peru, rasveta i završnica sale. Raspored pravimo od datuma otvaranja.",
     points: ["Vodovi i izvodi po spisku opreme", "Površine koje se peru u radnoj zoni", "Predračun i faze u ugovoru"],
     image: "/photos/cafe-bar.webp",
-    imageAlt: "Kafić sa drvenim šankom, mlinovima za kafu i baristima na poslu",
+    imageAlt: "Moderan kafić sa šankom od svetlog drveta, visokim stolicama i podom od teraca",
     painsTitle: "Gde kafići gube vreme i novac",
     painsLead: "Mali prostor, ali više instalacija po kvadratu nego u stanu.",
     pains: [
