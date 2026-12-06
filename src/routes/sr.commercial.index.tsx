@@ -1,12 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CommercialLanding } from "@/components/renova/commercial";
-import { landings } from "@/data/commercial";
-import { commercialHead } from "@/data/commercial-seo";
 import { getCommercialData } from "@/lib/commercial-data";
 
 export const Route = createFileRoute("/sr/commercial/")({
-  loader: () => getCommercialData({ data: { lang: "sr", slugs: [...landings.hub.sr.articles] } }),
-  head: ({ loaderData }) => commercialHead("sr", loaderData?.origin ?? "", "hub"),
+  loader: () => getCommercialData({ data: { lang: "sr", id: "hub" } }),
+  head: ({ loaderData }) => loaderData?.head ?? { meta: [] },
   component: Page,
 });
 
