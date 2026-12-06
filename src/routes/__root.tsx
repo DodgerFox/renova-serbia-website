@@ -5,18 +5,32 @@ import { langFromPath } from "@/data/seo";
 import appCss from "../styles.css?url";
 import manropeLatin from "../assets/fonts/manrope-latin.woff2?url";
 import manropeCyrillic from "../assets/fonts/manrope-cyrillic.woff2?url";
+import manropeLatinExt from "../assets/fonts/manrope-latin-ext.woff2?url";
 import syneLatin from "../assets/fonts/syne-latin.woff2?url";
+import syneLatinExt from "../assets/fonts/syne-latin-ext.woff2?url";
+import type { Lang } from "@/data/site";
 
-const fontPreloads = [manropeLatin, manropeCyrillic, syneLatin].map((href) => ({
-  rel: "preload",
-  href,
-  as: "font",
-  type: "font/woff2",
-  crossOrigin: "anonymous" as const,
-}));
+/**
+ * Preload only the font subsets a language actually renders: Cyrillic for ru,
+ * Latin Extended (č ć š ž đ) for sr. The rest still load on demand via unicode-range.
+ */
+const fontsByLang: Record<Lang, string[]> = {
+  ru: [manropeLatin, manropeCyrillic, syneLatin],
+  en: [manropeLatin, syneLatin],
+  sr: [manropeLatin, manropeLatinExt, syneLatin, syneLatinExt],
+};
+
+const fontPreloads = (lang: Lang) =>
+  fontsByLang[lang].map((href) => ({
+    rel: "preload",
+    href,
+    as: "font",
+    type: "font/woff2",
+    crossOrigin: "anonymous" as const,
+  }));
 
 export const Route = createRootRoute({
-  head: () => ({
+  head: ({ matches }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
@@ -31,7 +45,7 @@ export const Route = createRootRoute({
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "apple-touch-icon", sizes: "180x180", href: "/icons/icon-180.png" },
       { rel: "manifest", href: "/manifest.webmanifest" },
-      ...fontPreloads,
+      ...fontPreloads(langFromPath(matches[matches.length - 1]?.pathname ?? "/")),
       { rel: "stylesheet", href: appCss },
     ],
   }),
