@@ -73,7 +73,13 @@ export function JournalArticle({ lang, article, related }: { lang: Lang; article
           {category.title[lang]}
         </a>
       </nav>
-      <h1 className="mt-4 max-w-3xl font-display text-4xl font-extrabold leading-tight break-words hyphens-auto sm:text-5xl">{article.title}</h1>
+      <h1
+        className={`mt-4 max-w-3xl font-display font-extrabold leading-tight break-words hyphens-auto ${
+          article.title.length > 60 ? "text-[1.75rem] sm:text-4xl lg:text-5xl" : "text-4xl sm:text-5xl"
+        }`}
+      >
+        {article.title}
+      </h1>
       <p className="mt-4 text-sm text-muted">
         {copy.updated} {article.updated} · NOVA
       </p>
