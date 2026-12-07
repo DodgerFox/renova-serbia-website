@@ -178,6 +178,14 @@ export default defineConfig(({ command, isPreview }) => ({
               "/photos/**": {
                 headers: { "cache-control": "public, max-age=604800, stale-while-revalidate=86400" },
               },
+              // Icons and the share image: not hashed, so a day of cache (plus a
+              // week of background revalidation) instead of revalidating on every visit.
+              ...Object.fromEntries(
+                ["/icons/**", "/favicon.ico", "/favicon.svg", "/apple-touch-icon.png", "/og-nova.jpg"].map((path) => [
+                  path,
+                  { headers: { "cache-control": "public, max-age=86400, stale-while-revalidate=604800" } },
+                ]),
+              ),
             },
             // Auto-registers server/middleware/* (the PWA install page +
             // manifest + head-tag middleware). Nitro v3 defaults serverDir to

@@ -42,6 +42,7 @@ export const Route = createRootRoute({
       { name: "yandex-verification", content: "cfb87b533232222f" },
     ],
     links: [
+      { rel: "icon", href: "/favicon.ico", sizes: "32x32" },
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "apple-touch-icon", sizes: "180x180", href: "/icons/icon-180.png" },
       { rel: "manifest", href: "/manifest.webmanifest" },
