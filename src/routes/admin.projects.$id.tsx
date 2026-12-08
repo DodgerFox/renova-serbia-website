@@ -1,0 +1,169 @@
+import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
+import { getSession } from "@/lib/admin/auth.server";
+import { getProject, upsertProject, fetchMasters } from "@/lib/admin/projects.server";
+import { useState } from "react";
+
+export const Route = createFileRoute("/admin/projects/$id")({
+  beforeLoad: async () => {
+    const session = await getSession();
+    if (!session) throw redirect({ to: "/admin" });
+  },
+  loader: async ({ params }) => {
+    const [project, masters] = await Promise.all([
+      params.id === "new" ? null : getProject(params.id),
+      fetchMasters(),
+    ]);
+    return { project, masters };
+  },
+  component: ProjectForm,
+});
+
+function ProjectForm() {
+  const { project, masters } = Route.useLoaderData();
+  const navigate = useNavigate();
+  const [form, setForm] = useState({
+    title: project?.title ?? "",
+    address: project?.address ?? "",
+    city: project?.city ?? "",
+    lat: project?.lat?.toString() ?? "",
+    lng: project?.lng?.toString() ?? "",
+    estimate: project?.estimate ?? "",
+    start_date: project?.start_date ?? "",
+    end_date: project?.end_date ?? "",
+    status: project?.status ?? "planned",
+    notes: project?.notes ?? "",
+    master_ids: project?.master_ids ?? [],
+  });
+
+  async function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    const res = await fetch("/api/admin/projects", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        id: project?.id,
+        ...form,
+        lat: form.lat ? Number(form.lat) : null,
+        lng: form.lng ? Number(form.lng) : null,
+      }),
+    });
+    if (res.ok) navigate({ to: "/admin/projects" });
+  }
+
+  function toggleMaster(id: string) {
+    setForm((f) => ({
+      ...f,
+      master_ids: f.master_ids.includes(id)
+        ? f.master_ids.filter((m: string) => m !== id)
+        : [...f.master_ids, id],
+    }));
+  }
+
+  return (
+    <div className="min-h-screen bg-stone-950 text-stone-100">
+      <header className="border-b border-stone-800 px-4 py-3">
+        <h1 className="text-lg font-semibold">{project ? "Объект" : "Новый объект"}</h1>
+      </header>
+      <form onSubmit={onSubmit} className="p-4 max-w-2xl mx-auto space-y-3">
+        <input
+          required
+          value={form.title}
+          onChange={(e) => setForm({ ...form, title: e.target.value })}
+          placeholder="Название"
+          className="w-full rounded-lg bg-stone-900 border border-stone-700 px-3 py-2"
+        />
+        <input
+          value={form.address}
+          onChange={(e) => setForm({ ...form, address: e.target.value })}
+          placeholder="Адрес"
+          className="w-full rounded-lg bg-stone-900 border border-stone-700 px-3 py-2"
+        />
+        <div className="grid grid-cols-2 gap-2">
+          <input
+            value={form.city}
+            onChange={(e) => setForm({ ...form, city: e.target.value })}
+            placeholder="Город"
+            className="rounded-lg bg-stone-900 border border-stone-700 px-3 py-2"
+          />
+          <select
+            value={form.status}
+            onChange={(e) => setForm({ ...form, status: e.target.value })}
+            className="rounded-lg bg-stone-900 border border-stone-700 px-3 py-2"
+          >
+            <option value="planned">Запланирован</option>
+            <option value="active">В работе</option>
+            <option value="done">Завершён</option>
+          </select>
+        </div>
+        <div className="grid grid-cols-2 gap-2">
+          <input
+            type="date"
+            value={form.start_date}
+            onChange={(e) => setForm({ ...form, start_date: e.target.value })}
+            className="rounded-lg bg-stone-900 border border-stone-700 px-3 py-2"
+          />
+          <input
+            type="date"
+            value={form.end_date}
+            onChange={(e) => setForm({ ...form, end_date: e.target.value })}
+            className="rounded-lg bg-stone-900 border border-stone-700 px-3 py-2"
+          />
+        </div>
+        <div className="grid grid-cols-2 gap-2">
+          <input
+            value={form.lat}
+            onChange={(e) => setForm({ ...form, lat: e.target.value })}
+            placeholder="Широта"
+            className="rounded-lg bg-stone-900 border border-stone-700 px-3 py-2"
+          />
+          <input
+            value={form.lng}
+            onChange={(e) => setForm({ ...form, lng: e.target.value })}
+            placeholder="Долгота"
+            className="rounded-lg bg-stone-900 border border-stone-700 px-3 py-2"
+          />
+        </div>
+        <textarea
+          value={form.estimate}
+          onChange={(e) => setForm({ ...form, estimate: e.target.value })}
+          placeholder="Смета"
+          rows={4}
+          className="w-full rounded-lg bg-stone-900 border border-stone-700 px-3 py-2"
+        />
+        <textarea
+          value={form.notes}
+          onChange={(e) => setForm({ ...form, notes: e.target.value })}
+          placeholder="Заметки"
+          rows={3}
+          className="w-full rounded-lg bg-stone-900 border border-stone-700 px-3 py-2"
+        />
+        <div>
+          <div className="text-sm text-stone-400 mb-2">Мастера</div>
+          <div className="flex flex-wrap gap-2">
+            {masters.map((m: { id: string; name: string; status: string | null }) => (
+              <button
+                key={m.id}
+                type="button"
+                onClick={() => toggleMaster(m.id)}
+                className={`text-sm px-2.5 py-1 rounded-full border ${
+                  form.master_ids.includes(m.id)
+                    ? "bg-white text-stone-950 border-white"
+                    : "border-stone-700 text-stone-300"
+                }`}
+              >
+                {m.name}
+                {m.status ? ` · ${m.status}` : ""}
+              </button>
+            ))}
+            {masters.length === 0 && (
+              <span className="text-sm text-stone-500">База мастеров недоступна (нужен NOTION_TOKEN)</span>
+            )}
+          </div>
+        </div>
+        <button type="submit" className="rounded-lg bg-white text-stone-950 px-4 py-2 font-medium">
+          Сохранить
+        </button>
+      </form>
+    </div>
+  );
+}

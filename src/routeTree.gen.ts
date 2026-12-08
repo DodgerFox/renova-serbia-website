@@ -10,10 +10,13 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as EnRouteImport } from './routes/en'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SrRouteImport } from './routes/sr'
+import { Route as AdminMapRouteImport } from './routes/admin.map'
+import { Route as AdminProjectsRouteImport } from './routes/admin.projects'
 import { Route as ArticlesIndexRouteImport } from './routes/articles.index'
 import { Route as ArticlesSlugRouteImport } from './routes/articles.$slug'
 import { Route as ClientsIndexRouteImport } from './routes/clients.index'
@@ -23,6 +26,10 @@ import { Route as CommercialIndexRouteImport } from './routes/commercial.index'
 import { Route as CommercialKindRouteImport } from './routes/commercial.$kind'
 import { Route as EnIndexRouteImport } from './routes/en.index'
 import { Route as SrIndexRouteImport } from './routes/sr.index'
+import { Route as AdminProjectsIdRouteImport } from './routes/admin.projects.$id'
+import { Route as ApiAdminLoginRouteImport } from './routes/api.admin.login'
+import { Route as ApiAdminLogoutRouteImport } from './routes/api.admin.logout'
+import { Route as ApiAdminProjectsRouteImport } from './routes/api.admin.projects'
 import { Route as ArticlesCategoryIdRouteImport } from './routes/articles.category.$id'
 import { Route as EnArticlesIndexRouteImport } from './routes/en.articles.index'
 import { Route as EnArticlesSlugRouteImport } from './routes/en.articles.$slug'
@@ -46,6 +53,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EnRoute = EnRouteImport.update({
   id: '/en',
   path: '/en',
@@ -65,6 +77,16 @@ const SrRoute = SrRouteImport.update({
   id: '/sr',
   path: '/sr',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AdminMapRoute = AdminMapRouteImport.update({
+  id: '/map',
+  path: '/map',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminProjectsRoute = AdminProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => AdminRoute,
 } as any)
 const ArticlesIndexRoute = ArticlesIndexRouteImport.update({
   id: '/articles/',
@@ -110,6 +132,26 @@ const SrIndexRoute = SrIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => SrRoute,
+} as any)
+const AdminProjectsIdRoute = AdminProjectsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => AdminProjectsRoute,
+} as any)
+const ApiAdminLoginRoute = ApiAdminLoginRouteImport.update({
+  id: '/api/admin/login',
+  path: '/api/admin/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminLogoutRoute = ApiAdminLogoutRouteImport.update({
+  id: '/api/admin/logout',
+  path: '/api/admin/logout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminProjectsRoute = ApiAdminProjectsRouteImport.update({
+  id: '/api/admin/projects',
+  path: '/api/admin/projects',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ArticlesCategoryIdRoute = ArticlesCategoryIdRouteImport.update({
   id: '/articles/category/$id',
@@ -199,10 +241,13 @@ const SrArticlesCategoryIdRoute = SrArticlesCategoryIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
   '/en': typeof EnRouteWithChildren
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sr': typeof SrRouteWithChildren
+  '/admin/map': typeof AdminMapRoute
+  '/admin/projects': typeof AdminProjectsRouteWithChildren
   '/articles/$slug': typeof ArticlesSlugRoute
   '/clients/estimate': typeof ClientsEstimateRoute
   '/clients/light': typeof ClientsLightRoute
@@ -212,6 +257,10 @@ export interface FileRoutesByFullPath {
   '/commercial/': typeof CommercialIndexRoute
   '/en/': typeof EnIndexRoute
   '/sr/': typeof SrIndexRoute
+  '/admin/projects/$id': typeof AdminProjectsIdRoute
+  '/api/admin/login': typeof ApiAdminLoginRoute
+  '/api/admin/logout': typeof ApiAdminLogoutRoute
+  '/api/admin/projects': typeof ApiAdminProjectsRoute
   '/articles/category/$id': typeof ArticlesCategoryIdRoute
   '/en/articles/$slug': typeof EnArticlesSlugRoute
   '/en/clients/estimate': typeof EnClientsEstimateRoute
@@ -232,8 +281,11 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/admin/map': typeof AdminMapRoute
+  '/admin/projects': typeof AdminProjectsRouteWithChildren
   '/articles/$slug': typeof ArticlesSlugRoute
   '/clients/estimate': typeof ClientsEstimateRoute
   '/clients/light': typeof ClientsLightRoute
@@ -243,6 +295,10 @@ export interface FileRoutesByTo {
   '/commercial': typeof CommercialIndexRoute
   '/en': typeof EnIndexRoute
   '/sr': typeof SrIndexRoute
+  '/admin/projects/$id': typeof AdminProjectsIdRoute
+  '/api/admin/login': typeof ApiAdminLoginRoute
+  '/api/admin/logout': typeof ApiAdminLogoutRoute
+  '/api/admin/projects': typeof ApiAdminProjectsRoute
   '/articles/category/$id': typeof ArticlesCategoryIdRoute
   '/en/articles/$slug': typeof EnArticlesSlugRoute
   '/en/clients/estimate': typeof EnClientsEstimateRoute
@@ -264,10 +320,13 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
   '/en': typeof EnRouteWithChildren
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sr': typeof SrRouteWithChildren
+  '/admin/map': typeof AdminMapRoute
+  '/admin/projects': typeof AdminProjectsRouteWithChildren
   '/articles/$slug': typeof ArticlesSlugRoute
   '/clients/estimate': typeof ClientsEstimateRoute
   '/clients/light': typeof ClientsLightRoute
@@ -277,6 +336,10 @@ export interface FileRoutesById {
   '/commercial/': typeof CommercialIndexRoute
   '/en/': typeof EnIndexRoute
   '/sr/': typeof SrIndexRoute
+  '/admin/projects/$id': typeof AdminProjectsIdRoute
+  '/api/admin/login': typeof ApiAdminLoginRoute
+  '/api/admin/logout': typeof ApiAdminLogoutRoute
+  '/api/admin/projects': typeof ApiAdminProjectsRoute
   '/articles/category/$id': typeof ArticlesCategoryIdRoute
   '/en/articles/$slug': typeof EnArticlesSlugRoute
   '/en/clients/estimate': typeof EnClientsEstimateRoute
@@ -299,10 +362,13 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/admin'
     | '/en'
     | '/robots.txt'
     | '/sitemap.xml'
     | '/sr'
+    | '/admin/map'
+    | '/admin/projects'
     | '/articles/$slug'
     | '/clients/estimate'
     | '/clients/light'
@@ -312,6 +378,10 @@ export interface FileRouteTypes {
     | '/commercial/'
     | '/en/'
     | '/sr/'
+    | '/admin/projects/$id'
+    | '/api/admin/login'
+    | '/api/admin/logout'
+    | '/api/admin/projects'
     | '/articles/category/$id'
     | '/en/articles/$slug'
     | '/en/clients/estimate'
@@ -332,8 +402,11 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/admin'
     | '/robots.txt'
     | '/sitemap.xml'
+    | '/admin/map'
+    | '/admin/projects'
     | '/articles/$slug'
     | '/clients/estimate'
     | '/clients/light'
@@ -343,6 +416,10 @@ export interface FileRouteTypes {
     | '/commercial'
     | '/en'
     | '/sr'
+    | '/admin/projects/$id'
+    | '/api/admin/login'
+    | '/api/admin/logout'
+    | '/api/admin/projects'
     | '/articles/category/$id'
     | '/en/articles/$slug'
     | '/en/clients/estimate'
@@ -363,10 +440,13 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/admin'
     | '/en'
     | '/robots.txt'
     | '/sitemap.xml'
     | '/sr'
+    | '/admin/map'
+    | '/admin/projects'
     | '/articles/$slug'
     | '/clients/estimate'
     | '/clients/light'
@@ -376,6 +456,10 @@ export interface FileRouteTypes {
     | '/commercial/'
     | '/en/'
     | '/sr/'
+    | '/admin/projects/$id'
+    | '/api/admin/login'
+    | '/api/admin/logout'
+    | '/api/admin/projects'
     | '/articles/category/$id'
     | '/en/articles/$slug'
     | '/en/clients/estimate'
@@ -397,6 +481,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRouteWithChildren
   EnRoute: typeof EnRouteWithChildren
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -408,6 +493,9 @@ export interface RootRouteChildren {
   ArticlesIndexRoute: typeof ArticlesIndexRoute
   ClientsIndexRoute: typeof ClientsIndexRoute
   CommercialIndexRoute: typeof CommercialIndexRoute
+  ApiAdminLoginRoute: typeof ApiAdminLoginRoute
+  ApiAdminLogoutRoute: typeof ApiAdminLogoutRoute
+  ApiAdminProjectsRoute: typeof ApiAdminProjectsRoute
   ArticlesCategoryIdRoute: typeof ArticlesCategoryIdRoute
 }
 
@@ -418,6 +506,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/en': {
@@ -447,6 +542,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/sr'
       preLoaderRoute: typeof SrRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/admin/map': {
+      id: '/admin/map'
+      path: '/map'
+      fullPath: '/admin/map'
+      preLoaderRoute: typeof AdminMapRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/projects': {
+      id: '/admin/projects'
+      path: '/projects'
+      fullPath: '/admin/projects'
+      preLoaderRoute: typeof AdminProjectsRouteImport
+      parentRoute: typeof AdminRoute
     }
     '/articles/': {
       id: '/articles/'
@@ -510,6 +619,34 @@ declare module '@tanstack/react-router' {
       fullPath: '/sr/'
       preLoaderRoute: typeof SrIndexRouteImport
       parentRoute: typeof SrRoute
+    }
+    '/admin/projects/$id': {
+      id: '/admin/projects/$id'
+      path: '/$id'
+      fullPath: '/admin/projects/$id'
+      preLoaderRoute: typeof AdminProjectsIdRouteImport
+      parentRoute: typeof AdminProjectsRoute
+    }
+    '/api/admin/login': {
+      id: '/api/admin/login'
+      path: '/api/admin/login'
+      fullPath: '/api/admin/login'
+      preLoaderRoute: typeof ApiAdminLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/logout': {
+      id: '/api/admin/logout'
+      path: '/api/admin/logout'
+      fullPath: '/api/admin/logout'
+      preLoaderRoute: typeof ApiAdminLogoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/projects': {
+      id: '/api/admin/projects'
+      path: '/api/admin/projects'
+      fullPath: '/api/admin/projects'
+      preLoaderRoute: typeof ApiAdminProjectsRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/articles/category/$id': {
       id: '/articles/category/$id'
@@ -633,6 +770,30 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AdminProjectsRouteChildren {
+  AdminProjectsIdRoute: typeof AdminProjectsIdRoute
+}
+
+const AdminProjectsRouteChildren: AdminProjectsRouteChildren = {
+  AdminProjectsIdRoute: AdminProjectsIdRoute,
+}
+
+const AdminProjectsRouteWithChildren = AdminProjectsRoute._addFileChildren(
+  AdminProjectsRouteChildren,
+)
+
+interface AdminRouteChildren {
+  AdminMapRoute: typeof AdminMapRoute
+  AdminProjectsRoute: typeof AdminProjectsRouteWithChildren
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminMapRoute: AdminMapRoute,
+  AdminProjectsRoute: AdminProjectsRouteWithChildren,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 interface EnRouteChildren {
   EnIndexRoute: typeof EnIndexRoute
   EnArticlesSlugRoute: typeof EnArticlesSlugRoute
@@ -687,6 +848,7 @@ const SrRouteWithChildren = SrRoute._addFileChildren(SrRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRouteWithChildren,
   EnRoute: EnRouteWithChildren,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
@@ -698,17 +860,11 @@ const rootRouteChildren: RootRouteChildren = {
   ArticlesIndexRoute: ArticlesIndexRoute,
   ClientsIndexRoute: ClientsIndexRoute,
   CommercialIndexRoute: CommercialIndexRoute,
+  ApiAdminLoginRoute: ApiAdminLoginRoute,
+  ApiAdminLogoutRoute: ApiAdminLogoutRoute,
+  ApiAdminProjectsRoute: ApiAdminProjectsRoute,
   ArticlesCategoryIdRoute: ArticlesCategoryIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-  }
-}

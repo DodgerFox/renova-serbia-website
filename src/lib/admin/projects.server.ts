@@ -1,0 +1,109 @@
+import { getSql } from "@/lib/db";
+
+export type Project = {
+  id: string;
+  title: string;
+  address: string | null;
+  city: string | null;
+  lat: number | null;
+  lng: number | null;
+  estimate: string | null;
+  start_date: string | null;
+  end_date: string | null;
+  status: string;
+  notes: string | null;
+  master_ids: string[];
+  created_at: string;
+  updated_at: string;
+};
+
+export type Master = {
+  id: string;
+  name: string;
+  phone: string | null;
+  city: string | null;
+  specs: string[];
+  status: string | null;
+};
+
+export async function listProjects(): Promise<Project[]> {
+  const sql = await getSql();
+  return sql<Project>`
+    select id, title, address, city, lat, lng, estimate, start_date, end_date,
+           status, notes, master_ids, created_at, updated_at
+    from projects
+    order by updated_at desc
+  `;
+}
+
+export async function getProject(id: string): Promise<Project | null> {
+  const sql = await getSql();
+  const rows = await sql<Project>`
+    select id, title, address, city, lat, lng, estimate, start_date, end_date,
+           status, notes, master_ids, created_at, updated_at
+    from projects where id = ${id}
+  `;
+  return rows[0] ?? null;
+}
+
+export async function upsertProject(p: Partial<Project> & { title: string }): Promise<string> {
+  const sql = await getSql();
+  const id = p.id ?? crypto.randomUUID();
+  await sql`
+    insert into projects (id, title, address, city, lat, lng, estimate, start_date, end_date, status, notes, master_ids, updated_at)
+    values (
+      ${id}, ${p.title}, ${p.address ?? null}, ${p.city ?? null},
+      ${p.lat ?? null}, ${p.lng ?? null}, ${p.estimate ?? null},
+      ${p.start_date ?? null}, ${p.end_date ?? null}, ${p.status ?? "planned"},
+      ${p.notes ?? null}, ${p.master_ids ?? []}, now()
+    )
+    on conflict (id) do update set
+      title = excluded.title,
+      address = excluded.address,
+      city = excluded.city,
+      lat = excluded.lat,
+      lng = excluded.lng,
+      estimate = excluded.estimate,
+      start_date = excluded.start_date,
+      end_date = excluded.end_date,
+      status = excluded.status,
+      notes = excluded.notes,
+      master_ids = excluded.master_ids,
+      updated_at = now()
+  `;
+  return id;
+}
+
+export async function deleteProject(id: string): Promise<void> {
+  const sql = await getSql();
+  await sql`delete from projects where id = ${id}`;
+}
+
+export async function fetchMasters(): Promise<Master[]> {
+  const token = process.env.NOTION_TOKEN;
+  const ds = process.env.NOTION_MASTERS_DS ?? "41f875c3-1cff-817e-ac2b-000bf6c87f30";
+  if (!token) return [];
+  const res = await fetch(`https://api.notion.com/v1/databases/${ds}/query`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Notion-Version": "2022-06-28",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ page_size: 100 }),
+  });
+  if (!res.ok) return [];
+  const data = (await res.json()) as { results: Array<{ id: string; properties: Record<string, unknown> }> };
+  return data.results.map((page) => {
+    const props = page.properties as Record<string, { title?: Array<{ plain_text: string }>; phone_number?: string; rich_text?: Array<{ plain_text: string }>; multi_select?: Array<{ name: string }>; select?: { name: string } }>;
+    const title = props.Name?.title?.[0]?.plain_text ?? "Без имени";
+    return {
+      id: page.id,
+      name: title,
+      phone: props["Телефон"]?.phone_number ?? null,
+      city: props["Район/Город"]?.rich_text?.[0]?.plain_text ?? null,
+      specs: props["Специализация"]?.multi_select?.map((s) => s.name) ?? [],
+      status: props["Статус"]?.select?.name ?? null,
+    };
+  });
+}

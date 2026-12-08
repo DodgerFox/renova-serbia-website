@@ -1,0 +1,34 @@
+import { createFileRoute, redirect } from "@tanstack/react-router";
+import { getSession } from "@/lib/admin/auth.server";
+
+export const Route = createFileRoute("/admin")({
+  beforeLoad: async () => {
+    const session = await getSession();
+    if (session) throw redirect({ to: "/admin/projects" });
+  },
+  component: AdminLogin,
+});
+
+function AdminLogin() {
+  return (
+    <div className="min-h-screen bg-stone-950 text-stone-100 flex items-center justify-center p-4">
+      <form action="/api/admin/login" method="post" className="w-full max-w-sm space-y-4">
+        <h1 className="text-2xl font-semibold tracking-tight">NOVA Admin</h1>
+        <input
+          name="password"
+          type="password"
+          required
+          autoFocus
+          placeholder="Пароль"
+          className="w-full rounded-lg bg-stone-900 border border-stone-700 px-3 py-2 outline-none focus:border-stone-400"
+        />
+        <button
+          type="submit"
+          className="w-full rounded-lg bg-white text-stone-950 py-2 font-medium hover:bg-stone-200"
+        >
+          Войти
+        </button>
+      </form>
+    </div>
+  );
+}
