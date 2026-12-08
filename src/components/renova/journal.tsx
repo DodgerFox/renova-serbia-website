@@ -81,7 +81,7 @@ export function JournalArticle({ lang, article, related }: { lang: Lang; article
         {article.title}
       </h1>
       <p className="mt-4 text-sm text-muted">
-        {copy.updated} {article.updated} · NOVA
+        {copy.updated} <time dateTime={article.updated}>{article.updated}</time> · NOVA
       </p>
       <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{article.lead}</p>
       <div className="mt-8 max-w-2xl">
@@ -125,7 +125,7 @@ export function JournalArticle({ lang, article, related }: { lang: Lang; article
           <ul className="mt-4 grid gap-4 sm:grid-cols-2">
             {related.map((item) => (
               <li key={item.slug}>
-                <ArticleCard lang={lang} article={item} />
+                <ArticleCard lang={lang} article={item} heading="h3" />
               </li>
             ))}
           </ul>
@@ -140,13 +140,13 @@ export function JournalArticle({ lang, article, related }: { lang: Lang; article
   );
 }
 
-function ArticleCard({ lang, article }: { lang: Lang; article: ArticleCardView }) {
+function ArticleCard({ lang, article, heading: Heading = "h2" }: { lang: Lang; article: ArticleCardView; heading?: "h2" | "h3" }) {
   const copy = journalCopy[lang];
   const category = categories.find((item) => item.id === article.category)!;
   return (
     <a href={articlePath(lang, article.slug)} className="block h-full rounded-card border border-line bg-cream p-5">
       <p className="text-sm font-semibold text-copper-text">{category.title[lang]}</p>
-      <h2 className="mt-2 font-display text-2xl font-bold leading-tight break-words">{article.title}</h2>
+      <Heading className="mt-2 font-display text-2xl font-bold leading-tight break-words">{article.title}</Heading>
       <p className="mt-3 text-sm leading-relaxed text-muted">{article.description}</p>
       <p className="mt-4 text-sm font-semibold">{copy.read}</p>
     </a>
