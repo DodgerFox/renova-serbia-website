@@ -34,10 +34,10 @@ const navHref = ["#services", "#process", "#estimate", "#work", "#jobs", "#faq",
 const langs: Lang[] = ["ru", "en", "sr"];
 const langTo = { ru: "/", en: "/en", sr: "/sr" } as const;
 
-/** `/photos/x.webp` ships with `x-640.webp` and `x-960.webp` downscales so phones skip the 1280w original. */
+/** `/photos/x.webp` ships with `x-640.webp`, `x-768.webp` and `x-960.webp` downscales so phones skip the 1280w original. 768w fits DPR-2 phones (~335–390 px slots) without falling through to 960w. */
 function photoSrcSet(src: string) {
   const base = src.replace(/\.webp$/, "");
-  return `${base}-640.webp 640w, ${base}-960.webp 960w, ${src} 1280w`;
+  return `${base}-640.webp 640w, ${base}-768.webp 768w, ${base}-960.webp 960w, ${src} 1280w`;
 }
 
 export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView[] }) {

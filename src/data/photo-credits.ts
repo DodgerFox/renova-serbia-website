@@ -3,7 +3,7 @@ import type { Lang } from "@/data/site";
 /**
  * Stock photos (Unsplash License: free to use, attribution not required but given).
  * They illustrate the level of finish and the premises types. They are NOT NOVA's own projects.
- * Files are self-hosted in /public/photos as `<file>.webp` (1280w) plus `-960` and `-640`, cropped to 16:9.
+ * Files are self-hosted in /public/photos as `<file>.webp` (1280w) plus `-960`, `-768` and `-640`, cropped to 16:9.
  */
 export const photoCredits: { file: string; use: string; author: string; page: string; source: string }[] = [
   { file: "plaster-hands", use: "home gallery, plaster", author: "Sasun Bughdaryan", page: "https://unsplash.com/photos/hands-applying-plaster-to-a-wall-with-trowels-Re1O5byZ8bY", source: "photo-1768839725085-829e6ac7ac26" },
