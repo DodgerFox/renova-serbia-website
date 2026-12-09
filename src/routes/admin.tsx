@@ -2,6 +2,10 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
 import { getAdminSession } from "@/lib/admin/admin.functions";
 
 export const Route = createFileRoute("/admin")({
+  // Keep the login page (and the /admin/* pages under it) out of search results.
+  head: () => ({
+    meta: [{ title: "NOVA Admin" }, { name: "robots", content: "noindex, nofollow" }],
+  }),
   beforeLoad: async () => {
     const { authed } = await getAdminSession();
     if (authed) throw redirect({ to: "/admin/projects" });

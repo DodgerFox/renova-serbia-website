@@ -186,6 +186,10 @@ export default defineConfig(({ command, isPreview }) => ({
                   { headers: { "cache-control": "public, max-age=86400, stale-while-revalidate=604800" } },
                 ]),
               ),
+              // Admin panel and API: never indexed (header also covers JSON/redirect responses).
+              ...Object.fromEntries(
+                ["/admin", "/admin/**", "/api/**"].map((path) => [path, { headers: { "x-robots-tag": "noindex, nofollow" } }]),
+              ),
             },
             // Auto-registers server/middleware/* (the PWA install page +
             // manifest + head-tag middleware). Nitro v3 defaults serverDir to
