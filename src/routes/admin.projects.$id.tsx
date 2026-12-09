@@ -1,20 +1,13 @@
 import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
-import { getSession } from "@/lib/admin/auth.server";
-import { getProject, upsertProject, fetchMasters } from "@/lib/admin/projects.server";
+import { getAdminSession, getProjectFormData } from "@/lib/admin/admin.functions";
 import { useState } from "react";
 
 export const Route = createFileRoute("/admin/projects/$id")({
   beforeLoad: async () => {
-    const session = await getSession();
-    if (!session) throw redirect({ to: "/admin" });
+    const { authed } = await getAdminSession();
+    if (!authed) throw redirect({ to: "/admin" });
   },
-  loader: async ({ params }) => {
-    const [project, masters] = await Promise.all([
-      params.id === "new" ? null : getProject(params.id),
-      fetchMasters(),
-    ]);
-    return { project, masters };
-  },
+  loader: ({ params }) => getProjectFormData({ data: params.id }),
   component: ProjectForm,
 });
 

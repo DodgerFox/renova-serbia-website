@@ -1,10 +1,10 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
-import { getSession } from "@/lib/admin/auth.server";
+import { getAdminSession } from "@/lib/admin/admin.functions";
 
 export const Route = createFileRoute("/admin")({
   beforeLoad: async () => {
-    const session = await getSession();
-    if (session) throw redirect({ to: "/admin/projects" });
+    const { authed } = await getAdminSession();
+    if (authed) throw redirect({ to: "/admin/projects" });
   },
   component: AdminLogin,
 });
