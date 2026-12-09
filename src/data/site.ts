@@ -92,7 +92,7 @@ export const gallery: { src: string; alt: L; title: L; caption: L }[] = [
     src: "/photos/finish-tile.webp",
     alt: t("Стена ванной, облицованная крупноформатной белой плиткой под мрамор с тонкими ровными швами", "A bathroom wall clad in large-format white marble-look tile with thin, even joints", "Zid kupatila obložen velikim belim pločicama u izgledu mermera sa tankim ravnim fugama"),
     title: t("Плитка", "Tile", "Pločice"),
-    caption: t("Ровные швы: крестики и контроль плоскости", "Even joints: spacers and a flat plane", "Ravne fuge: krstići i kontrola ravni"),
+    caption: t("Тонкие ровные швы и одна плоскость без перепадов", "Thin, even joints and one flat plane with no lips", "Tanke ravne fuge i jedna ravan bez stepenika"),
   },
   {
     src: "/photos/plaster-hands.webp",
