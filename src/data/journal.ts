@@ -229,7 +229,13 @@ function articleJson(lang: Lang, origin: string, article: ArticleHeadData) {
       inLanguage: lang,
       mainEntityOfPage: url,
       author: { "@type": "Organization", name: "NOVA", url: origin ? `${origin}${homePath(lang)}` : homePath(lang) },
-      publisher: { "@type": "Organization", name: "NOVA" },
+      // Google's Article rich result reads publisher.logo (min 112 px); icon-512 is the square brand mark.
+      publisher: {
+        "@type": "Organization",
+        name: "NOVA",
+        url: origin ? `${origin}${homePath(lang)}` : homePath(lang),
+        logo: { "@type": "ImageObject", url: origin ? `${origin}/icons/icon-512.png` : "/icons/icon-512.png", width: 512, height: 512 },
+      },
       image: origin ? `${origin}/og-nova.jpg` : "/og-nova.jpg",
     },
     ...(breadcrumbJson(lang, origin, [

@@ -88,6 +88,7 @@ function jsonLd(lang: Lang, origin: string, url: string) {
         brand: { "@type": "Brand", name: "NOVA" },
         url,
         image: origin ? `${origin}/og-nova.jpg` : undefined,
+        logo: origin ? `${origin}/icons/icon-512.png` : undefined,
         telephone: PHONE_DISPLAY,
         email: EMAIL,
         priceRange: "€€",
