@@ -65,6 +65,8 @@ export type Article = {
   category: CategoryId;
   updated: string;
   title: L;
+  /** Optional <title>/og:title override per language (the visible h1 keeps `title`). " | NOVA" is appended. */
+  seoTitle?: Partial<L>;
   description: L;
   lead: L;
   body: Record<Lang, Block[]>;
@@ -77,6 +79,7 @@ export type ArticleView = {
   category: CategoryId;
   updated: string;
   title: string;
+  seoTitle?: string;
   description: string;
   lead: string;
   body: Block[];
@@ -86,7 +89,7 @@ export type ArticleView = {
 /** One article in one language — what the client gets for lists and cards. */
 export type ArticleCardView = Pick<ArticleView, "slug" | "category" | "updated" | "title" | "description">;
 
-type ArticleHeadData = Pick<ArticleView, "slug" | "category" | "updated" | "title" | "description" | "faq">;
+type ArticleHeadData = Pick<ArticleView, "slug" | "category" | "updated" | "title" | "seoTitle" | "description" | "faq">;
 
 export const journalCopy = {
   ru: {
@@ -152,7 +155,8 @@ export function getCategory(id: string) {
 
 export function articleHead(lang: Lang, origin: string, article: ArticleHeadData | undefined) {
   if (!article) return { meta: [] };
-  return pageHead(lang, origin, articlePath(lang, article.slug), article.title, article.description, articleJson(lang, origin, article), "article");
+  // Search title can differ from the h1 when a page targets a specific query.
+  return pageHead(lang, origin, articlePath(lang, article.slug), article.seoTitle ?? article.title, article.description, articleJson(lang, origin, article), "article");
 }
 
 export function categoryHead(lang: Lang, origin: string, id: string) {

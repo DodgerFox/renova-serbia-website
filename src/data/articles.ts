@@ -1908,10 +1908,11 @@ export const articles: Article[] = [
       en: "Mould in a flat: ventilation, cold corners and what to fix in a renovation",
       sr: "Buđ u stanu: ventilacija, hladni uglovi i šta popraviti pri renoviranju",
     },
+    seoTitle: { sr: "Buđ u stanu i unutrašnja izolacija zidova: hladni uglovi" },
     description: {
       ru: "Плесень в квартире в Белграде и Нови-Саде: почему появляется после замены окон, как работает вытяжка, холодные углы и откосы и что исправить при ремонте.",
       en: "Mould in a flat in Belgrade or Novi Sad: why it appears after new windows, how extraction works, cold corners and reveals, and what to fix in a renovation.",
-      sr: "Buđ u stanu u Beogradu i Novom Sadu: zašto se javlja posle zamene prozora, kako radi ventilacija, hladni uglovi i špaletne i šta popraviti pri renoviranju.",
+      sr: "Buđ u stanu i unutrašnja izolacija zidova: zašto se javlja posle zamene prozora, ventilacija, hladni uglovi i špaletne i šta popraviti pri renoviranju.",
     },
     lead: {
       ru: "Чёрные точки в углу спальни и за шкафом каждую зиму — частая история квартир Белграда и Нови-Сада. Свежая краска прячет их на месяц, потом они возвращаются. Плесень — не дефект отделки, а следствие влаги и холодных поверхностей, и исправлять при ремонте нужно именно причину.",
@@ -2109,6 +2110,10 @@ export const articles: Article[] = [
       {
         q: { ru: "Нужен ли вентилятор в ванной, если есть вентиляционный канал?", en: "Does a bathroom need a fan if there is a vent duct?", sr: "Da li kupatilu treba ventilator ako postoji ventilacioni kanal?" },
         a: { ru: "Естественной тяги часто не хватает, особенно летом и после душа. Вентилятор с таймером или датчиком влажности решает это. Линию и выключатель закладывают вместе с электрикой, до плитки.", en: "Natural draw is often not enough, especially in summer and after a shower. A fan with a timer or humidity sensor solves that. The circuit and switch are planned with the electrics, before tiling.", sr: "Prirodna promaja često nije dovoljna, posebno leti i posle tuširanja. Ventilator sa tajmerom ili senzorom vlage to rešava. Krug i prekidač predviđaju se sa elektrikom, pre pločica." },
+      },
+      {
+        q: { ru: "Можно ли утеплить наружную стену изнутри?", en: "Can an outside wall be insulated from the inside?", sr: "Da li je moguća unutrašnja izolacija zidova?" },
+        a: { ru: "Возможно, но утепление фасада — решение дома, его обсуждают через управника и собрание жильцов. Внутреннее утепление наружной стены без пароизоляции и расчёта может сместить точку росы в стену, и плесень окажется под отделкой. Такое решение принимают после консультации со специалистом.", en: "It is possible, but insulating the facade is a decision for the building, discussed through the manager and the residents’ meeting. Insulating an outside wall from the inside without a vapour barrier and a calculation can move the dew point into the wall, and the mould ends up under the finish. Make that call after advice from a specialist.", sr: "Moguća je, ali izolacija fasade je odluka zgrade i dogovara se preko upravnika i skupštine stanara. Unutrašnja izolacija spoljnog zida bez parne brane i proračuna može da pomeri tačku rose u zid, pa buđ završi ispod završnog sloja. Takvu odluku donesite posle saveta stručnjaka." },
       },
       {
         q: { ru: "Что делать, если плесень из-за соседей или фасада?", en: "What if the mould comes from the neighbours or the facade?", sr: "Šta ako je buđ zbog komšija ili fasade?" },
@@ -3153,7 +3158,7 @@ export const articles: Article[] = [
       sr: "Ugradni vodokotlić: izbor, montaža i maska pri renoviranju kupatila",
     },
     description: {
-      ru: "Инсталляция для унитаза в Белграде и Нови-Саде: рама или блок, высота и стена, совместимость с чашей, доступ через кнопку, короб и проверка до плитки.",
+      ru: "Инсталляция для унитаза: можно ли ставить её перед перегородкой из газоблока, рама или блок, высота, совместимость с чашей, короб и проверка до плитки.",
       en: "A concealed WC frame in Belgrade or Novi Sad: frame or block, height and wall, matching the bowl, access through the flush plate, boxing and checks before tiling.",
       sr: "Ugradni vodokotlić u Beogradu i Novom Sadu: ram ili blok, visina i zid, usklađenost sa šoljom, pristup kroz taster, maska od gips-kartona i provera pre pločica.",
     },
@@ -3339,6 +3344,10 @@ export const articles: Article[] = [
       {
         q: { ru: "Какую инсталляцию выбрать: рамную или блочную?", en: "Which should I choose: a frame or a block system?", sr: "Šta izabrati: ram ili blok sistem?" },
         a: { ru: "Если унитаз стоит у капитальной стены и важна глубина, подходит блочная. Если стена слабая или это перегородка, выбирают рамную: она опирается на пол. Главное — проверить стену до покупки.", en: "If the WC is against a solid wall and depth matters, a block system works. If the wall is weak or a partition, choose a frame: it stands on the floor. The key is to check the wall before buying.", sr: "Ako šolja stoji uz nosivi zid i dubina je važna, odgovara blok. Ako je zid slab ili je pregrada, bira se ram: oslanja se na pod. Najvažnije je proveriti zid pre kupovine." },
+      },
+      {
+        q: { ru: "Можно ли ставить инсталляцию перед перегородкой из газоблока?", en: "Can a concealed WC frame go against an aerated-concrete partition?", sr: "Može li ugradni vodokotlić da se postavi uz pregradu od siporeksa?" },
+        a: { ru: "Можно, но выбирают рамную инсталляцию: она стоит на полу и крепится к полу и стене, поэтому основную нагрузку несёт сама. Блочная крепится только к капитальной стене, и тонкая перегородка из газобетона может её не удержать. Стену под крепление проверяют до покупки, а не в день монтажа.", en: "Yes, but choose a floor-standing frame: it stands on the floor and is fixed to the floor and wall, so it carries the main load itself. A block system is fixed to a solid wall only, and a thin aerated-concrete partition may not hold it. The fixing wall is checked before buying, not on fitting day.", sr: "Može, ali bira se samostojeći ram: stoji na podu i pričvršćuje se za pod i zid, pa glavno opterećenje nosi sam. Blok sistem se pričvršćuje samo za nosivi zid, a tanka pregrada od siporeksa možda ga neće izdržati. Zid za pričvršćivanje proverava se pre kupovine, a ne na dan montaže." },
       },
       {
         q: { ru: "Выдержит ли подвесной унитаз большой вес?", en: "Will a wall-hung WC hold a heavy person?", sr: "Da li konzolna WC šolja izdržava veliku težinu?" },
@@ -3857,10 +3866,11 @@ export const articles: Article[] = [
       en: "Sound­proofing a flat during renovation: walls, floor, ceiling and risers",
       sr: "Zvučna izolacija stana tokom renoviranja: zidovi, pod, plafon i vertikale",
     },
+    seoTitle: { sr: "Zvučno izolovan plafon i zidovi: zvučna izolacija stana" },
     description: {
       ru: "Шумоизоляция квартиры в Белграде и Нови-Саде: воздушный и ударный шум, каркас на стенах, плавающая стяжка, потолок, стояки, входная дверь и частые ошибки.",
       en: "Soundproofing a flat in Belgrade and Novi Sad: airborne and impact noise, wall linings, floating screed, ceilings, risers, doors and the usual mistakes.",
-      sr: "Zvučna izolacija stana u Beogradu i Novom Sadu: vazdušni i udarni zvuk, obloga zidova, plivajuća košuljica, plafon, vertikale, ulazna vrata i česte greške.",
+      sr: "Zvučno izolovan plafon i zidovi u stanu: vazdušni i udarni zvuk, obloga zidova, plivajuća košuljica, vertikale, ulazna vrata i česte greške pri renoviranju.",
     },
     lead: {
       ru: "Соседский телевизор, шаги сверху, шум воды в стояке, лифт за стеной — в многоквартирных домах Белграда и Нови-Сада это частая жалоба. Шумоизоляцию имеет смысл делать только во время ремонта: потом придётся вскрывать отделку. Разбираем, откуда идёт шум, что реально помогает, сколько это съедает площади и на чём чаще всего ошибаются.",
@@ -4072,6 +4082,10 @@ export const articles: Article[] = [
       {
         q: { ru: "Сколько места занимает шумоизоляция стены?", en: "How much space does wall soundproofing take?", sr: "Koliko prostora uzima zvučna izolacija zida?" },
         a: { ru: "Каркас с минватой и гипсокартоном обычно забирает около 5–10 см с каждой обработанной стены. Поэтому её делают только там, где действительно слышно соседей, и учитывают в размерах мебели.", en: "A stud lining with mineral wool and drywall usually takes about 5–10 cm off each treated wall. That is why it is done only where you really hear the neighbours, and factored into furniture sizes.", sr: "Podkonstrukcija sa mineralnom vunom i gips-kartonom obično uzima oko 5–10 cm sa svakog obrađenog zida. Zato se radi samo tamo gde se komšije zaista čuju i uračunava u mere nameštaja." },
+      },
+      {
+        q: { ru: "Как сделать звукоизоляционный потолок?", en: "How is a soundproof ceiling built?", sr: "Kako se pravi zvučno izolovan plafon?" },
+        a: { ru: "Как систему: подвесная конструкция на виброподвесах, минеральная вата в пространстве над ней, гипсокартон и герметичные стыки по периметру. Против воздушного шума сверху это помогает, против шагов слабее и забирает высоту. Точечные светильники — это отверстия в потолке, поэтому их лучше меньше и с закрытыми корпусами.", en: "As a system: a suspended frame on anti-vibration hangers, mineral wool in the void above it, drywall and sealed joints around the perimeter. It helps against airborne noise from above, less against footsteps, and it takes height. Downlights are holes in the ceiling, so fewer is better, with closed housings.", sr: "Kao sistem: spuštena konstrukcija na antivibracionim nosačima, mineralna vuna u prostoru iznad nje, gips-karton i zaptiveni spojevi po obodu. Protiv vazdušnog zvuka odozgo to pomaže, protiv koraka slabije i uzima visinu. Ugradna svetla su rupe u plafonu, pa ih je bolje manje i sa zatvorenim kućištem." },
       },
       {
         q: { ru: "Поможет ли натяжной потолок от шума соседей сверху?", en: "Will a stretch ceiling help with noise from upstairs?", sr: "Da li rastegljivi plafon pomaže protiv buke odozgo?" },
@@ -6193,9 +6207,10 @@ export const articles: Article[] = [
       en: "Lighting in a flat renovation: how to plan the light before first-fix electrics",
       sr: "Rasveta u stanu pri renoviranju: kako isplanirati svetlo pre grube elektrike",
     },
+    seoTitle: { en: "How to remodel lighting in a flat renovation" },
     description: {
       ru: "Освещение в квартире при ремонте в Белграде: сценарии света по комнатам, споты, трековые и светодиодные ленты, выключатели, температура света и частые ошибки.",
-      en: "Lighting in a Belgrade flat renovation: light scenarios room by room, downlights, tracks and LED strips, switches, colour temperature and the usual mistakes.",
+      en: "How to remodel lighting in a flat: plan light layers, switches and outlets before first-fix electrics, room by room, and avoid the usual mistakes.",
       sr: "Rasveta u stanu pri renoviranju u Beogradu: scenariji svetla po prostorijama, spotovi, šine i LED trake, prekidači, temperatura svetla i česte greške.",
     },
     lead: {
@@ -6208,6 +6223,15 @@ export const articles: Article[] = [
         h2("Почему свет решают на этапе электрики"),
         p("Каждый светильник — это вывод кабеля в конкретной точке и линия к конкретному выключателю. После шпаклёвки и покраски добавить точку можно только через штробу по готовой стене или накладной кабель-канал. Поэтому план света нужен до того, как электрик начнёт штробить, а не когда пора выбирать люстру."),
         p("Новая разводка в квартире — 20–35 €/м² пола, только работа, и в эту ставку обычно входят выводы под светильники и выключатели по согласованной схеме. Каждая точка, добавленная после закрытия стен, — это уже дополнительная работа и следы на отделке. Сами светильники, лампы, драйверы и ленты покупаются отдельно, как и остальные материалы."),
+        h2("Как переделать освещение: план по шагам"),
+        p("Чтобы переделать освещение в квартире, решите, где будет свет, до начала работы электрика, а не когда в конце выбираете светильники. Простой порядок:"),
+        ul([
+          "Нанесите мебель на план: диван, кровать, стол, кухонный гарнитур, шкафы.",
+          "Отметьте места, которым нужен свет: столешница, зеркало, письменный стол, уголок для чтения.",
+          "Выберите тип света для каждого места: общий, рабочий, акцентный и вечерний.",
+          "Решите, откуда включается каждый светильник: у двери, с двух концов коридора, у кровати.",
+          "Дайте электрику схему выводов и выключателей до штробления и проверьте её на объекте после черновой электрики.",
+        ]),
         h2("Сценарии: что вы будете делать в комнате"),
         p("Хороший план начинается не с каталога светильников, а со сценариев. Одна лампа на потолке даёт ровный, но плоский свет, при котором в углах темно, а на рабочей поверхности падает тень от вас самих. Удобнее, когда в комнате есть несколько уровней света, которые включаются по отдельности."),
         ul([
@@ -6266,6 +6290,15 @@ export const articles: Article[] = [
         h2("Why lighting is decided at the electrics stage"),
         p("Every light fitting is a cable outlet at a specific point and a circuit to a specific switch. Once the walls are skimmed and painted, a new point can only be added by chasing a finished wall or running surface trunking. So the lighting plan is needed before the electrician starts chasing, not when it is time to choose a pendant."),
         p("New wiring in a flat runs at €20–35 per m² of floor, labour only, and that rate normally includes outlets for lights and switches according to the agreed plan. Every point added after the walls are closed is extra work and leaves marks on the finish. The fittings, bulbs, drivers and strips themselves are bought separately, like the other materials."),
+        h2("How to remodel lighting: a step-by-step plan"),
+        p("To remodel the lighting in a flat, decide where the light goes before the electrician starts, not when you are choosing fittings at the end. A simple order:"),
+        ul([
+          "Draw the furniture on a plan: sofa, bed, desk, kitchen units, wardrobes.",
+          "Mark the spots that need light: the worktop, the mirror, the desk, the reading corner.",
+          "Choose the type of light for each spot: general light, task light, accent and evening light.",
+          "Decide where each light is switched from: by the door, at both ends of a corridor, by the bed.",
+          "Give the electrician a layout of outlets and switches before chasing, and check it on site after first fix.",
+        ]),
         h2("Scenarios: what you will do in the room"),
         p("A good plan starts with scenarios, not with a catalogue. A single ceiling light gives even but flat light, leaving dark corners and your own shadow on the work surface. It is more comfortable to have several layers of light in a room that switch on separately."),
         ul([
@@ -6324,6 +6357,15 @@ export const articles: Article[] = [
         h2("Zašto se svetlo rešava u fazi elektrike"),
         p("Svaka svetiljka je izvod kabla na određenom mestu i vod do određenog prekidača. Posle gletovanja i krečenja nova tačka može da se doda samo štemovanjem gotovog zida ili spoljnom kanalicom. Zato je plan rasvete potreban pre nego što električar počne da štemuje, a ne kada dođe vreme za izbor lustera."),
         p("Nova instalacija u stanu košta 20–35 €/m² poda, samo rad, i u tu cenu obično ulaze izvodi za svetiljke i prekidače po dogovorenoj šemi. Svaka tačka dodata posle zatvaranja zidova je dodatni posao i ostavlja trag na završnoj obradi. Svetiljke, sijalice, drajveri i trake kupuju se posebno, kao i ostali materijal."),
+        h2("Kako preurediti rasvetu: plan korak po korak"),
+        p("Da biste preuredili rasvetu u stanu, odlučite gde ide svetlo pre nego što električar počne, a ne kada na kraju birate svetiljke. Jednostavan redosled:"),
+        ul([
+          "Nacrtajte nameštaj na planu: sofa, krevet, radni sto, kuhinjski elementi, ormari.",
+          "Obeležite mesta kojima treba svetlo: radna ploča, ogledalo, radni sto, kutak za čitanje.",
+          "Izaberite vrstu svetla za svako mesto: opšte, radno, akcentno i večernje.",
+          "Odlučite odakle se pali svaka svetiljka: kod vrata, sa oba kraja hodnika, pored kreveta.",
+          "Dajte električaru šemu izvoda i prekidača pre štemovanja i proverite je na objektu posle grube elektrike.",
+        ]),
         h2("Scenariji: šta ćete raditi u prostoriji"),
         p("Dobar plan ne počinje katalogom svetiljki, već scenarijima. Jedna sijalica na plafonu daje ravnomerno, ali ravno svetlo: uglovi su tamni, a na radnu površinu pada vaša senka. Udobnije je kada prostorija ima nekoliko nivoa svetla koji se pale odvojeno."),
         ul([
@@ -6380,6 +6422,10 @@ export const articles: Article[] = [
       ],
     },
     faq: [
+      {
+        q: { ru: "Как переделать освещение в квартире при ремонте?", en: "How do I remodel the lighting in a flat?", sr: "Kako preurediti rasvetu u stanu pri renoviranju?" },
+        a: { ru: "Начните с плана мебели и того, что вы делаете в каждой комнате, затем расставьте общий, рабочий и вечерний свет и решите, откуда он включается. Сделайте это до черновой электрики: после штукатурки новая точка — это штроба по готовой стене.", en: "Start with the furniture plan and what you do in each room, then place general, task and evening lights and decide where each one is switched from. Do this before first-fix electrics: once the walls are plastered, a new point means chasing a finished wall.", sr: "Počnite od plana nameštaja i onoga što radite u svakoj prostoriji, zatim rasporedite opšte, radno i večernje svetlo i odlučite odakle se pali. Uradite to pre grube elektrike: posle malterisanja nova tačka znači štemovanje gotovog zida." },
+      },
       {
         q: { ru: "Когда нужно решить, где будут светильники?", en: "When should I decide where the lights go?", sr: "Kada treba odlučiti gde će biti svetiljke?" },
         a: { ru: "До черновой электрики, вместе с планом мебели. Сами светильники можно купить позже, но точки выводов и выключатели должны быть известны до штробления.", en: "Before first-fix electrics, together with the furniture plan. The fittings can be bought later, but outlet points and switches must be known before chasing.", sr: "Pre grube elektrike, zajedno sa planom nameštaja. Same svetiljke mogu se kupiti kasnije, ali izvodi i prekidači moraju biti poznati pre štemovanja." },
@@ -10680,6 +10726,7 @@ export function articleView(article: Article, lang: Lang) {
     category: article.category,
     updated: article.updated,
     title: article.title[lang],
+    seoTitle: article.seoTitle?.[lang],
     description: article.description[lang],
     lead: article.lead[lang],
     body: article.body[lang],
