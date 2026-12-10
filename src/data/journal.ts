@@ -93,6 +93,8 @@ export const journalCopy = {
     nav: "Статьи",
     title: "Разбор ремонта",
     lead: "Цены, санузел, электрика и приёмка по Белграду и Нови-Саду. Конкретно, без общих советов.",
+    seoTitle: "Статьи о ремонте квартир в Белграде и Нови-Саде",
+    seoDescription: "Статьи NOVA о ремонте квартир в Белграде и Нови-Саде: цены и смета, санузел и плитка, электрика и сантехника, приёмка работ. Конкретно, без общих советов.",
     all: "Все темы",
     read: "Читать",
     updated: "Обновлено",
@@ -104,6 +106,8 @@ export const journalCopy = {
     nav: "Guides",
     title: "Renovation notes",
     lead: "Prices, bathrooms, electrics and handover in Belgrade and Novi Sad. Specific, not generic advice.",
+    seoTitle: "Apartment renovation guides: Belgrade and Novi Sad",
+    seoDescription: "NOVA guides to apartment renovation in Belgrade and Novi Sad: prices, bathrooms and tiling, electrics and plumbing, handover. Specific, not generic advice.",
     all: "All topics",
     read: "Read",
     updated: "Updated",
@@ -115,6 +119,8 @@ export const journalCopy = {
     nav: "Tekstovi",
     title: "Beleške o renoviranju",
     lead: "Cene, kupatilo, elektrika i prijem u Beogradu i Novom Sadu. Konkretno, bez opštih saveta.",
+    seoTitle: "Beleške o renoviranju stanova u Beogradu i Novom Sadu",
+    seoDescription: "Tekstovi NOVA o renoviranju stanova u Beogradu i Novom Sadu: cene, kupatilo i pločice, elektrika i vodovod, prijem radova. Konkretno, bez opštih saveta.",
     all: "Sve teme",
     read: "Čitaj",
     updated: "Ažurirano",
@@ -160,7 +166,8 @@ export function categoryHead(lang: Lang, origin: string, id: string) {
 }
 
 export function articlesIndexHead(lang: Lang, origin: string) {
-  return pageHead(lang, origin, articlesPath(lang), journalCopy[lang].title, journalCopy[lang].lead, breadcrumbJson(lang, origin, [
+  // <title>/description carry the search phrase; the visible h1 and breadcrumb keep the short section name.
+  return pageHead(lang, origin, articlesPath(lang), journalCopy[lang].seoTitle, journalCopy[lang].seoDescription, breadcrumbJson(lang, origin, [
     [journalCopy[lang].title, articlesPath(lang)],
   ]));
 }
