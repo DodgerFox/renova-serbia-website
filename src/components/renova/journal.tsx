@@ -55,6 +55,21 @@ export function JournalCategory({ lang, id, list }: { lang: Lang; id: string; li
   );
 }
 
+// Longest run of letters that cannot wrap (spaces, hyphens, dashes and slashes are break points).
+function longestWord(text: string) {
+  return Math.max(0, ...text.split(/[\s\u00ad\-\u2013\u2014/]+/).map((word) => word.length));
+}
+
+// Phone sizes for the article h1. Syne is very wide, so a long Latin word at 36px can be wider
+// than the phone column and gets split mid-word (no hyphenation dictionary for sr in most browsers).
+// Titles with such words scale with the viewport below `sm`; from `sm` up nothing changes.
+// Cyrillic falls back to the narrower system font, so the word threshold for ru is higher.
+function articleTitleSize(title: string, lang: Lang) {
+  if (title.length > 60) return "text-[clamp(1.5rem,8vw,1.75rem)] sm:text-4xl lg:text-5xl";
+  if (longestWord(title) >= (lang === "ru" ? 12 : 8)) return "text-[clamp(1.75rem,8.6vw,2.25rem)] sm:text-5xl";
+  return "text-4xl sm:text-5xl";
+}
+
 export function JournalArticle({ lang, article, related }: { lang: Lang; article: ArticleView; related: ArticleCardView[] }) {
   const copy = journalCopy[lang];
   const category = categories.find((item) => item.id === article.category)!;
@@ -74,9 +89,10 @@ export function JournalArticle({ lang, article, related }: { lang: Lang; article
         </a>
       </nav>
       <h1
-        className={`mt-4 max-w-3xl font-display font-extrabold leading-tight break-words hyphens-auto ${
-          article.title.length > 60 ? "text-[1.75rem] sm:text-4xl lg:text-5xl" : "text-4xl sm:text-5xl"
-        }`}
+        className={`mt-4 max-w-3xl font-display font-extrabold leading-tight break-words hyphens-auto ${articleTitleSize(
+          article.title,
+          lang,
+        )}`}
       >
         {article.title}
       </h1>
