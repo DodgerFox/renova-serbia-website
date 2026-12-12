@@ -4322,6 +4322,7 @@ export const articles: Article[] = [
       en: "Cosmetic renovation of a flat in Belgrade: what it covers, what it costs and when it is not enough",
       sr: "Kozmetičko renoviranje stana u Beogradu: šta obuhvata, koliko košta i kada nije dovoljno",
     },
+    seoTitle: { en: "Cosmetic flat renovation in Belgrade: scope and cost" },
     description: {
       ru: "Косметический ремонт квартиры в Белграде и Нови-Саде: что входит в работы, 30–55 €/м² пола без материалов, порядок, сроки и когда косметикой не обойтись.",
       en: "Cosmetic renovation of a flat in Belgrade and Novi Sad: what the work covers, €30–55/m² of floor labour only, order, timing and when a refresh is not enough.",
@@ -6017,6 +6018,7 @@ export const articles: Article[] = [
       en: "Interior doors in a renovation: when to order, how to prepare openings and what about thresholds",
       sr: "Sobna vrata pri renoviranju: kada poručiti, kako pripremiti otvore i šta sa pragovima",
     },
+    seoTitle: { en: "Interior doors: when to order, openings, thresholds" },
     description: {
       ru: "Межкомнатные двери при ремонте квартиры в Белграде: когда заказывать, замер проёмов, уровень пола, скрытые и раздвижные двери, монтаж и частые ошибки.",
       en: "Interior doors in a Belgrade flat renovation: when to order, measuring openings, floor level, flush and sliding doors, fitting and the most common mistakes.",
@@ -6670,6 +6672,7 @@ export const articles: Article[] = [
       en: "Cleaning after a flat renovation: who does it, in what order and what to check before moving in",
       sr: "Čišćenje posle renoviranja stana: ko čisti, kojim redom i šta proveriti pre useljenja",
     },
+    seoTitle: { en: "Cleaning after a flat renovation: order and checks" },
     description: {
       ru: "Уборка после ремонта квартиры в Белграде: что входит в работу бригады, строительная пыль, цементный налёт, плёнки, мусор, сливы и приёмка перед заселением.",
       en: "Cleaning after a flat renovation in Belgrade: what the crew should do, building dust, cement haze, protective films, waste, drains and checks before moving in.",
@@ -7125,6 +7128,7 @@ export const articles: Article[] = [
       en: "Do you need a design project for a flat renovation: what it should contain and when a plan is enough",
       sr: "Da li vam treba dizajn projekat za renoviranje stana: šta treba da sadrži i kada je dovoljan plan",
     },
+    seoTitle: { en: "Do you need a design project for a flat renovation?", sr: "Da li vam treba dizajn projekat za renoviranje stana?" },
     description: {
       ru: "Нужен ли дизайн-проект для ремонта квартиры в Белграде: какие чертежи нужны бригаде, минимальный пакет без дизайнера, визуализация и рабочий проект, ошибки.",
       en: "Do you need a design project to renovate a flat in Belgrade: the drawings a crew needs, a minimum pack without a designer, renders vs working plans, mistakes.",
@@ -7845,6 +7849,7 @@ export const articles: Article[] = [
       en: "Bathroom furniture in a renovation: wall-hung vanity, basin and mirror — what to decide before tiling",
       sr: "Nameštaj za kupatilo pri renoviranju: viseći element, lavabo i ogledalo — šta rešiti pre pločica",
     },
+    seoTitle: { en: "Bathroom vanity, basin and mirror: plan before tiling", sr: "Nameštaj za kupatilo: element, lavabo i ogledalo" },
     description: {
       ru: "Мебель для ванной при ремонте: подвесная или напольная тумба, высота раковины, выводы воды и слива, закладные, зеркало и розетки — что решить до плитки.",
       en: "Bathroom furniture in a renovation: wall-hung or floor vanity, basin height, water and waste points, wall fixings, mirror and sockets — what to settle first.",
@@ -8080,6 +8085,7 @@ export const articles: Article[] = [
       en: "Renovating while living in the flat: can you stay during the works and how to split them into zones",
       sr: "Renoviranje stana dok živite u njemu: može li se ostati tokom radova i kako ih podeliti po zonama",
     },
+    seoTitle: { en: "Renovating while living in the flat: can you stay?", sr: "Renoviranje stana dok živite u njemu: kako po zonama" },
     description: {
       ru: "Ремонт квартиры с проживанием: когда можно остаться, как разбить работы по зонам, защитить вещи от пыли, сохранить работающий санузел и принимать каждую зону.",
       en: "Renovating while living in the flat: when you can stay, how to split work into zones, keep dust off your things, keep a working bathroom and sign off each zone.",
@@ -9381,6 +9387,7 @@ export const articles: Article[] = [
       en: "Renovating a flat with neighbours around: house rules, noisy work and rubble removal in Belgrade",
       sr: "Renoviranje stana i komšije: kućni red, bučni radovi i odvoz šuta u Beogradu",
     },
+    seoTitle: { en: "Renovating a flat with neighbours: rules and noise" },
     description: {
       ru: "Ремонт квартиры в многоквартирном доме в Белграде и Нови-Саде: управник и правила дома, часы шумных работ, лифт и подъезд, строительный мусор и протечки к соседям.",
       en: "Renovating in a Belgrade or Novi Sad block: the building manager and house rules, hours for noisy work, the lift and stairwell, rubble, and leaks to neighbours.",
@@ -9640,6 +9647,7 @@ export const articles: Article[] = [
       en: "Leak protection in an apartment: shut-off valves, sensors and auto shut-off to plan during a renovation",
       sr: "Zaštita od curenja vode u stanu: ventili, senzori i automatsko zatvaranje — šta predvideti pri renoviranju",
     },
+    seoTitle: { en: "Leak protection in a flat: valves and sensors", sr: "Zaštita od curenja vode u stanu: ventili i senzori" },
     description: {
       ru: "Защита от протечек в квартире в Белграде и Нови-Саде: где чаще течёт, главный и отсечные краны, датчики и электрокраны, аквастоп-шланги и что сделать до плитки.",
       en: "Leak protection for a Belgrade or Novi Sad flat: where leaks start, shut-off valves, sensors, motorised valves, safety hoses, and what to do before tiling.",
@@ -9911,6 +9919,7 @@ export const articles: Article[] = [
       en: "Heated towel rail in the bathroom: hydronic or electric, where to put it and what to plan during a renovation",
       sr: "Grejač za peškire u kupatilu: na vodu ili električni, gde ga postaviti i šta predvideti pri renoviranju",
     },
+    seoTitle: { ru: "Полотенцесушитель в ванной: водяной или электрический", en: "Heated towel rail: hydronic or electric, where to fit", sr: "Grejač za peškire u kupatilu: na vodu ili električni" },
     description: {
       ru: "Полотенцесушитель в ванной в Белграде и Нови-Саде: водяной или электрический, размер и мощность, место на стене, выводы, розетка и что решить до плитки.",
       en: "Heated towel rail for a Belgrade or Novi Sad bathroom: hydronic or electric, size and output, wall position, pipe or power points, and what to decide before tile.",
@@ -10164,6 +10173,7 @@ export const articles: Article[] = [
       en: "Painting walls in an apartment: which paint to choose, how many coats and how to check the work",
       sr: "Krečenje i farbanje zidova u stanu: koju boju izabrati, koliko slojeva i kako primiti radove",
     },
+    seoTitle: { en: "Painting walls in an apartment: paint, coats, checks" },
     description: {
       ru: "Покраска стен в квартире в Белграде и Нови-Саде: матовая или моющаяся краска, краска для кухни и ванной, грунт, число слоёв, выбор цвета и приёмка покраски.",
       en: "Painting walls in a Belgrade or Novi Sad flat: matt or washable paint, kitchen and bathroom paint, primer, number of coats, choosing colour and checking the job.",
@@ -10438,6 +10448,7 @@ export const articles: Article[] = [
       en: "Independent site inspection during an apartment renovation: do you need it, what it checks and how to work with it",
       sr: "Stručni nadzor pri renoviranju stana: da li je potreban, šta proverava i kako sarađivati sa njim",
     },
+    seoTitle: { en: "Independent site inspection for a flat renovation", sr: "Stručni nadzor pri renoviranju stana: šta proverava" },
     description: {
       ru: "Технадзор при ремонте квартиры в Белграде и Нови-Саде: когда он нужен, какие скрытые работы проверять, как договориться о выездах и отчётах и чего он не делает.",
       en: "Independent inspection of a flat renovation in Belgrade and Novi Sad: when you need it, which hidden works to check, agreeing visits and reports, and its limits.",
