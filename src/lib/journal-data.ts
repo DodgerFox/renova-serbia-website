@@ -44,10 +44,12 @@ export const getJournalCategory = createServerFn({ method: "GET" })
   .validator(readCategoryInput)
   .handler(async ({ data }) => {
     const { articlesIn, articleCardView, getCategory } = await import("@/data/articles");
+    const { categorySeo } = await import("@/data/category-seo");
     const category = getCategory(data.id);
     return {
       origin: origin(),
       found: Boolean(category),
+      seo: category ? { title: categorySeo[category.id].title[data.lang], description: categorySeo[category.id].description[data.lang] } : null,
       list: category ? articlesIn(category.id).map((item) => articleCardView(item, data.lang)) : [],
     };
   });

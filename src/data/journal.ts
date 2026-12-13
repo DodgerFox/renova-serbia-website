@@ -159,11 +159,13 @@ export function articleHead(lang: Lang, origin: string, article: ArticleHeadData
   return pageHead(lang, origin, articlePath(lang, article.slug), article.seoTitle ?? article.title, article.description, articleJson(lang, origin, article), "article");
 }
 
-export function categoryHead(lang: Lang, origin: string, id: string) {
+export function categoryHead(lang: Lang, origin: string, id: string, seo?: { title: string; description: string } | null) {
   const category = getCategory(id);
   if (!category) return { meta: [] };
-  const title = `${category.title[lang]} — ${journalCopy[lang].title}`;
-  return pageHead(lang, origin, categoryPath(lang, category.id), title, category.text[lang], breadcrumbJson(lang, origin, [
+  // seo (search title/description) comes from the server loader; fall back to the short section name.
+  const title = seo?.title ?? `${category.title[lang]} — ${journalCopy[lang].title}`;
+  const description = seo?.description ?? category.text[lang];
+  return pageHead(lang, origin, categoryPath(lang, category.id), title, description, breadcrumbJson(lang, origin, [
     [journalCopy[lang].title, articlesPath(lang)],
     [category.title[lang], categoryPath(lang, category.id)],
   ]));

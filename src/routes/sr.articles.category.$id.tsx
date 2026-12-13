@@ -9,7 +9,7 @@ export const Route = createFileRoute("/sr/articles/category/$id")({
     if (!data.found) throw notFound();
     return data;
   },
-  head: ({ loaderData, params }) => categoryHead("sr", loaderData?.origin ?? "", params.id),
+  head: ({ loaderData, params }) => categoryHead("sr", loaderData?.origin ?? "", params.id, loaderData?.seo),
   component: CategoryPage,
 });
 
