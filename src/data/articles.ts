@@ -192,6 +192,7 @@ export const articles: Article[] = [
       en: "Bathroom renovation in Belgrade: tanking, tile and concealed plumbing",
       sr: "Renoviranje kupatila u Beogradu: hidroizolacija, pločice i skriveni vodovod",
     },
+    seoTitle: { ru: "Ремонт санузла в Белграде: гидроизоляция и плитка", en: "Bathroom renovation in Belgrade: tanking and tile", sr: "Renoviranje kupatila u Beogradu: hidroizolacija" },
     description: {
       ru: "Санузел в Белграде: цена работы 180–280 €/м² мокрой зоны, гидроизоляция до плитки, уклон, инсталляция и что покупается отдельно.",
       en: "A Belgrade bathroom: labour at €180–280/m² of wet area, tanking before tile, falls, a cistern frame, and what you buy separately.",
@@ -265,6 +266,7 @@ export const articles: Article[] = [
       en: "Apartment electrics in Belgrade: wiring, the board, and what labour excludes",
       sr: "Elektrika u stanu u Beogradu: razvod, tabla i šta nije u ceni rada",
     },
+    seoTitle: { ru: "Электрика в квартире в Белграде: разводка и щиток", en: "Apartment electrics in Belgrade: wiring and the board", sr: "Elektrika u stanu u Beogradu: razvod i tabla" },
     description: {
       ru: "Новая электрика в квартире в Белграде: 20–35 €/м² работа, щиток и точки по схеме. Кабель и фурнитура отдельно, штробы заделываются.",
       en: "A new electrical layout in a Belgrade flat: €20–35/m² labour, a board and points to plan. Cable and fittings are separate, and the chases are closed.",
@@ -335,6 +337,7 @@ export const articles: Article[] = [
       en: "How to accept a renovation stage, and when the second 50% is due",
       sr: "Kako primiti fazu renoviranja i kada platiti drugih 50%",
     },
+    seoTitle: { en: "Accepting a renovation stage and the second 50%" },
     description: {
       ru: "Приёмка ремонта в Белграде: 50% до старта этапа и 50% после приёмки. Что считать замечанием, а что новой работой, и что проверить до покраски.",
       en: "Accepting renovation work in Belgrade: 50% before a stage and 50% after it is accepted. What is a snag, what is new work, and what to check before paint.",
@@ -405,7 +408,7 @@ export const articles: Article[] = [
       en: "A new-build flat ready for finishes: what has to happen before paint and floors",
       sr: "Stan u novogradnji pred završnicu: šta ide pre krečenja i poda",
     },
-    seoTitle: { en: "New-build flat ready for finishes: what comes first" },
+    seoTitle: { ru: "Квартира под чистовую: что сделать до покраски", en: "New-build flat ready for finishes: what comes first", sr: "Stan u novogradnji: šta pre krečenja i poda" },
     description: {
       ru: "Квартира под чистовую в Белграде: порядок стяжки, штукатурки, электрики и санузла до покраски. Что проверить у застройщика и что остаётся вам.",
       en: "A Belgrade new-build before the finishes: the order of screed, plaster, electrics and the bathroom. What to check from the developer, and what is still yours.",
@@ -482,6 +485,7 @@ export const articles: Article[] = [
       en: "How to choose a renovation crew in Belgrade and not lose the deposit",
       sr: "Kako izabrati ekipu za renoviranje stana u Beogradu i ne izgubiti avans",
     },
+    seoTitle: { ru: "Как выбрать бригаду на ремонт квартиры в Белграде", en: "How to choose a renovation crew in Belgrade", sr: "Kako izabrati ekipu za renoviranje stana u Beogradu" },
     description: {
       ru: "Как выбрать бригаду на ремонт квартиры в Белграде и Нови-Саде: письменный объём, оплата по этапам, аванс не больше 50% и красные флаги до перевода денег.",
       en: "How to choose a renovation crew in Belgrade and Novi Sad: a written scope, payment by stages, a deposit of no more than 50%, and red flags before you pay.",
@@ -624,6 +628,7 @@ export const articles: Article[] = [
       en: "How long an apartment renovation takes in Belgrade: timelines by stage",
       sr: "Koliko traje renoviranje stana u Beogradu: rokovi po fazama",
     },
+    seoTitle: { en: "How long a flat renovation takes in Belgrade", sr: "Koliko traje renoviranje stana u Beogradu" },
     description: {
       ru: "Сроки ремонта квартиры в Белграде и Нови-Саде: сколько идут демонтаж, инженерия, стяжка, плитка и покраска, и почему «месяц под ключ» редко сходится на деле.",
       en: "How long apartment renovation takes in Belgrade and Novi Sad: strip-out, services, screed, tile and paint, and why a “turnkey month” rarely holds in practice.",
@@ -778,7 +783,7 @@ export const articles: Article[] = [
       en: "Renovating an old apartment in Belgrade: walls, risers and hidden work",
       sr: "Renoviranje stana u staroj gradnji Beograda: zidovi, vertikale i skriveni radovi",
     },
-    seoTitle: { sr: "Renoviranje stana u staroj gradnji Beograda" },
+    seoTitle: { ru: "Ремонт квартиры в старом фонде Белграда", en: "Renovating an old apartment in Belgrade", sr: "Renoviranje stana u staroj gradnji Beograda" },
     description: {
       ru: "Ремонт квартиры в старом фонде Белграда и Нови-Сада: кривые стены, старая инженерия, стояки, вывоз без лифта и как закладывать скрытые работы в смету.",
       en: "Renovating an old flat in Belgrade and Novi Sad: crooked walls, old services, risers, waste without a lift, and how to allow for hidden work in the quote.",
@@ -909,6 +914,7 @@ export const articles: Article[] = [
       en: "How to save on an apartment renovation in Belgrade without paying twice",
       sr: "Kako uštedeti na renoviranju stana u Beogradu i ne raditi ponovo",
     },
+    seoTitle: { ru: "Как сэкономить на ремонте квартиры в Белграде", en: "How to save on a flat renovation in Belgrade", sr: "Kako uštedeti na renoviranju stana u Beogradu" },
     description: {
       ru: "Как сэкономить на ремонте квартиры в Белграде и Нови-Саде: где резать бюджет можно, где нельзя, закупка материалов, формат плитки и решения до старта работ.",
       en: "How to save on a flat renovation in Belgrade and Novi Sad: where you can cut the budget, where you cannot, buying materials, tile format and early decisions.",
@@ -1105,6 +1111,7 @@ export const articles: Article[] = [
       en: "Walk-in shower or bath: what to choose when renovating a bathroom",
       sr: "Tuš u ravni poda ili kada: šta izabrati pri renoviranju kupatila",
     },
+    seoTitle: { en: "Walk-in shower or bath: which to choose", sr: "Tuš u ravni poda ili kada: šta izabrati" },
     description: {
       ru: "Душ без поддона, поддон или ванна в квартире в Белграде и Нови-Саде: уклон, трап, высота стяжки, гидроизоляция и что выбрать для небольшого санузла.",
       en: "A walk-in shower, a tray or a bath in a Belgrade or Novi Sad flat: falls, the drain, screed height, tanking and what works best in a small bathroom.",
@@ -1307,7 +1314,7 @@ export const articles: Article[] = [
       en: "Heating and air conditioning in a flat renovation: what to do before screed and paint",
       sr: "Grejanje i klima pri renoviranju stana: šta uraditi pre košuljice i krečenja",
     },
-    seoTitle: { ru: "Отопление и кондиционер при ремонте квартиры", en: "Heating and air conditioning in a flat renovation" },
+    seoTitle: { ru: "Отопление и кондиционер при ремонте квартиры", en: "Heating and air conditioning in a flat renovation", sr: "Grejanje i klima pri renoviranju stana" },
     description: {
       ru: "Радиаторы, тёплый пол и кондиционеры при ремонте квартиры в Белграде и Нови-Саде: трассы, линии в щитке, дренаж и согласования, которые решают до покраски.",
       en: "Radiators, underfloor heating and air conditioners in a Belgrade or Novi Sad renovation: pipe runs, circuits, condensate drains and approvals before paint.",
@@ -1510,6 +1517,7 @@ export const articles: Article[] = [
       en: "Renovating a flat in Belgrade remotely: how to manage the crew from abroad",
       sr: "Renoviranje stana u Beogradu na daljinu: kako pratiti ekipu iz inostranstva",
     },
+    seoTitle: { ru: "Ремонт квартиры в Белграде удалённо: контроль бригады", en: "Renovating a Belgrade flat remotely from abroad", sr: "Renoviranje stana u Beogradu na daljinu" },
     description: {
       ru: "Ремонт квартиры в Белграде и Нови-Саде, пока вы за границей: ключи и управник, фотоотчёты с рулеткой, приёмка этапа по видео и оплата без лишнего риска.",
       en: "Renovating a flat in Belgrade or Novi Sad while you are abroad: keys and the manager, photo reports with a tape, video handover of stages and safer payments.",
@@ -1715,6 +1723,7 @@ export const articles: Article[] = [
       en: "How to choose bathroom tiles: format, porcelain and allowance for cuts",
       sr: "Kako izabrati pločice za kupatilo: format, granitna keramika i rezerva",
     },
+    seoTitle: { ru: "Как выбрать плитку для ванной: формат и запас", en: "How to choose bathroom tiles: format and porcelain", sr: "Kako izabrati pločice za kupatilo: format i rezerva" },
     description: {
       ru: "Как выбрать плитку для ванной в Белграде и Нови-Саде: керамогранит или керамика, формат для маленького санузла, раскладка, запас на подрезку и затирка.",
       en: "Choosing bathroom tiles in Belgrade and Novi Sad: porcelain or ceramic, the right format for a small bathroom, layout, allowance for cuts and the grout.",
@@ -1911,7 +1920,7 @@ export const articles: Article[] = [
       en: "Mould in a flat: ventilation, cold corners and what to fix in a renovation",
       sr: "Buđ u stanu: ventilacija, hladni uglovi i šta popraviti pri renoviranju",
     },
-    seoTitle: { sr: "Buđ u stanu i unutrašnja izolacija zidova: hladni uglovi" },
+    seoTitle: { ru: "Плесень в квартире: вентиляция и холодные углы", en: "Mould in a flat: ventilation and cold corners", sr: "Buđ u stanu i unutrašnja izolacija zidova: hladni uglovi" },
     description: {
       ru: "Плесень в квартире в Белграде и Нови-Саде: почему появляется после замены окон, как работает вытяжка, холодные углы и откосы и что исправить при ремонте.",
       en: "Mould in a flat in Belgrade or Novi Sad: why it appears after new windows, how extraction works, cold corners and reveals, and what to fix in a renovation.",
@@ -2133,7 +2142,7 @@ export const articles: Article[] = [
       en: "Kitchen renovation in Belgrade: services, electrics and splashback before the units",
       sr: "Renoviranje kuhinje u Beogradu: priključci, elektrika i zid pre naručivanja elemenata",
     },
-    seoTitle: { en: "Kitchen renovation in Belgrade: services, electrics", sr: "Renoviranje kuhinje u Beogradu: priključci, elektrika" },
+    seoTitle: { ru: "Ремонт кухни в Белграде: выводы, электрика, фартук", en: "Kitchen renovation in Belgrade: services, electrics", sr: "Renoviranje kuhinje u Beogradu: priključci, elektrika" },
     description: {
       ru: "Ремонт кухни в Белграде и Нови-Саде: работа 50–90 €/м², выводы воды и розетки под гарнитур, вытяжка, фартук и порядок работ, чтобы ничего не переделывать.",
       en: "Kitchen renovation in Belgrade and Novi Sad: labour at €50–90/m², water and sockets for the units, the hood, splashback and the order of work, with no redoing.",
@@ -2650,6 +2659,7 @@ export const articles: Article[] = [
       en: "Which floor to choose for a flat: laminate, vinyl, parquet or tile",
       sr: "Koji pod izabrati za stan: laminat, vinil, parket ili pločice",
     },
+    seoTitle: { ru: "Какой пол выбрать в квартиру при ремонте", en: "Choosing flooring: laminate, vinyl, parquet or tile", sr: "Koji pod izabrati za stan: laminat, vinil, parket" },
     description: {
       ru: "Какой пол выбрать в квартиру в Белграде и Нови-Саде: ламинат, кварцвинил, паркет или плитка, требования к стяжке, тёплый пол, пороги и запас материала.",
       en: "Which floor to choose for a flat in Belgrade or Novi Sad: laminate, vinyl, parquet or tile, screed needs, underfloor heating, thresholds and spare stock.",
@@ -2924,6 +2934,7 @@ export const articles: Article[] = [
       en: "Replacing pipes in a flat: water supply, waste and risers in a renovation",
       sr: "Zamena cevi u stanu: vodovod, kanalizacija i vertikale pri renoviranju",
     },
+    seoTitle: { ru: "Замена труб в квартире: водопровод и канализация", en: "Replacing pipes in a flat: water, waste and risers", sr: "Zamena cevi u stanu: vodovod i kanalizacija" },
     description: {
       ru: "Замена труб в квартире в Белграде и Нови-Саде: какие трубы выбрать, коллектор или тройники, стояки и соседи, уклон канализации и опрессовка до плитки.",
       en: "Replacing pipes in a flat in Belgrade or Novi Sad: which pipes to choose, manifold or tees, risers and neighbours, waste falls and a pressure test before tiling.",
@@ -3162,7 +3173,7 @@ export const articles: Article[] = [
       en: "Concealed WC frame: choosing, fitting and boxing it in during a bathroom renovation",
       sr: "Ugradni vodokotlić: izbor, montaža i maska pri renoviranju kupatila",
     },
-    seoTitle: { en: "Concealed WC frame: choosing, fitting, boxing in" },
+    seoTitle: { ru: "Инсталляция для унитаза: выбор, монтаж и короб", en: "Concealed WC frame: choosing, fitting, boxing in", sr: "Ugradni vodokotlić: izbor, montaža i maska" },
     description: {
       ru: "Инсталляция для унитаза: можно ли ставить её перед перегородкой из газоблока, рама или блок, высота, совместимость с чашей, короб и проверка до плитки.",
       en: "A concealed WC frame in Belgrade or Novi Sad: frame or block, height and wall, matching the bowl, access through the flush plate, boxing and checks before tiling.",
@@ -3378,7 +3389,7 @@ export const articles: Article[] = [
       en: "Renovation warranty: what to check after handover and how to report defects",
       sr: "Garancija na renoviranje stana: šta proveriti posle predaje i kako prijaviti nedostatke",
     },
-    seoTitle: { ru: "Гарантия на ремонт квартиры: дефекты после сдачи", sr: "Garancija na renoviranje stana: prijava nedostataka" },
+    seoTitle: { ru: "Гарантия на ремонт квартиры: дефекты после сдачи", en: "Renovation warranty: defects after handover", sr: "Garancija na renoviranje stana: prijava nedostataka" },
     description: {
       ru: "Гарантия на ремонт квартиры в Белграде и Нови-Саде: что записать до расчёта, какие трещины нормальны, что проверить в первый год и как заявить о дефектах.",
       en: "Renovation warranty in Belgrade and Novi Sad: what to agree before the final payment, which cracks are normal, what to check in year one and how to record defects.",
@@ -3874,7 +3885,7 @@ export const articles: Article[] = [
       en: "Sound­proofing a flat during renovation: walls, floor, ceiling and risers",
       sr: "Zvučna izolacija stana tokom renoviranja: zidovi, pod, plafon i vertikale",
     },
-    seoTitle: { sr: "Zvučno izolovan plafon i zidovi: zvučna izolacija stana" },
+    seoTitle: { ru: "Шумоизоляция квартиры: стены, пол, потолок, стояки", en: "Soundproofing a flat: walls, floor, ceiling, risers", sr: "Zvučno izolovan plafon i zidovi: zvučna izolacija stana" },
     description: {
       ru: "Шумоизоляция квартиры в Белграде и Нови-Саде: воздушный и ударный шум, каркас на стенах, плавающая стяжка, потолок, стояки, входная дверь и частые ошибки.",
       en: "Soundproofing a flat in Belgrade and Novi Sad: airborne and impact noise, wall linings, floating screed, ceilings, risers, doors and the usual mistakes.",
@@ -4114,6 +4125,7 @@ export const articles: Article[] = [
       en: "Which ceiling to choose for a flat: paint, drywall or stretch ceiling",
       sr: "Kakav plafon napraviti u stanu: krečenje, gips-karton ili rastegljivi plafon",
     },
+    seoTitle: { ru: "Потолок в квартире: покраска, гипсокартон, натяжной", en: "Ceiling for a flat: paint, drywall or stretch", sr: "Plafon u stanu: krečenje, gips-karton ili rastegljivi" },
     description: {
       ru: "Потолок в квартире в Белграде и Нови-Саде: покраска, гипсокартон или натяжной, высота, свет, кондиционер, вентиляция, порядок работ и частые ошибки при ремонте.",
       en: "Ceilings in Belgrade and Novi Sad flats: paint, drywall or stretch, ceiling height, lighting, air conditioning and ventilation, order of work and mistakes.",
@@ -4539,6 +4551,7 @@ export const articles: Article[] = [
       en: "Small bathroom: how to make it work better during a renovation",
       sr: "Malo kupatilo: kako da bude udobnije pri renoviranju",
     },
+    seoTitle: { ru: "Ремонт маленькой ванной: как сделать её удобнее", en: "Small bathroom renovation: making it work better" },
     description: {
       ru: "Ремонт маленькой ванной в Белграде и Нови-Саде: план, душ вместо ванны, подвесная сантехника, стиральная машина, ниши, свет и дверь — что решить до плитки.",
       en: "Small bathroom renovation in Belgrade and Novi Sad: the plan, shower instead of bath, wall-hung fittings, washing machine, niches, light and door before tiling.",
@@ -4753,7 +4766,7 @@ export const articles: Article[] = [
       en: "Extra work during a flat renovation: how to agree it and stay on budget",
       sr: "Dodatni radovi pri renoviranju stana: kako ih dogovoriti i ne probiti budžet",
     },
-    seoTitle: { ru: "Дополнительные работы при ремонте квартиры" },
+    seoTitle: { ru: "Дополнительные работы при ремонте квартиры", en: "Extra work in a flat renovation: staying on budget", sr: "Dodatni radovi pri renoviranju stana i budžet" },
     description: {
       ru: "Доп. работы при ремонте квартиры в Белграде и Нови-Саде: почему растёт смета, что считать допом, как согласовывать письменно, резерв бюджета и оплата по этапам.",
       en: "Extra work in a flat renovation in Belgrade and Novi Sad: why quotes grow, what counts as extra, agreeing it in writing, a budget reserve and stage payments.",
@@ -4958,6 +4971,7 @@ export const articles: Article[] = [
       en: "Accepting a new-build flat from the developer: what to check before you sign",
       sr: "Prijem stana u novogradnji od investitora: šta proveriti pre potpisivanja",
     },
+    seoTitle: { ru: "Приёмка квартиры в новостройке: что проверить", en: "New-build flat handover: what to check before signing", sr: "Prijem stana u novogradnji: šta proveriti" },
     description: {
       ru: "Приёмка квартиры в новостройке в Белграде и Нови-Саде: что взять на осмотр, как проверить стены, стяжку, окна, электрику и воду и как записать замечания.",
       en: "Accepting a new-build flat in Belgrade or Novi Sad: what to bring, how to check walls, screed, windows, electrics and water, and how to record defects.",
@@ -5199,7 +5213,7 @@ export const articles: Article[] = [
       en: "A water heater in your flat: size, location and connection during a renovation",
       sr: "Bojler u stanu: zapremina, mesto i povezivanje pri renoviranju",
     },
-    seoTitle: { en: "Water heater in a flat: size, location, connection" },
+    seoTitle: { en: "Water heater in a flat: size, location, connection", sr: "Bojler u stanu: zapremina, mesto i povezivanje" },
     description: {
       ru: "Бойлер в квартире в Белграде и Нови-Саде: какой объём выбрать, где повесить, отдельная линия и УЗО, предохранительный клапан и когда менять старый при ремонте.",
       en: "A water heater in a Belgrade or Novi Sad flat: what size, where to hang it, a dedicated circuit and RCD, the safety valve and when to replace the old one.",
@@ -5671,7 +5685,7 @@ export const articles: Article[] = [
       en: "Renovating a studio flat in Belgrade: what it costs and how to fit it all into 25–35 m²",
       sr: "Renoviranje garsonjere u Beogradu: koliko košta i kako sve smestiti na 25–35 m²",
     },
-    seoTitle: { en: "Renovating a studio flat in Belgrade: cost and layout", sr: "Renoviranje garsonjere u Beogradu: cena i raspored" },
+    seoTitle: { ru: "Ремонт гарсоньеры в Белграде: стоимость и планировка", en: "Renovating a studio flat in Belgrade: cost and layout", sr: "Renoviranje garsonjere u Beogradu: cena i raspored" },
     description: {
       ru: "Ремонт гарсоньеры в Белграде и Нови-Саде: вилки за работу, санузел, кухня-ниша, электрика, хранение и ошибки, из-за которых маленькая квартира дорожает.",
       en: "Renovating a studio in Belgrade or Novi Sad: labour bands, the bathroom, a kitchen run, electrics, storage and the mistakes that make a small flat expensive.",
@@ -6222,7 +6236,7 @@ export const articles: Article[] = [
       en: "Lighting in a flat renovation: how to plan the light before first-fix electrics",
       sr: "Rasveta u stanu pri renoviranju: kako isplanirati svetlo pre grube elektrike",
     },
-    seoTitle: { en: "How to remodel lighting in a flat renovation" },
+    seoTitle: { ru: "Как спланировать освещение при ремонте квартиры", en: "How to remodel lighting in a flat renovation", sr: "Kako isplanirati rasvetu pri renoviranju stana" },
     description: {
       ru: "Освещение в квартире при ремонте в Белграде: сценарии света по комнатам, споты, трековые и светодиодные ленты, выключатели, температура света и частые ошибки.",
       en: "How to remodel lighting in a flat: plan light layers, switches and outlets before first-fix electrics, room by room, and avoid the usual mistakes.",
@@ -6468,6 +6482,7 @@ export const articles: Article[] = [
       en: "Which bathtub to choose in a renovation: acrylic, steel or cast iron",
       sr: "Koju kadu izabrati pri renoviranju: akrilnu, čeličnu ili livenu",
     },
+    seoTitle: { ru: "Какую ванну выбрать: акриловая, стальная, чугунная", en: "Which bathtub to choose: acrylic, steel or cast iron", sr: "Koju kadu izabrati: akrilnu, čeličnu ili livenu" },
     description: {
       ru: "Какую ванну выбрать при ремонте в Белграде: акрил, сталь, чугун и кварил, размеры для старого фонда, вес, монтаж до плитки, экран, герметизация и ошибки.",
       en: "Choosing a bathtub for a Belgrade renovation: acrylic, steel, cast iron and composite, sizes for older buildings, weight, fitting before tiling, panel and sealing.",
@@ -6912,7 +6927,7 @@ export const articles: Article[] = [
       en: "Apartment renovation in Novi Sad: labour prices, timelines and what the buildings are like",
       sr: "Renoviranje stana u Novom Sadu: cene rada, rokovi i šta treba znati o zgradama",
     },
-    seoTitle: { en: "Apartment renovation in Novi Sad: prices, timelines", sr: "Renoviranje stana u Novom Sadu: cene rada i rokovi" },
+    seoTitle: { ru: "Ремонт квартиры в Нови-Саде: цены и сроки", en: "Apartment renovation in Novi Sad: prices, timelines", sr: "Renoviranje stana u Novom Sadu: cene rada i rokovi" },
     description: {
       ru: "Ремонт квартиры в Нови-Саде в 2026: работа под ключ 250–400 €/м², косметика, санузел, сроки, новостройки и старые дома, бригада на месте или из Белграда.",
       en: "Apartment renovation in Novi Sad in 2026: turnkey labour at €250–400/m², refresh, bathroom, timelines, new-builds vs older blocks, and local or Belgrade crews.",
@@ -7638,6 +7653,7 @@ export const articles: Article[] = [
       en: "Renovating a flat before selling in Belgrade: what pays off and what does not",
       sr: "Renoviranje stana pre prodaje u Beogradu: šta se isplati, a šta ne",
     },
+    seoTitle: { ru: "Ремонт перед продажей квартиры: что окупается", en: "Renovating before selling in Belgrade: what pays off", sr: "Renoviranje stana pre prodaje: šta se isplati" },
     description: {
       ru: "Ремонт квартиры перед продажей в Белграде и Нови-Саде: что окупается, что нет, косметика 30–55 €/м², дефекты, которые нельзя прятать, сроки и ошибки продавца.",
       en: "Renovating a flat before selling in Belgrade and Novi Sad: what pays off, what does not, a €30–55/m² refresh, defects you cannot hide and seller mistakes.",
@@ -8342,6 +8358,7 @@ export const articles: Article[] = [
       en: "Underfloor heating in an apartment: electric or wet, under tile and laminate",
       sr: "Podno grejanje u stanu: električno ili vodeno, ispod pločica i laminata",
     },
+    seoTitle: { ru: "Тёплый пол в квартире: электрический или водяной", en: "Underfloor heating in a flat: electric or wet", sr: "Podno grejanje u stanu: električno ili vodeno" },
     description: {
       ru: "Тёплый пол в квартире в Белграде и Нови-Саде: электрический мат, кабель или водяной, какое покрытие подходит, линия в щитке, датчик и проверка до плитки.",
       en: "Underfloor heating in a Belgrade or Novi Sad flat: electric mat, cable or wet system, which flooring suits it, own circuit, sensor and tests before tiling.",
@@ -8607,7 +8624,7 @@ export const articles: Article[] = [
       en: "Floor screed in an apartment: which type, how thick and how long it takes to dry",
       sr: "Košuljica u stanu: koju izabrati, koliko debelu i koliko dugo se suši",
     },
-    seoTitle: { en: "Floor screed in a flat: type, thickness, drying time" },
+    seoTitle: { ru: "Стяжка пола в квартире: тип, толщина и сроки сушки", en: "Floor screed in a flat: type, thickness, drying time", sr: "Košuljica u stanu: vrsta, debljina i sušenje" },
     description: {
       ru: "Стяжка пола в квартире в Белграде и Нови-Саде: мокрая, полусухая, сухая или наливной пол, толщина, сроки высыхания, проверка ровности и влажности при приёмке.",
       en: "Floor screed in a Belgrade or Novi Sad flat: wet, semi-dry, dry or self-levelling, thickness, drying times, and how to check flatness and moisture at sign-off.",
@@ -8873,6 +8890,7 @@ export const articles: Article[] = [
       en: "Tile grout for the bathroom: cement or epoxy, colour and joint width",
       sr: "Fug masa za pločice u kupatilu: cementna ili epoksidna, boja i širina fuge",
     },
+    seoTitle: { ru: "Затирка для плитки: цементная или эпоксидная", en: "Tile grout for the bathroom: cement or epoxy", sr: "Fug masa za pločice: cementna ili epoksidna" },
     description: {
       ru: "Затирка для плитки в ванной и на кухне: цементная или эпоксидная, какой цвет не темнеет, ширина шва, силикон в углах, уход и приёмка швов после ремонта.",
       en: "Grout for bathroom and kitchen tiles: cement or epoxy, colours that stay clean, joint width, silicone in corners, care, and checking the joints at handover.",
@@ -9159,7 +9177,7 @@ export const articles: Article[] = [
       en: "Renovation materials: should you or the crew buy them, and how not to overpay",
       sr: "Materijal za renoviranje stana: ko kupuje — vi ili majstori, i kako da ne preplatite",
     },
-    seoTitle: { ru: "Материалы для ремонта: кто закупает — вы или бригада", sr: "Materijal za renoviranje: ko kupuje — vi ili majstori" },
+    seoTitle: { ru: "Материалы для ремонта: кто закупает — вы или бригада", en: "Renovation materials: should you or the crew buy?", sr: "Materijal za renoviranje: ko kupuje — vi ili majstori" },
     description: {
       ru: "Материалы для ремонта квартиры в Белграде и Нови-Саде: что покупать самому, что доверить бригаде, как считать количество и запас, доставка, подъём и чеки.",
       en: "Renovation materials in Belgrade and Novi Sad: what to buy yourself, what to leave to the crew, quantities and spare, delivery, carrying up, receipts and returns.",
@@ -9404,7 +9422,7 @@ export const articles: Article[] = [
       en: "Renovating a flat with neighbours around: house rules, noisy work and rubble removal in Belgrade",
       sr: "Renoviranje stana i komšije: kućni red, bučni radovi i odvoz šuta u Beogradu",
     },
-    seoTitle: { ru: "Ремонт квартиры и соседи: шумные работы в Белграде", en: "Renovating a flat with neighbours: rules and noise" },
+    seoTitle: { ru: "Ремонт квартиры и соседи: шумные работы в Белграде", en: "Renovating a flat with neighbours: rules and noise", sr: "Renoviranje stana i komšije: kućni red i bučni radovi" },
     description: {
       ru: "Ремонт квартиры в многоквартирном доме в Белграде и Нови-Саде: управник и правила дома, часы шумных работ, лифт и подъезд, строительный мусор и протечки к соседям.",
       en: "Renovating in a Belgrade or Novi Sad block: the building manager and house rules, hours for noisy work, the lift and stairwell, rubble, and leaks to neighbours.",
