@@ -122,7 +122,7 @@ export const articles: Article[] = [
     description: {
       ru: "Как читать ставку мастера в Белграде: работа за м², материалы отдельно, почему вилка шире на плитке и электрике и как сравнивать две сметы.",
       en: "How to read a Belgrade tradesman’s rate: labour per m², materials apart, and how to compare two quotes without mixing units.",
-      sr: "Kako čitati cenu majstora u Beogradu: rad po m², materijal odvojeno i kako porediti dva predračuna.",
+      sr: "Kako čitati cenu majstora u Beogradu: rad po m², materijal odvojeno, zašto je raspon širi kod pločica i elektroinstalacija i kako porediti dva predračuna.",
     },
     lead: {
       ru: "Две сметы с одинаковой суммой часто описывают разный объём. Одна включает кабель и краску, другая — только работу. Путаница почти всегда в единице измерения.",
