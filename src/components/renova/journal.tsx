@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import {
   articlesPath,
   articlePath,
@@ -64,10 +64,29 @@ function longestWord(text: string) {
 // than the phone column and gets split mid-word (no hyphenation dictionary for sr in most browsers).
 // Titles with such words scale with the viewport below `sm`; from `sm` up nothing changes.
 // Cyrillic falls back to the narrower system font, so the word threshold for ru is higher.
+// Letters in the longest Latin word when it is 13+ letters long (e.g. "vodoinstalater"), else 0.
+// Such a word is wider than the phone column even at the reduced size, so the h1 is capped to fit it.
+function longLatinWord(title: string, lang: Lang) {
+  if (lang === "ru") return 0;
+  const letters = longestWord(title.replace(/[^\p{L}\p{N}\s\u00ad\-\u2013\u2014/]/gu, ""));
+  return letters >= 13 ? letters : 0;
+}
+
 function articleTitleSize(title: string, lang: Lang) {
-  if (title.length > 60) return "text-[clamp(1.5rem,8vw,1.75rem)] sm:text-4xl lg:text-5xl";
+  // Below sm: font-size <= (column width) / (word width in em); Syne extrabold is ~0.82em per letter.
+  const fit = longLatinWord(title, lang) > 0;
+  if (title.length > 60)
+    return fit
+      ? "text-[length:min(1.75rem,calc((100vw-2.5rem)/var(--h1-fit)))] sm:text-4xl lg:text-5xl"
+      : "text-[clamp(1.5rem,8vw,1.75rem)] sm:text-4xl lg:text-5xl";
+  if (fit) return "text-[length:min(2.25rem,calc((100vw-2.5rem)/var(--h1-fit)))] sm:text-5xl";
   if (longestWord(title) >= (lang === "ru" ? 12 : 8)) return "text-[clamp(1.75rem,8.6vw,2.25rem)] sm:text-5xl";
   return "text-4xl sm:text-5xl";
+}
+
+function articleTitleStyle(title: string, lang: Lang) {
+  const letters = longLatinWord(title, lang);
+  return letters ? ({ "--h1-fit": (letters * 0.85).toFixed(2) } as CSSProperties) : undefined;
 }
 
 export function JournalArticle({ lang, article, related }: { lang: Lang; article: ArticleView; related: ArticleCardView[] }) {
@@ -93,6 +112,7 @@ export function JournalArticle({ lang, article, related }: { lang: Lang; article
           article.title,
           lang,
         )}`}
+        style={articleTitleStyle(article.title, lang)}
       >
         {article.title}
       </h1>
