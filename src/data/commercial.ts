@@ -200,7 +200,7 @@ const hub: Record<Lang, LandingCopy> = {
     nav: "Коммерческие помещения",
     meta: "Ремонт коммерческих помещений в Белграде и Нови-Саде",
     description:
-      "Ремонт и отделка коммерческих помещений в Белграде и Нови-Саде: кофейни, рестораны, офисы, магазины. Смета по видам работ, оплата 50/50 по этапам, договор и гарантия. Замер бесплатный.",
+      "Ремонт коммерческих помещений в Белграде и Нови-Саде: кофейни, рестораны, офисы, магазины. Смета по видам работ, оплата 50/50 по этапам, замер бесплатный.",
     kicker: "Белград · Нови-Сад",
     h1: "Ремонт коммерческих помещений под открытие",
     lead: "Кофейни, рестораны, офисы и магазины. Берём помещение после прошлого арендатора или «бетонную коробку» и доводим до состояния, в котором можно завозить мебель и оборудование.",
@@ -267,7 +267,7 @@ const hub: Record<Lang, LandingCopy> = {
     nav: "Commercial premises",
     meta: "Commercial renovation in Belgrade and Novi Sad",
     description:
-      "Commercial fit-outs in Belgrade and Novi Sad: coffee shops, restaurants, offices and shops. A quote by trade, 50/50 payment per stage, a contract and a warranty. Free site visit.",
+      "Commercial fit-outs in Belgrade and Novi Sad: coffee shops, restaurants, offices, shops. Quote by trade, 50/50 payment per stage, contract and warranty.",
     kicker: "Belgrade · Novi Sad",
     h1: "Commercial renovation, ready to open",
     lead: "Coffee shops, restaurants, offices and shops. We take a unit after the last tenant, or a bare shell, to the point where furniture and equipment can go in.",
@@ -334,7 +334,7 @@ const hub: Record<Lang, LandingCopy> = {
     nav: "Poslovni prostori",
     meta: "Renoviranje poslovnih prostora u Beogradu i Novom Sadu",
     description:
-      "Renoviranje i adaptacija lokala u Beogradu i Novom Sadu: kafići, restorani, kancelarije, prodavnice. Predračun po radovima, plaćanje 50/50 po fazama, ugovor i garancija. Merenje besplatno.",
+      "Renoviranje lokala u Beogradu i Novom Sadu: kafići, restorani, kancelarije, prodavnice. Predračun po radovima, plaćanje 50/50 po fazama, ugovor i garancija.",
     kicker: "Beograd · Novi Sad",
     h1: "Renoviranje lokala za otvaranje",
     lead: "Kafići, restorani, kancelarije i prodavnice. Preuzimamo prostor posle prethodnog zakupca ili u sivoj fazi i dovodimo ga do stanja u koje se unose nameštaj i oprema.",
@@ -404,7 +404,7 @@ const cafe: Record<Lang, LandingCopy> = {
     nav: "Кофейни",
     meta: "Ремонт кофейни и кафе в Белграде и Нови-Саде",
     description:
-      "Ремонт помещения под кофейню или кафе в Белграде и Нови-Саде: электрика под кофемашину и технику, вода и слив к бару, отделка под санитарные требования. Смета до старта, замер бесплатный.",
+      "Ремонт под кофейню или кафе в Белграде и Нови-Саде: электрика под кофемашину, вода и слив к бару, отделка под санитарные требования. Смета до старта.",
     kicker: "Кофейни и кафе",
     h1: "Ремонт кофейни: от пустого помещения до первой чашки",
     lead: "Готовим помещение под бар, кофемашину и зал: электрика и вода под оборудование, моющиеся поверхности, свет и отделка зала. График строим от даты открытия.",
@@ -469,7 +469,7 @@ const cafe: Record<Lang, LandingCopy> = {
     nav: "Coffee shops",
     meta: "Coffee shop and café fit-out in Belgrade and Novi Sad",
     description:
-      "Coffee shop and café fit-outs in Belgrade and Novi Sad: electrics for the espresso machine and appliances, water and drains to the bar, wipe-clean finishes. A quote before we start, free site visit.",
+      "Café and coffee shop fit-outs in Belgrade and Novi Sad: power for the espresso machine, water and drains to the bar, wipe-clean finishes. Free site visit.",
     kicker: "Coffee shops and cafés",
     h1: "Coffee shop fit-out, from an empty unit to the first cup",
     lead: "We prepare the space for the bar, the espresso machine and the seating area: electrics and water for the equipment, wipe-clean surfaces, lighting and finishes. The schedule starts from opening day.",
@@ -534,7 +534,7 @@ const cafe: Record<Lang, LandingCopy> = {
     nav: "Kafići",
     meta: "Renoviranje kafića u Beogradu i Novom Sadu",
     description:
-      "Adaptacija prostora za kafić u Beogradu i Novom Sadu: elektrika za aparat za kafu i opremu, voda i odvod do šanka, završnica koja se lako pere. Predračun pre početka, merenje besplatno.",
+      "Adaptacija prostora za kafić u Beogradu i Novom Sadu: struja za aparat za kafu, voda i odvod do šanka, završnica koja se lako pere. Predračun pre početka.",
     kicker: "Kafići i kafeterije",
     h1: "Renoviranje kafića: od praznog lokala do prve kafe",
     lead: "Spremamo prostor za šank, aparat za kafu i salu: elektrika i voda za opremu, površine koje se lako peru, rasveta i završnica sale. Raspored pravimo od datuma otvaranja.",
@@ -602,7 +602,7 @@ const restaurant: Record<Lang, LandingCopy> = {
     nav: "Рестораны",
     meta: "Ремонт ресторана в Белграде и Нови-Саде",
     description:
-      "Ремонт помещения под ресторан в Белграде и Нови-Саде: кухня по проекту технолога, электрика под нагрузку, вода, трапы и жироуловитель, отделка зала. Смета по этапам, замер бесплатный.",
+      "Ремонт под ресторан в Белграде и Нови-Саде: кухня по проекту технолога, электрика под нагрузку, трапы и жироуловитель, отделка зала. Смета по этапам.",
     kicker: "Рестораны",
     h1: "Ремонт ресторана: кухня по проекту, зал без переделок",
     lead: "Кухня — самая сложная часть. Делаем её по проекту технолога: электрика под тепловое оборудование, вода, слив, трапы и плитка. Параллельно доводим зал, бар и санузлы.",
@@ -669,7 +669,7 @@ const restaurant: Record<Lang, LandingCopy> = {
     nav: "Restaurants",
     meta: "Restaurant fit-out in Belgrade and Novi Sad",
     description:
-      "Restaurant fit-outs in Belgrade and Novi Sad: a kitchen built to the kitchen designer’s plan, electrics for the load, water, floor drains and a grease trap, dining-room finishes. Quote by stage, free site visit.",
+      "Restaurant fit-outs in Belgrade and Novi Sad: kitchen to the designer’s plan, electrics for the load, floor drains, grease trap, dining-room finishes.",
     kicker: "Restaurants",
     h1: "Restaurant fit-out: a kitchen to plan, a dining room without rework",
     lead: "The kitchen is the hardest part. We build it to the kitchen designer’s plan: electrics for cooking equipment, water, drains, floor gullies and tile. The dining room, bar and toilets come along in parallel.",
@@ -736,7 +736,7 @@ const restaurant: Record<Lang, LandingCopy> = {
     nav: "Restorani",
     meta: "Renoviranje restorana u Beogradu i Novom Sadu",
     description:
-      "Adaptacija prostora za restoran u Beogradu i Novom Sadu: kuhinja po projektu tehnologa, elektrika za opterećenje, voda, slivnici i separator masti, završnica sale. Predračun po fazama, merenje besplatno.",
+      "Adaptacija prostora za restoran u Beogradu i Novom Sadu: kuhinja po projektu tehnologa, elektrika za opterećenje, slivnici, separator masti, završnica sale.",
     kicker: "Restorani",
     h1: "Renoviranje restorana: kuhinja po projektu, sala bez prepravki",
     lead: "Kuhinja je najzahtevniji deo. Radimo je po projektu tehnologa: elektrika za termičku opremu, voda, odvod, slivnici i pločice. Paralelno završavamo salu, šank i toalete.",
@@ -806,7 +806,7 @@ const office: Record<Lang, LandingCopy> = {
     nav: "Офисы",
     meta: "Ремонт офиса в Белграде и Нови-Саде",
     description:
-      "Ремонт офиса в Белграде и Нови-Саде: перегородки и переговорные со звукоизоляцией, электрика и трассы под сеть к рабочим местам, свет, потолки, кухня и санузлы. Смета до старта, замер бесплатный.",
+      "Ремонт офиса в Белграде и Нови-Саде: перегородки и переговорные со звукоизоляцией, электрика и сеть к рабочим местам, свет, потолки, санузлы. Смета до старта.",
     kicker: "Офисы",
     h1: "Ремонт офиса под команду, а не под картинку",
     lead: "Планировка под то, как вы работаете: open space, кабинеты и переговорные. Розетки и трассы под сеть у каждого рабочего места, нормальный свет и тишина там, где созвоны.",
@@ -872,7 +872,7 @@ const office: Record<Lang, LandingCopy> = {
     nav: "Offices",
     meta: "Office renovation in Belgrade and Novi Sad",
     description:
-      "Office fit-outs in Belgrade and Novi Sad: partitions and meeting rooms with sound insulation, power and cable routes to every desk, lighting, ceilings, a staff kitchen and toilets. Quote before we start, free site visit.",
+      "Office fit-outs in Belgrade and Novi Sad: sound-insulated partitions and meeting rooms, power and network to every desk, lighting, ceilings, toilets.",
     kicker: "Offices",
     h1: "An office fit-out built for the team, not the photo",
     lead: "A layout for how you actually work: open space, private offices and meeting rooms. Sockets and cable routes at every desk, proper lighting, and quiet where the calls happen.",
@@ -938,7 +938,7 @@ const office: Record<Lang, LandingCopy> = {
     nav: "Kancelarije",
     meta: "Renoviranje kancelarija u Beogradu i Novom Sadu",
     description:
-      "Renoviranje kancelarija u Beogradu i Novom Sadu: pregrade i sale za sastanke sa zvučnom izolacijom, struja i trase za mrežu do svakog radnog mesta, rasveta, plafoni, čajna kuhinja i toaleti. Predračun pre početka, merenje besplatno.",
+      "Renoviranje kancelarija u Beogradu i Novom Sadu: zvučno izolovane pregrade i sale za sastanke, struja i mreža do radnih mesta, rasveta, plafoni.",
     kicker: "Kancelarije",
     h1: "Renoviranje kancelarije za tim, a ne za sliku",
     lead: "Raspored prema tome kako radite: open space, kancelarije i sale za sastanke. Utičnice i trase za mrežu kod svakog radnog mesta, dobro svetlo i tišina tamo gde su pozivi.",
@@ -1050,7 +1050,7 @@ const shop: Record<Lang, LandingCopy> = {
   en: {
     nav: "Shops",
     meta: "Shop fit-out in Belgrade and Novi Sad",
-    description: "Shop fit-outs in Belgrade and Novi Sad: light on the product, a floor that takes the load, partitions for storage and fitting rooms. A quote before we start, free site visit.",
+    description: "Shop fit-outs in Belgrade and Novi Sad: light on the product, a floor that takes the load, partitions for storage and fitting rooms. Free site visit.",
     kicker: "Shops and showrooms",
     h1: "Shop fit-out: light on the product and a floor that lasts",
     lead: "We prepare the sales floor and the back room: flat walls, a floor for load and frequent cleaning, light on the displays, partitions for storage and fitting rooms.",
@@ -1094,7 +1094,7 @@ const shop: Record<Lang, LandingCopy> = {
   sr: {
     nav: "Prodavnice",
     meta: "Renoviranje prodavnice u Beogradu i Novom Sadu",
-    description: "Renoviranje lokala za prodavnicu u Beogradu i Novom Sadu: svetlo na robu, pod za opterećenje, pregrade za magacin i kabine. Predračun pre početka, merenje besplatno.",
+    description: "Renoviranje prodavnice u Beogradu i Novom Sadu: svetlo na robu, pod za opterećenje, pregrade za magacin i kabine. Predračun pre početka, merenje besplatno.",
     kicker: "Prodavnice i šourumi",
     h1: "Renoviranje prodavnice: svetlo na robu i pod koji traje",
     lead: "Pripremamo prodajni prostor i magacin: ravni zidovi, pod za opterećenje i često pranje, svetlo na vitrine, pregrade za magacin i kabine.",
@@ -1276,7 +1276,7 @@ const clinic: Record<Lang, LandingCopy> = {
   ru: {
     nav: "Кабинеты",
     meta: "Ремонт стоматологии и медицинского кабинета в Белграде",
-    description: "Ремонт стоматологии, медицинского или косметологического кабинета в Белграде и Нови-Саде: моющиеся покрытия, вода к креслу, перегородки кабинетов. Смета до старта.",
+    description: "Ремонт стоматологии, медицинского или косметологического кабинета в Белграде и Нови-Саде: моющиеся покрытия, вода к креслу, перегородки. Смета до старта.",
     kicker: "Кабинеты и клиники",
     h1: "Ремонт кабинета: моющиеся поверхности и вода к креслу",
     lead: "Готовим кабинет под приём: моющиеся стены и пол, вода и слив к креслу, отдельные линии под оборудование, перегородки между кабинетами и санузел.",

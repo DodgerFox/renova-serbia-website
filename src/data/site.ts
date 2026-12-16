@@ -361,7 +361,7 @@ export const ui = {
     heroAlt: "Apartment before finishes, clear floor by the stairs",
     meta: "Apartment renovation in Belgrade and Novi Sad — NOVA",
     description:
-      "NOVA does turnkey apartment renovation in Belgrade and Novi Sad. Electrics, plumbing, plaster, tile and paint, priced per m². Free site measure. Each stage is 50% before and 50% after.",
+      "Turnkey apartment renovation in Belgrade and Novi Sad by NOVA: electrics, plumbing, plaster, tile and paint, priced per m². Free site measure, 50/50 per stage.",
   },
   sr: {
     nav: ["Radovi", "Tok", "Predračun", "Rezultat", "Posao", "Pitanja", "Upit"],
@@ -429,6 +429,6 @@ export const ui = {
     heroAlt: "Stan pre završnice, čist pod pored stepenica",
     meta: "Renoviranje stanova u Beogradu i Novom Sadu — NOVA",
     description:
-      "NOVA — renoviranje stanova ključ u ruke u Beogradu i Novom Sadu: elektrika, vodovod, malter, pločice i krečenje. Cena po m², plaćanje 50/50 po fazama, merenje besplatno.",
+      "NOVA — renoviranje stanova ključ u ruke u Beogradu i Novom Sadu: elektrika, vodovod, malter, pločice, krečenje. Cena po m², plaćanje 50/50, merenje besplatno.",
   },
 } as const;
