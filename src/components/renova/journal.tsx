@@ -64,16 +64,35 @@ function longestWord(text: string) {
 // than the phone column and gets split mid-word (no hyphenation dictionary for sr in most browsers).
 // Titles with such words scale with the viewport below `sm`; from `sm` up nothing changes.
 // Cyrillic falls back to the narrower system font, so the word threshold for ru is higher.
-// Letters in the longest Latin word when it is 13+ letters long (e.g. "vodoinstalater"), else 0.
-// Such a word is wider than the phone column even at the reduced size, so the h1 is capped to fit it.
+// Syne extrabold advance widths in em, measured in Chrome (unknown letters count as 1em, capitals +15%).
+const syneEm: Record<string, number> = {
+  a: 1.06, b: 1.1, c: 0.99, d: 1.1, e: 0.99, f: 0.62, g: 0.94, h: 1.01, i: 0.36, j: 0.36, k: 0.94, l: 0.36, m: 1.65,
+  n: 1, o: 1.02, p: 1.06, q: 1.1, r: 0.56, s: 0.84, t: 0.63, u: 1, v: 0.92, w: 1.46, x: 0.98, y: 0.93, z: 0.9,
+  č: 0.92, ć: 0.92, š: 0.92, ž: 0.82, đ: 1.01,
+};
+
+function wordEm(word: string) {
+  let em = 0;
+  for (const ch of word) {
+    const lower = ch.toLowerCase();
+    em += (syneEm[lower] ?? 1) * (ch === lower ? 1 : 1.15);
+  }
+  return em;
+}
+
+// Width in em of the widest Latin word when it is 13+ letters long or wider than 10.3em
+// (e.g. "vodoinstalater", "waterproofing"), else 0. Such a word is wider than the phone column
+// even at the reduced size, so the h1 is capped to fit it.
 function longLatinWord(title: string, lang: Lang) {
   if (lang === "ru") return 0;
-  const letters = longestWord(title.replace(/[^\p{L}\p{N}\s\u00ad\-\u2013\u2014/]/gu, ""));
-  return letters >= 13 ? letters : 0;
+  const words = title.replace(/[^\p{L}\p{N}\s\u00ad\-\u2013\u2014/]/gu, "").split(/[\s\u00ad\-\u2013\u2014/]+/);
+  let widest = 0;
+  for (const word of words) if (word.length >= 13 || wordEm(word) >= 10.3) widest = Math.max(widest, wordEm(word));
+  return widest;
 }
 
 function articleTitleSize(title: string, lang: Lang) {
-  // Below sm: font-size <= (column width) / (word width in em); Syne extrabold is ~0.82em per letter.
+  // Below sm: font-size <= (column width) / (word width in em); word width from syneEm (+3% margin).
   const fit = longLatinWord(title, lang) > 0;
   if (title.length > 60)
     return fit
@@ -85,8 +104,8 @@ function articleTitleSize(title: string, lang: Lang) {
 }
 
 function articleTitleStyle(title: string, lang: Lang) {
-  const letters = longLatinWord(title, lang);
-  return letters ? ({ "--h1-fit": (letters * 0.85).toFixed(2) } as CSSProperties) : undefined;
+  const em = longLatinWord(title, lang);
+  return em ? ({ "--h1-fit": (em * 1.03).toFixed(2) } as CSSProperties) : undefined;
 }
 
 export function JournalArticle({ lang, article, related }: { lang: Lang; article: ArticleView; related: ArticleCardView[] }) {
