@@ -1363,7 +1363,7 @@ const clinic: Record<Lang, LandingCopy> = {
   },
   sr: {
     nav: "Ordinacije",
-    meta: "Renoviranje stomatološke i medicinske ordinacije u Beogradu",
+    meta: "Renoviranje stomatološke i medicinske ordinacije Beograd",
     description: "Renoviranje stomatološke, medicinske ili estetske ordinacije u Beogradu i Novom Sadu: podloge koje se peru, voda do stolice, pregrade. Predračun pre početka.",
     kicker: "Ordinacije i klinike",
     h1: "Renoviranje ordinacije: podloge koje se peru i voda kod stolice",

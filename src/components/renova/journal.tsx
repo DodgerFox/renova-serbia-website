@@ -12,7 +12,8 @@ import {
   type ArticleView,
   type CategoryId,
 } from "@/data/journal";
-import { serviceNav, servicePath, type ServiceId } from "@/data/service-paths";
+import { commercialMore, commercialPath } from "@/data/commercial-paths";
+import { allServicesLabel, serviceIds, serviceNav, servicePath, servicesHubPath, servicesLabel, type ServiceId } from "@/data/service-paths";
 import type { Lang } from "@/data/site";
 
 const langs: Lang[] = ["ru", "en", "sr"];
@@ -304,6 +305,30 @@ function Shell({ lang, tail, children }: { lang: Lang; tail: string; children: R
         </div>
       </header>
       <main className="mx-auto max-w-6xl px-5 py-12">{children}</main>
+      <footer className="border-t border-line">
+        <nav aria-label={servicesLabel[lang]} className="mx-auto max-w-6xl px-5 py-8">
+          <p className="text-xs font-semibold uppercase tracking-widest text-muted">{servicesLabel[lang]}</p>
+          <ul className="mt-1 flex flex-wrap gap-x-4 text-sm font-semibold text-copper-text">
+            {serviceIds.map((id) => (
+              <li key={id}>
+                <a href={servicePath(lang, id)} className="inline-block py-1">
+                  {serviceNav[id][lang]}
+                </a>
+              </li>
+            ))}
+            <li>
+              <a href={servicesHubPath(lang)} className="inline-block py-1 underline underline-offset-2">
+                {allServicesLabel[lang]}
+              </a>
+            </li>
+            <li>
+              <a href={commercialPath(lang)} className="inline-block py-1">
+                {commercialMore[lang]}
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </footer>
     </div>
   );
 }
