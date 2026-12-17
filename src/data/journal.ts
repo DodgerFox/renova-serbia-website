@@ -60,6 +60,24 @@ export const categories: { id: CategoryId; title: L; text: L }[] = [
   },
 ];
 
+/**
+ * Article photo: `src` is the base path without extension (e.g. "/photos/art-shower-modern");
+ * the files are `<src>.webp` (1280×720) plus `<src>-960.webp`, `-768` and `-640` (16:9).
+ * Build them with articlePhoto("<key>") from article-photos.ts. Alt describes the frame only.
+ */
+export type ArticlePhoto = {
+  src: string;
+  alt: Record<Lang, string>;
+};
+
+/** An article photo in one language. */
+export type ArticlePhotoView = { src: string; alt: string };
+
+/** Responsive srcset for an article photo base path. */
+export function photoSrcSet(src: string, widths: readonly (640 | 768 | 960 | 1280)[] = [640, 768, 960, 1280]) {
+  return widths.map((width) => `${src}${width === 1280 ? "" : `-${width}`}.webp ${width}w`).join(", ");
+}
+
 /** Localized URL slugs: RU lives in "slug", EN and SR here. Lowercase ASCII [a-z0-9-], unique per language. */
 export type ArticleSlugs = { en: string; sr: string };
 
@@ -70,6 +88,10 @@ export type Article = {
   slugs: ArticleSlugs;
   category: CategoryId;
   updated: string;
+  /** Cover: article hero, card thumbnail, og:image and JSON-LD image. */
+  cover: ArticlePhoto;
+  /** Photo in the middle of the body; must differ from the cover. */
+  inlinePhoto?: ArticlePhoto;
   title: L;
   /** Optional <title>/og:title override per language (the visible h1 keeps `title`). " | NOVA" is appended. */
   seoTitle?: Partial<L>;
@@ -81,6 +103,8 @@ export type Article = {
 
 /** One article in one language — what the client gets for an article page. */
 export type ArticleView = {
+  cover: ArticlePhotoView;
+  inlinePhoto?: ArticlePhotoView;
   slug: string;
   slugs: ArticleSlugs;
   category: CategoryId;
@@ -94,9 +118,9 @@ export type ArticleView = {
 };
 
 /** One article in one language — what the client gets for lists and cards. */
-export type ArticleCardView = Pick<ArticleView, "slug" | "slugs" | "category" | "updated" | "title" | "description">;
+export type ArticleCardView = Pick<ArticleView, "cover" | "slug" | "slugs" | "category" | "updated" | "title" | "description">;
 
-type ArticleHeadData = Pick<ArticleView, "slug" | "slugs" | "category" | "updated" | "title" | "seoTitle" | "description" | "faq">;
+type ArticleHeadData = Pick<ArticleView, "cover" | "slug" | "slugs" | "category" | "updated" | "title" | "seoTitle" | "description" | "faq">;
 
 export const journalCopy = {
   ru: {
@@ -185,7 +209,7 @@ export function getCategory(id: string) {
 export function articleHead(lang: Lang, origin: string, article: ArticleHeadData | undefined) {
   if (!article) return { meta: [] };
   // Search title can differ from the h1 when a page targets a specific query.
-  return pageHead(lang, origin, getArticlePath(article, lang), article.seoTitle ?? article.title, article.description, articleJson(lang, origin, article), "article", (code) => getArticlePath(article, code));
+  return pageHead(lang, origin, getArticlePath(article, lang), article.seoTitle ?? article.title, article.description, articleJson(lang, origin, article), "article", (code) => getArticlePath(article, code), article.cover);
 }
 
 export function categoryHead(lang: Lang, origin: string, id: string, seo?: { title: string; description: string } | null) {
@@ -217,9 +241,12 @@ function pageHead(
   ogType: "article" | "website" = "website",
   // Path of the same page in each language (articles have their own slug per language); default swaps the /en, /sr prefix.
   localized: (code: Lang) => string = (code) => pathFor(code, path, lang),
+  // Article pages share their cover (1280×720 WebP); other pages keep the branded og-nova.jpg (1200×630).
+  photo?: ArticlePhotoView,
 ) {
   const url = origin ? `${origin}${path}` : path;
-  const image = origin ? `${origin}/og-nova.jpg` : "/og-nova.jpg";
+  const imagePath = photo ? `${photo.src}.webp` : "/og-nova.jpg";
+  const image = origin ? `${origin}${imagePath}` : imagePath;
   const fullTitle = `${title} | NOVA`;
   const locale = lang === "ru" ? "ru_RU" : lang === "sr" ? "sr_RS" : "en_GB";
   const alternates = (["ru", "en", "sr"] as const).map((code) => ({
@@ -247,6 +274,9 @@ function pageHead(
       { property: "og:description", content: description },
       { property: "og:url", content: url },
       { property: "og:image", content: image },
+      { property: "og:image:width", content: photo ? "1280" : "1200" },
+      { property: "og:image:height", content: photo ? "720" : "630" },
+      ...(photo ? [{ property: "og:image:type", content: "image/webp" }, { property: "og:image:alt", content: photo.alt }] : []),
       { property: "og:locale", content: locale },
       { property: "og:site_name", content: "NOVA" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -288,7 +318,12 @@ function articleJson(lang: Lang, origin: string, article: ArticleHeadData) {
         url: origin ? `${origin}${homePath(lang)}` : homePath(lang),
         logo: { "@type": "ImageObject", url: origin ? `${origin}/icons/icon-512.png` : "/icons/icon-512.png", width: 512, height: 512 },
       },
-      image: origin ? `${origin}/og-nova.jpg` : "/og-nova.jpg",
+      image: {
+        "@type": "ImageObject",
+        url: origin ? `${origin}${article.cover.src}.webp` : `${article.cover.src}.webp`,
+        width: 1280,
+        height: 720,
+      },
     },
     ...(breadcrumbJson(lang, origin, [
       [journalCopy[lang].title, articlesPath(lang)],

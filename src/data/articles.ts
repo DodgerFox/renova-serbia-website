@@ -1,5 +1,6 @@
 import type { Lang } from "@/data/site";
-import { getArticleSlug, type Article, type Block, type CategoryId } from "@/data/journal";
+import { getArticleSlug, type Article, type ArticlePhoto, type Block, type CategoryId } from "@/data/journal";
+import { articlePhoto } from "@/data/article-photos";
 
 // Article texts. Server-only: import this file from server functions
 // (src/lib/journal-data.ts) or server routes, never from components or route
@@ -16,6 +17,8 @@ export const articles: Article[] = [
     slugs: { en: "apartment-renovation-cost-belgrade-2026", sr: "cena-renoviranja-stana-beograd-2026" },
     category: "prices",
     updated: "2026-11-18",
+    cover: articlePhoto("living-beige"),
+    inlinePhoto: articlePhoto("art-renovation-room"),
     title: {
       ru: "Сколько стоит ремонт квартиры в Белграде в 2026 году",
       en: "What an apartment renovation costs in Belgrade in 2026",
@@ -116,6 +119,8 @@ export const articles: Article[] = [
     slugs: { en: "renovation-price-per-m2-what-is-included", sr: "cena-po-m2-sta-ulazi" },
     category: "prices",
     updated: "2026-11-18",
+    cover: articlePhoto("art-plan-desk"),
+    inlinePhoto: articlePhoto("plaster-hands"),
     title: {
       ru: "Что входит в цену за м², а что мастер считает отдельно",
       en: "What a price per m² includes, and what is priced apart",
@@ -190,6 +195,8 @@ export const articles: Article[] = [
     slugs: { en: "bathroom-renovation-belgrade", sr: "renoviranje-kupatila-beograd" },
     category: "bath",
     updated: "2026-11-18",
+    cover: articlePhoto("bath-light"),
+    inlinePhoto: articlePhoto("finish-tile"),
     title: {
       ru: "Ремонт санузла в Белграде: гидроизоляция, плитка и скрытая сантехника",
       en: "Bathroom renovation in Belgrade: tanking, tile and concealed plumbing",
@@ -265,6 +272,8 @@ export const articles: Article[] = [
     slugs: { en: "apartment-electrical-wiring-belgrade", sr: "elektroinstalacije-u-stanu-beograd" },
     category: "engineering",
     updated: "2026-11-18",
+    cover: articlePhoto("art-electrician-panel"),
+    inlinePhoto: articlePhoto("art-electrician-wiring"),
     title: {
       ru: "Электрика в квартире в Белграде: разводка, щиток и что не входит в работу",
       en: "Apartment electrics in Belgrade: wiring, the board, and what labour excludes",
@@ -337,6 +346,8 @@ export const articles: Article[] = [
     slugs: { en: "accepting-renovation-work-stage-payment", sr: "prijem-radova-renoviranja" },
     category: "handover",
     updated: "2026-11-18",
+    cover: articlePhoto("art-keys-handover"),
+    inlinePhoto: articlePhoto("finish-interior"),
     title: {
       ru: "Как принять этап ремонта и когда платить вторые 50%",
       en: "How to accept a renovation stage, and when the second 50% is due",
@@ -409,6 +420,8 @@ export const articles: Article[] = [
     slugs: { en: "new-build-flat-before-finishes", sr: "stan-u-novogradnji-pre-zavrsnih-radova" },
     category: "prep",
     updated: "2026-11-18",
+    cover: articlePhoto("art-floor-apartment"),
+    inlinePhoto: articlePhoto("plaster-hands"),
     title: {
       ru: "Квартира под чистовую в новостройке: что сделать до покраски и пола",
       en: "A new-build flat ready for finishes: what has to happen before paint and floors",
@@ -487,6 +500,8 @@ export const articles: Article[] = [
     slugs: { en: "how-to-choose-renovation-crew-belgrade", sr: "kako-izabrati-majstore-za-renoviranje-beograd" },
     category: "handover",
     updated: "2026-11-23",
+    cover: articlePhoto("art-renovation-room"),
+    inlinePhoto: articlePhoto("art-plan-desk"),
     title: {
       ru: "Как выбрать бригаду на ремонт квартиры в Белграде и не потерять аванс",
       en: "How to choose a renovation crew in Belgrade and not lose the deposit",
@@ -631,6 +646,8 @@ export const articles: Article[] = [
     slugs: { en: "apartment-renovation-timeline-belgrade", sr: "koliko-traje-renoviranje-stana-beograd" },
     category: "prep",
     updated: "2026-11-23",
+    cover: articlePhoto("art-plan-blueprint"),
+    inlinePhoto: articlePhoto("art-renovation-kitchen"),
     title: {
       ru: "Сколько длится ремонт квартиры в Белграде: сроки по этапам",
       en: "How long an apartment renovation takes in Belgrade: timelines by stage",
@@ -787,6 +804,8 @@ export const articles: Article[] = [
     slugs: { en: "renovating-old-apartment-belgrade", sr: "renoviranje-stana-stara-gradnja-beograd" },
     category: "prep",
     updated: "2026-11-23",
+    cover: articlePhoto("plaster-hands"),
+    inlinePhoto: articlePhoto("art-renovation-room"),
     title: {
       ru: "Ремонт квартиры в старом фонде Белграда: стены, стояки и скрытые работы",
       en: "Renovating an old apartment in Belgrade: walls, risers and hidden work",
@@ -919,6 +938,8 @@ export const articles: Article[] = [
     slugs: { en: "how-to-save-on-apartment-renovation", sr: "kako-ustedeti-na-renoviranju-stana" },
     category: "prices",
     updated: "2026-11-24",
+    cover: articlePhoto("finish-paint"),
+    inlinePhoto: articlePhoto("art-plan-desk"),
     title: {
       ru: "Как сэкономить на ремонте квартиры в Белграде и не переделывать потом",
       en: "How to save on an apartment renovation in Belgrade without paying twice",
@@ -1117,6 +1138,8 @@ export const articles: Article[] = [
     slugs: { en: "walk-in-shower-or-bathtub", sr: "tus-u-ravni-poda-ili-kada" },
     category: "bath",
     updated: "2026-11-24",
+    cover: articlePhoto("art-shower-modern"),
+    inlinePhoto: articlePhoto("art-bathroom-vanity"),
     title: {
       ru: "Душ без поддона или ванна: что выбрать при ремонте санузла",
       en: "Walk-in shower or bath: what to choose when renovating a bathroom",
@@ -1321,6 +1344,8 @@ export const articles: Article[] = [
     slugs: { en: "heating-and-air-conditioning-renovation", sr: "grejanje-i-klima-pri-renoviranju" },
     category: "engineering",
     updated: "2026-11-24",
+    cover: articlePhoto("art-window-bright"),
+    inlinePhoto: articlePhoto("art-floor-apartment"),
     title: {
       ru: "Отопление и кондиционер при ремонте квартиры: что сделать до стяжки и покраски",
       en: "Heating and air conditioning in a flat renovation: what to do before screed and paint",
@@ -1525,6 +1550,8 @@ export const articles: Article[] = [
     slugs: { en: "renovating-flat-belgrade-remotely", sr: "renoviranje-stana-na-daljinu-beograd" },
     category: "handover",
     updated: "2026-11-28",
+    cover: articlePhoto("art-keys-door"),
+    inlinePhoto: articlePhoto("art-renovation-room"),
     title: {
       ru: "Ремонт квартиры в Белграде удалённо: как контролировать бригаду из-за границы",
       en: "Renovating a flat in Belgrade remotely: how to manage the crew from abroad",
@@ -1732,6 +1759,8 @@ export const articles: Article[] = [
     slugs: { en: "how-to-choose-bathroom-tiles", sr: "kako-izabrati-plocice-za-kupatilo" },
     category: "bath",
     updated: "2026-11-28",
+    cover: articlePhoto("finish-tile"),
+    inlinePhoto: articlePhoto("tile-teal"),
     title: {
       ru: "Как выбрать плитку для ванной: формат, керамогранит и запас на подрезку",
       en: "How to choose bathroom tiles: format, porcelain and allowance for cuts",
@@ -1930,6 +1959,8 @@ export const articles: Article[] = [
     slugs: { en: "mould-in-flat-renovation-fix", sr: "budj-u-stanu-renoviranje" },
     category: "engineering",
     updated: "2026-11-28",
+    cover: articlePhoto("art-window-room"),
+    inlinePhoto: articlePhoto("finish-paint"),
     title: {
       ru: "Плесень в квартире: вентиляция, холодные углы и что исправить при ремонте",
       en: "Mould in a flat: ventilation, cold corners and what to fix in a renovation",
@@ -2153,6 +2184,8 @@ export const articles: Article[] = [
     slugs: { en: "kitchen-renovation-belgrade", sr: "renoviranje-kuhinje-beograd" },
     category: "prices",
     updated: "2026-11-29",
+    cover: articlePhoto("kitchen-white"),
+    inlinePhoto: articlePhoto("art-renovation-kitchen"),
     title: {
       ru: "Ремонт кухни в Белграде: выводы, электрика и фартук до заказа гарнитура",
       en: "Kitchen renovation in Belgrade: services, electrics and splashback before the units",
@@ -2414,6 +2447,8 @@ export const articles: Article[] = [
     slugs: { en: "preparing-walls-for-paint-skim-coat", sr: "priprema-zidova-za-krecenje-glet" },
     category: "prep",
     updated: "2026-11-29",
+    cover: articlePhoto("plaster-hands"),
+    inlinePhoto: articlePhoto("finish-paint"),
     title: {
       ru: "Стены под покраску: штукатурка, шпаклёвка или гипсокартон — что выбрать при ремонте",
       en: "Walls ready for paint: plaster, skim coat or drywall — what to choose in a renovation",
@@ -2672,6 +2707,8 @@ export const articles: Article[] = [
     slugs: { en: "best-flooring-for-apartment", sr: "koji-pod-izabrati-za-stan" },
     category: "prep",
     updated: "2026-11-29",
+    cover: articlePhoto("art-floor-parquet"),
+    inlinePhoto: articlePhoto("art-floor-apartment"),
     title: {
       ru: "Какой пол выбрать в квартиру: ламинат, кварцвинил, паркет или плитка",
       en: "Which floor to choose for a flat: laminate, vinyl, parquet or tile",
@@ -2948,6 +2985,8 @@ export const articles: Article[] = [
     slugs: { en: "replacing-pipes-in-apartment", sr: "zamena-cevi-u-stanu" },
     category: "engineering",
     updated: "2026-11-30",
+    cover: articlePhoto("art-renovation-room"),
+    inlinePhoto: articlePhoto("bath-light"),
     title: {
       ru: "Замена труб в квартире: водопровод, канализация и стояки при ремонте",
       en: "Replacing pipes in a flat: water supply, waste and risers in a renovation",
@@ -3188,6 +3227,8 @@ export const articles: Article[] = [
     slugs: { en: "concealed-toilet-frame-installation", sr: "ugradni-vodokotlic-montaza" },
     category: "bath",
     updated: "2026-11-30",
+    cover: articlePhoto("art-bathroom-vanity"),
+    inlinePhoto: articlePhoto("finish-tile"),
     title: {
       ru: "Инсталляция для унитаза: выбор, монтаж и короб при ремонте санузла",
       en: "Concealed WC frame: choosing, fitting and boxing it in during a bathroom renovation",
@@ -3405,6 +3446,8 @@ export const articles: Article[] = [
     slugs: { en: "renovation-warranty-defects", sr: "garancija-na-renoviranje-stana" },
     category: "handover",
     updated: "2026-11-30",
+    cover: articlePhoto("art-keys-handover"),
+    inlinePhoto: articlePhoto("finish-interior"),
     title: {
       ru: "Гарантия на ремонт квартиры: что проверить после сдачи и как заявить о дефектах",
       en: "Renovation warranty: what to check after handover and how to report defects",
@@ -3681,6 +3724,8 @@ export const articles: Article[] = [
     slugs: { en: "renovating-flat-to-rent-belgrade", sr: "renoviranje-stana-za-izdavanje-beograd" },
     category: "prices",
     updated: "2026-12-01",
+    cover: articlePhoto("art-window-room"),
+    inlinePhoto: articlePhoto("kitchen-white"),
     title: {
       ru: "Ремонт квартиры под сдачу в аренду в Белграде: бюджет и материалы, которые выдержат жильцов",
       en: "Renovating a flat to rent out in Belgrade: budget and materials that survive tenants",
@@ -3903,6 +3948,8 @@ export const articles: Article[] = [
     slugs: { en: "apartment-soundproofing-renovation", sr: "zvucna-izolacija-stana" },
     category: "engineering",
     updated: "2026-12-01",
+    cover: articlePhoto("art-floor-apartment"),
+    inlinePhoto: articlePhoto("art-lighting-warm"),
     title: {
       ru: "Шумоизоляция квартиры при ремонте: стены, пол, потолок и стояки",
       en: "Sound­proofing a flat during renovation: walls, floor, ceiling and risers",
@@ -4144,6 +4191,8 @@ export const articles: Article[] = [
     slugs: { en: "apartment-ceiling-options-drywall-stretch", sr: "plafon-u-stanu-gips-ili-rastegljivi" },
     category: "prep",
     updated: "2026-12-01",
+    cover: articlePhoto("art-lighting-ceiling"),
+    inlinePhoto: articlePhoto("art-renovation-room"),
     title: {
       ru: "Какой потолок сделать в квартире: покраска, гипсокартон или натяжной",
       en: "Which ceiling to choose for a flat: paint, drywall or stretch ceiling",
@@ -4362,6 +4411,8 @@ export const articles: Article[] = [
     slugs: { en: "cosmetic-apartment-renovation-belgrade", sr: "kozmeticko-renoviranje-stana-beograd" },
     category: "prices",
     updated: "2026-12-02",
+    cover: articlePhoto("finish-paint"),
+    inlinePhoto: articlePhoto("living-beige"),
     title: {
       ru: "Косметический ремонт квартиры в Белграде: что входит, сколько стоит и когда его мало",
       en: "Cosmetic renovation of a flat in Belgrade: what it covers, what it costs and when it is not enough",
@@ -4572,6 +4623,8 @@ export const articles: Article[] = [
     slugs: { en: "small-bathroom-renovation-ideas", sr: "malo-kupatilo-renoviranje" },
     category: "bath",
     updated: "2026-12-02",
+    cover: articlePhoto("art-bathroom-vanity"),
+    inlinePhoto: articlePhoto("tile-teal"),
     title: {
       ru: "Маленькая ванная комната: как сделать её удобнее при ремонте",
       en: "Small bathroom: how to make it work better during a renovation",
@@ -4788,6 +4841,8 @@ export const articles: Article[] = [
     slugs: { en: "extra-work-during-renovation-budget", sr: "dodatni-radovi-pri-renoviranju" },
     category: "handover",
     updated: "2026-12-02",
+    cover: articlePhoto("art-plan-desk"),
+    inlinePhoto: articlePhoto("art-renovation-kitchen"),
     title: {
       ru: "Дополнительные работы при ремонте квартиры: как согласовать и не выйти за бюджет",
       en: "Extra work during a flat renovation: how to agree it and stay on budget",
@@ -4994,6 +5049,8 @@ export const articles: Article[] = [
     slugs: { en: "new-build-flat-handover-checklist", sr: "prijem-stana-u-novogradnji" },
     category: "handover",
     updated: "2026-12-03",
+    cover: articlePhoto("art-floor-apartment"),
+    inlinePhoto: articlePhoto("art-keys-door"),
     title: {
       ru: "Приёмка квартиры в новостройке от застройщика: что проверить до подписания",
       en: "Accepting a new-build flat from the developer: what to check before you sign",
@@ -5237,6 +5294,8 @@ export const articles: Article[] = [
     slugs: { en: "water-heater-in-apartment", sr: "bojler-u-stanu" },
     category: "engineering",
     updated: "2026-12-03",
+    cover: articlePhoto("bath-light"),
+    inlinePhoto: articlePhoto("art-electrician-wiring"),
     title: {
       ru: "Бойлер в квартире: объём, место и подключение при ремонте",
       en: "A water heater in your flat: size, location and connection during a renovation",
@@ -5483,6 +5542,8 @@ export const articles: Article[] = [
     slugs: { en: "replacing-windows-during-renovation", sr: "zamena-stolarije-u-stanu" },
     category: "prep",
     updated: "2026-12-03",
+    cover: articlePhoto("art-window-bright"),
+    inlinePhoto: articlePhoto("art-window-room"),
     title: {
       ru: "Замена окон в квартире при ремонте: когда менять, ПВХ или алюминий и что с откосами",
       en: "Replacing windows during a flat renovation: timing, PVC or aluminium, and the reveals",
@@ -5711,6 +5772,8 @@ export const articles: Article[] = [
     slugs: { en: "studio-flat-renovation-belgrade", sr: "renoviranje-garsonjere-beograd" },
     category: "prices",
     updated: "2026-12-04",
+    cover: articlePhoto("art-floor-parquet"),
+    inlinePhoto: articlePhoto("living-beige"),
     title: {
       ru: "Ремонт гарсоньеры в Белграде: сколько стоит и как уместить всё на 25–35 м²",
       en: "Renovating a studio flat in Belgrade: what it costs and how to fit it all into 25–35 m²",
@@ -5885,6 +5948,8 @@ export const articles: Article[] = [
     slugs: { en: "bathroom-shower-mixer-taps", sr: "slavina-za-kupatilo-i-tus" },
     category: "bath",
     updated: "2026-12-04",
+    cover: articlePhoto("art-shower-modern"),
+    inlinePhoto: articlePhoto("finish-tile"),
     title: {
       ru: "Смеситель для ванной и душа: встроенный или наружный, термостат и выводы при ремонте",
       en: "Bathroom and shower mixers: concealed or exposed, thermostatic, and the outlets to plan",
@@ -6073,6 +6138,8 @@ export const articles: Article[] = [
     slugs: { en: "interior-doors-renovation", sr: "sobna-vrata-pri-renoviranju" },
     category: "prep",
     updated: "2026-12-04",
+    cover: articlePhoto("art-keys-door"),
+    inlinePhoto: articlePhoto("finish-interior"),
     title: {
       ru: "Межкомнатные двери при ремонте: когда заказывать, как готовить проёмы и что с порогами",
       en: "Interior doors in a renovation: when to order, how to prepare openings and what about thresholds",
@@ -6265,6 +6332,8 @@ export const articles: Article[] = [
     slugs: { en: "how-to-remodel-lighting-flat", sr: "rasveta-u-stanu-pri-renoviranju" },
     category: "engineering",
     updated: "2026-12-05",
+    cover: articlePhoto("art-lighting-ceiling"),
+    inlinePhoto: articlePhoto("art-lighting-warm"),
     title: {
       ru: "Освещение в квартире при ремонте: как спланировать свет до черновой электрики",
       en: "Lighting in a flat renovation: how to plan the light before first-fix electrics",
@@ -6512,6 +6581,8 @@ export const articles: Article[] = [
     slugs: { en: "which-bathtub-to-choose", sr: "koju-kadu-izabrati" },
     category: "bath",
     updated: "2026-12-05",
+    cover: articlePhoto("tile-teal"),
+    inlinePhoto: articlePhoto("bath-light"),
     title: {
       ru: "Какую ванну выбрать при ремонте: акриловая, стальная или чугунная",
       en: "Which bathtub to choose in a renovation: acrylic, steel or cast iron",
@@ -6731,6 +6802,8 @@ export const articles: Article[] = [
     slugs: { en: "post-renovation-cleaning", sr: "ciscenje-posle-renoviranja" },
     category: "handover",
     updated: "2026-12-05",
+    cover: articlePhoto("finish-interior"),
+    inlinePhoto: articlePhoto("art-floor-apartment"),
     title: {
       ru: "Уборка после ремонта квартиры: кто убирает, в каком порядке и что проверить перед заселением",
       en: "Cleaning after a flat renovation: who does it, in what order and what to check before moving in",
@@ -6959,6 +7032,8 @@ export const articles: Article[] = [
     slugs: { en: "apartment-renovation-novi-sad", sr: "renoviranje-stana-novi-sad" },
     category: "prices",
     updated: "2026-12-06",
+    cover: articlePhoto("living-beige"),
+    inlinePhoto: articlePhoto("art-renovation-room"),
     title: {
       ru: "Ремонт квартиры в Нови-Саде: цены на работу, сроки и особенности домов",
       en: "Apartment renovation in Novi Sad: labour prices, timelines and what the buildings are like",
@@ -7190,6 +7265,8 @@ export const articles: Article[] = [
     slugs: { en: "interior-design-project-for-renovation", sr: "dizajn-projekat-za-renoviranje-stana" },
     category: "prep",
     updated: "2026-12-06",
+    cover: articlePhoto("art-plan-blueprint"),
+    inlinePhoto: articlePhoto("art-plan-desk"),
     title: {
       ru: "Нужен ли дизайн-проект для ремонта квартиры: что в нём должно быть и когда хватит плана",
       en: "Do you need a design project for a flat renovation: what it should contain and when a plan is enough",
@@ -7433,6 +7510,8 @@ export const articles: Article[] = [
     slugs: { en: "how-many-sockets-apartment", sr: "koliko-uticnica-u-stanu" },
     category: "engineering",
     updated: "2026-12-06",
+    cover: articlePhoto("art-electrician-wiring"),
+    inlinePhoto: articlePhoto("art-lighting-warm"),
     title: {
       ru: "Сколько розеток нужно в квартире: где и на какой высоте ставить розетки при ремонте",
       en: "How many sockets a flat needs: where and at what height to put sockets in a renovation",
@@ -7688,6 +7767,8 @@ export const articles: Article[] = [
     slugs: { en: "renovating-flat-before-selling-belgrade", sr: "renoviranje-stana-pre-prodaje" },
     category: "prices",
     updated: "2026-12-07",
+    cover: articlePhoto("art-window-room"),
+    inlinePhoto: articlePhoto("finish-interior"),
     title: {
       ru: "Ремонт квартиры перед продажей в Белграде: что окупается, а что нет",
       en: "Renovating a flat before selling in Belgrade: what pays off and what does not",
@@ -7916,6 +7997,8 @@ export const articles: Article[] = [
     slugs: { en: "bathroom-vanity-furniture-renovation", sr: "namestaj-za-kupatilo" },
     category: "bath",
     updated: "2026-12-07",
+    cover: articlePhoto("art-shower-modern"),
+    inlinePhoto: articlePhoto("art-bathroom-vanity"),
     title: {
       ru: "Мебель для ванной при ремонте: подвесная тумба, раковина и зеркало — что решить до плитки",
       en: "Bathroom furniture in a renovation: wall-hung vanity, basin and mirror — what to decide before tiling",
@@ -8153,6 +8236,8 @@ export const articles: Article[] = [
     slugs: { en: "renovating-while-living-in-flat", sr: "renoviranje-stana-dok-zivite-u-njemu" },
     category: "handover",
     updated: "2026-12-07",
+    cover: articlePhoto("art-renovation-kitchen"),
+    inlinePhoto: articlePhoto("living-beige"),
     title: {
       ru: "Ремонт квартиры с проживанием: можно ли жить во время ремонта и как разбить работы по зонам",
       en: "Renovating while living in the flat: can you stay during the works and how to split them into zones",
@@ -8396,6 +8481,8 @@ export const articles: Article[] = [
     slugs: { en: "underfloor-heating-apartment", sr: "podno-grejanje-u-stanu" },
     category: "engineering",
     updated: "2026-12-08",
+    cover: articlePhoto("art-floor-parquet"),
+    inlinePhoto: articlePhoto("finish-tile"),
     title: {
       ru: "Тёплый пол в квартире: электрический или водяной, под плитку и ламинат",
       en: "Underfloor heating in an apartment: electric or wet, under tile and laminate",
@@ -8663,6 +8750,8 @@ export const articles: Article[] = [
     slugs: { en: "floor-screed-apartment", sr: "kosuljica-u-stanu" },
     category: "prep",
     updated: "2026-12-08",
+    cover: articlePhoto("art-floor-apartment"),
+    inlinePhoto: articlePhoto("art-renovation-room"),
     title: {
       ru: "Стяжка пола в квартире: какую выбрать, какой толщины и сколько она сохнет",
       en: "Floor screed in an apartment: which type, how thick and how long it takes to dry",
@@ -8930,6 +9019,8 @@ export const articles: Article[] = [
     slugs: { en: "bathroom-tile-grout", sr: "fug-masa-za-plocice" },
     category: "bath",
     updated: "2026-12-08",
+    cover: articlePhoto("finish-tile"),
+    inlinePhoto: articlePhoto("tile-teal"),
     title: {
       ru: "Затирка для плитки в ванной: цементная или эпоксидная, цвет и ширина шва",
       en: "Tile grout for the bathroom: cement or epoxy, colour and joint width",
@@ -9218,6 +9309,8 @@ export const articles: Article[] = [
     slugs: { en: "who-buys-renovation-materials", sr: "ko-kupuje-materijal-za-renoviranje" },
     category: "prices",
     updated: "2026-12-09",
+    cover: articlePhoto("art-plan-desk"),
+    inlinePhoto: articlePhoto("finish-paint"),
     title: {
       ru: "Материалы для ремонта квартиры: кто закупает — вы или бригада, и как не переплатить",
       en: "Renovation materials: should you or the crew buy them, and how not to overpay",
@@ -9464,6 +9557,8 @@ export const articles: Article[] = [
     slugs: { en: "renovating-flat-neighbours-rules-belgrade", sr: "renoviranje-stana-i-komsije" },
     category: "handover",
     updated: "2026-12-09",
+    cover: articlePhoto("art-renovation-room"),
+    inlinePhoto: articlePhoto("art-keys-door"),
     title: {
       ru: "Ремонт квартиры и соседи: правила дома, шумные работы и вывоз мусора в Белграде",
       en: "Renovating a flat with neighbours around: house rules, noisy work and rubble removal in Belgrade",
@@ -9725,6 +9820,8 @@ export const articles: Article[] = [
     slugs: { en: "apartment-water-leak-protection", sr: "zastita-od-curenja-vode-u-stanu" },
     category: "engineering",
     updated: "2026-12-09",
+    cover: articlePhoto("bath-light"),
+    inlinePhoto: articlePhoto("art-bathroom-vanity"),
     title: {
       ru: "Защита от протечек в квартире: краны, датчики и аквастоп — что заложить при ремонте",
       en: "Leak protection in an apartment: shut-off valves, sensors and auto shut-off to plan during a renovation",
@@ -9998,6 +10095,8 @@ export const articles: Article[] = [
     slugs: { en: "heated-towel-rail-bathroom", sr: "grejac-za-peskire-u-kupatilu" },
     category: "bath",
     updated: "2026-12-10",
+    cover: articlePhoto("art-bathroom-vanity"),
+    inlinePhoto: articlePhoto("art-shower-modern"),
     title: {
       ru: "Полотенцесушитель в ванной: водяной или электрический, где повесить и что заложить при ремонте",
       en: "Heated towel rail in the bathroom: hydronic or electric, where to put it and what to plan during a renovation",
@@ -10253,6 +10352,8 @@ export const articles: Article[] = [
     slugs: { en: "painting-apartment-walls", sr: "krecenje-i-farbanje-zidova-u-stanu" },
     category: "prep",
     updated: "2026-12-10",
+    cover: articlePhoto("finish-paint"),
+    inlinePhoto: articlePhoto("plaster-hands"),
     title: {
       ru: "Покраска стен в квартире: какую краску выбрать, сколько слоёв и как принять работу",
       en: "Painting walls in an apartment: which paint to choose, how many coats and how to check the work",
@@ -10529,6 +10630,8 @@ export const articles: Article[] = [
     slugs: { en: "renovation-site-inspection", sr: "strucni-nadzor-pri-renoviranju" },
     category: "handover",
     updated: "2026-12-10",
+    cover: articlePhoto("art-plan-blueprint"),
+    inlinePhoto: articlePhoto("art-renovation-room"),
     title: {
       ru: "Технадзор при ремонте квартиры: нужен ли он, что проверяет и как с ним работать",
       en: "Independent site inspection during an apartment renovation: do you need it, what it checks and how to work with it",
@@ -10808,6 +10911,8 @@ export const articles: Article[] = [
     slugs: { en: "why-renovation-quotes-differ", sr: "zasto-se-ponude-za-renoviranje-razlikuju" },
     category: "prices",
     updated: "2026-12-11",
+    cover: articlePhoto("art-plan-desk"),
+    inlinePhoto: articlePhoto("art-renovation-kitchen"),
     title: {
       ru: "Почему сметы на ремонт в Белграде отличаются вдвое",
       en: "Why Belgrade renovation quotes differ by up to 2x",
@@ -11023,6 +11128,8 @@ export const articles: Article[] = [
     slugs: { en: "renovation-permit-serbia", sr: "dozvola-za-renoviranje-stana-srbija" },
     category: "prep",
     updated: "2026-12-11",
+    cover: articlePhoto("art-renovation-room"),
+    inlinePhoto: articlePhoto("art-plan-blueprint"),
     title: {
       ru: "Нужно ли разрешение на ремонт квартиры в Сербии",
       en: "Do you need a permit to renovate a flat in Serbia?",
@@ -11283,6 +11390,8 @@ export const articles: Article[] = [
     slugs: { en: "renovation-contract-serbia", sr: "ugovor-o-izvodjenju-radova-renoviranje" },
     category: "handover",
     updated: "2026-12-11",
+    cover: articlePhoto("art-keys-handover"),
+    inlinePhoto: articlePhoto("art-plan-desk"),
     title: {
       ru: "Договор с бригадой на ремонт в Сербии: что прописать",
       en: "Renovation contract in Serbia: what it must include",
@@ -11642,6 +11751,8 @@ export const articles: Article[] = [
     slugs: { en: "bathroom-renovation-cost-belgrade", sr: "cena-renoviranja-kupatila-beograd" },
     category: "bath",
     updated: "2026-12-12",
+    cover: articlePhoto("art-shower-modern"),
+    inlinePhoto: articlePhoto("bath-light"),
     title: {
       ru: "Сколько стоит ремонт ванной в Белграде в 2026",
       en: "Bathroom renovation cost in Belgrade, 2026 ranges",
@@ -11851,6 +11962,8 @@ export const articles: Article[] = [
     slugs: { en: "renovation-cost-50-60-m2-flat", sr: "renoviranje-stana-50-60-m2-cena" },
     category: "prices",
     updated: "2026-12-12",
+    cover: articlePhoto("living-beige"),
+    inlinePhoto: articlePhoto("art-floor-parquet"),
     title: {
       ru: "Ремонт квартиры 50–60 м² в Белграде: сколько стоит",
       en: "Renovating a 50–60 m² flat in Serbia: what it costs",
@@ -12057,6 +12170,8 @@ export const articles: Article[] = [
     slugs: { en: "removing-wall-in-flat-belgrade", sr: "rusenje-zida-u-stanu-beograd" },
     category: "prep",
     updated: "2026-12-12",
+    cover: articlePhoto("art-renovation-room"),
+    inlinePhoto: articlePhoto("art-plan-blueprint"),
     title: {
       ru: "Снос стены в квартире в Белграде: когда нужен проект",
       en: "Removing a wall in a flat in Belgrade: what to check",
@@ -12308,6 +12423,8 @@ export const articles: Article[] = [
     slugs: { en: "hidden-renovation-costs-belgrade", sr: "skriveni-troskovi-renoviranja-beograd" },
     category: "prices",
     updated: "2026-12-13",
+    cover: articlePhoto("art-renovation-kitchen"),
+    inlinePhoto: articlePhoto("art-plan-desk"),
     title: {
       ru: "Скрытые расходы ремонта в Белграде: что забывают",
       en: "Hidden costs of a Belgrade renovation to budget for",
@@ -12580,6 +12697,8 @@ export const articles: Article[] = [
     slugs: { en: "bought-flat-where-to-start-renovation", sr: "kupili-ste-stan-odakle-poceti-renoviranje" },
     category: "prep",
     updated: "2026-12-13",
+    cover: articlePhoto("art-keys-door"),
+    inlinePhoto: articlePhoto("art-floor-apartment"),
     title: {
       ru: "Купили квартиру в Белграде: с чего начать ремонт",
       en: "Bought a flat in Belgrade? Where to start renovating",
@@ -12864,6 +12983,8 @@ export const articles: Article[] = [
     slugs: { en: "flat-without-usage-permit-renovation", sr: "stan-bez-upotrebne-dozvole-renoviranje" },
     category: "prep",
     updated: "2026-12-13",
+    cover: articlePhoto("art-plan-blueprint"),
+    inlinePhoto: articlePhoto("art-window-room"),
     title: {
       ru: "Квартира без употребной дозволы: ремонт и риски",
       en: "Flat without a usage permit: renovation risks",
@@ -13091,6 +13212,8 @@ export const articles: Article[] = [
     slugs: { en: "renovation-cost-70-80-m2-flat", sr: "renoviranje-stana-70-80-m2-cena" },
     category: "prices",
     updated: "2026-12-14",
+    cover: articlePhoto("art-window-bright"),
+    inlinePhoto: articlePhoto("art-renovation-room"),
     title: {
       ru: "Ремонт квартиры 70–80 м² в Белграде: смета и сроки",
       en: "Renovating a 70–80 m² flat in Serbia: cost and timing",
@@ -13306,6 +13429,8 @@ export const articles: Article[] = [
     slugs: { en: "turnkey-or-separate-tradesmen", sr: "kljuc-u-ruke-ili-majstor-po-majstor" },
     category: "prices",
     updated: "2026-12-14",
+    cover: articlePhoto("art-keys-handover"),
+    inlinePhoto: articlePhoto("art-renovation-kitchen"),
     title: {
       ru: "Ремонт под ключ или мастера по отдельности",
       en: "Turnkey or separate tradesmen: which pays off",
@@ -13521,6 +13646,8 @@ export const articles: Article[] = [
     slugs: { en: "renovating-flat-serbia-as-foreigner", sr: "renoviranje-stana-za-strance-srbija" },
     category: "handover",
     updated: "2026-12-14",
+    cover: articlePhoto("art-plan-desk"),
+    inlinePhoto: articlePhoto("art-keys-door"),
     title: {
       ru: "Ремонт квартиры иностранцу в Сербии: документы, этапы",
       en: "Renovating a flat in Serbia as a foreigner: steps",
@@ -13754,6 +13881,8 @@ export const articles: Article[] = [
     slugs: { en: "tradesman-rates-belgrade", sr: "cene-majstora-beograd" },
     category: "prices",
     updated: "2026-12-15",
+    cover: articlePhoto("plaster-hands"),
+    inlinePhoto: articlePhoto("art-electrician-wiring"),
     title: {
       ru: "Сколько берут мастера в Белграде: ставки 2026",
       en: "Tradesman rates in Belgrade: electrician, plumber",
@@ -13966,6 +14095,8 @@ export const articles: Article[] = [
     slugs: { en: "home-renovation-loan-serbia", sr: "kredit-za-renoviranje-stana" },
     category: "prices",
     updated: "2026-12-15",
+    cover: articlePhoto("kitchen-marble"),
+    inlinePhoto: articlePhoto("art-plan-desk"),
     title: {
       ru: "Кредит на ремонт квартиры в Сербии: что учесть",
       en: "Home renovation loan in Serbia: what to check first",
@@ -14193,6 +14324,8 @@ export const articles: Article[] = [
     slugs: { en: "what-to-inspect-before-buying-flat", sr: "sta-proveriti-pre-kupovine-stana" },
     category: "prep",
     updated: "2026-12-15",
+    cover: articlePhoto("art-window-room"),
+    inlinePhoto: articlePhoto("art-electrician-panel"),
     title: {
       ru: "Что проверить в квартире до покупки под ремонт",
       en: "What to inspect before buying a flat to renovate",
@@ -14422,6 +14555,8 @@ export const articles: Article[] = [
     slugs: { en: "tiling-cost-per-m2-belgrade", sr: "keramicar-cena-po-m2-beograd" },
     category: "prices",
     updated: "2026-12-16",
+    cover: articlePhoto("finish-tile"),
+    inlinePhoto: articlePhoto("tile-teal"),
     title: {
       ru: "Укладка плитки в Белграде: цена за м² в 2026",
       en: "Tiling cost per m² in Belgrade and what moves it",
@@ -14616,6 +14751,8 @@ export const articles: Article[] = [
     slugs: { en: "painting-skim-coat-price-per-m2", sr: "krecenje-i-gletovanje-cena-po-m2" },
     category: "prices",
     updated: "2026-12-16",
+    cover: articlePhoto("finish-paint"),
+    inlinePhoto: articlePhoto("plaster-hands"),
     title: {
       ru: "Покраска и шпаклёвка стен в Белграде: цена за м²",
       en: "Painting and skim coat prices per m² in Belgrade",
@@ -14831,6 +14968,8 @@ export const articles: Article[] = [
     slugs: { en: "bathroom-waterproofing-cost-per-m2", sr: "hidroizolacija-kupatila-cena" },
     category: "bath",
     updated: "2026-12-16",
+    cover: articlePhoto("bath-light"),
+    inlinePhoto: articlePhoto("art-bathroom-vanity"),
     title: {
       ru: "Гидроизоляция ванной: цена за м² и что входит",
       en: "Bathroom waterproofing cost per m² in Serbia",
@@ -15037,6 +15176,8 @@ export const articles: Article[] = [
     slugs: { en: "apartment-renovation-new-belgrade", sr: "adaptacija-stana-novi-beograd" },
     category: "prep",
     updated: "2026-12-17",
+    cover: articlePhoto("living-beige"),
+    inlinePhoto: articlePhoto("art-window-bright"),
     title: {
       ru: "Ремонт квартиры в Новом Белграде: на что смотреть",
       en: "Renovating a flat in New Belgrade: what to expect",
@@ -15207,6 +15348,8 @@ export const articles: Article[] = [
     slugs: { en: "bathroom-renovation-timeline", sr: "rok-renoviranja-kupatila" },
     category: "bath",
     updated: "2026-12-17",
+    cover: articlePhoto("art-shower-modern"),
+    inlinePhoto: articlePhoto("art-renovation-room"),
     title: {
       ru: "Сколько длится ремонт ванной: по дням и этапам",
       en: "How long a bathroom renovation takes, stage by stage",
@@ -15374,6 +15517,8 @@ export const articles: Article[] = [
     slugs: { en: "registered-firm-or-cash-crew-vat", sr: "firma-ili-majstor-bez-racuna-pdv" },
     category: "handover",
     updated: "2026-12-17",
+    cover: articlePhoto("art-plan-blueprint"),
+    inlinePhoto: articlePhoto("art-keys-handover"),
     title: {
       ru: "Фирма или частная бригада: счёт, НДС и гарантия",
       en: "Registered firm or cash crew: invoice and VAT",
@@ -15593,8 +15738,14 @@ export function articlesIn(id: CategoryId) {
   return articles.filter((item) => item.category === id);
 }
 
+function photoView(photo: ArticlePhoto, lang: Lang) {
+  return { src: photo.src, alt: photo.alt[lang] };
+}
+
 export function articleView(article: Article, lang: Lang) {
   return {
+    cover: photoView(article.cover, lang),
+    inlinePhoto: article.inlinePhoto ? photoView(article.inlinePhoto, lang) : undefined,
     slug: article.slug,
     slugs: article.slugs,
     category: article.category,
@@ -15610,6 +15761,7 @@ export function articleView(article: Article, lang: Lang) {
 
 export function articleCardView(article: Article, lang: Lang) {
   return {
+    cover: photoView(article.cover, lang),
     slug: article.slug,
     slugs: article.slugs,
     category: article.category,

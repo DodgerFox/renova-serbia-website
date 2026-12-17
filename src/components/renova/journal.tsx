@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
 import { ArrowUpRight, Calculator } from "lucide-react";
 import {
   articlesPath,
@@ -8,11 +8,14 @@ import {
   getCategory,
   homePath,
   journalCopy,
+  photoSrcSet,
   type ArticleCardView,
+  type ArticlePhotoView,
   type ArticleView,
   type CategoryId,
 } from "@/data/journal";
 import { commercialMore, commercialPath } from "@/data/commercial-paths";
+import { photoCreditLabel } from "@/data/photo-credits";
 import { allServicesLabel, serviceIds, serviceNav, servicePath, servicesHubPath, servicesLabel, type ServiceId } from "@/data/service-paths";
 import type { Lang } from "@/data/site";
 
@@ -47,7 +50,7 @@ export function JournalCategory({ lang, id, list }: { lang: Lang; id: string; li
       <p className="mt-4 max-w-xl text-lg text-muted">{category.text[lang]}</p>
       <CategoryNav lang={lang} current={category.id} />
       {list.length === 0 ? <p className="mt-8 text-muted">{copy.empty}</p> : null}
-      <ul className="mt-8 grid gap-4">
+      <ul className="mt-8 grid gap-4 sm:grid-cols-2">
         {list.map((item) => (
           <li key={item.slug}>
             <ArticleCard lang={lang} article={item} />
@@ -114,6 +117,7 @@ function articleTitleStyle(title: string, lang: Lang) {
 export function JournalArticle({ lang, article, related }: { lang: Lang; article: ArticleView; related: ArticleCardView[] }) {
   const copy = journalCopy[lang];
   const category = categories.find((item) => item.id === article.category)!;
+  const inlineAt = inlinePhotoIndex(article.body);
   return (
     <Shell lang={lang} tail="" langHref={(code) => getArticlePath(article, code)}>
       <nav className="text-sm text-muted">
@@ -142,28 +146,45 @@ export function JournalArticle({ lang, article, related }: { lang: Lang; article
         {copy.updated} <time dateTime={article.updated}>{article.updated}</time> · NOVA
       </p>
       <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{article.lead}</p>
+      <img
+        src={`${article.cover.src}.webp`}
+        srcSet={photoSrcSet(article.cover.src)}
+        sizes="(min-width: 808px) 768px, calc(100vw - 40px)"
+        alt={article.cover.alt}
+        width={1280}
+        height={720}
+        fetchPriority="high"
+        decoding="async"
+        className="mt-8 aspect-video w-full max-w-3xl rounded-card bg-line object-cover"
+      />
       <div className="mt-8 max-w-2xl">
         {article.body.map((block, index) => {
+          const photo = index === inlineAt && article.inlinePhoto ? <ArticleFigure key={`photo-${index}`} photo={article.inlinePhoto} /> : null;
           if (block.type === "h2") {
             return (
-              <h2 key={index} className="mt-8 font-display text-2xl font-bold">
-                {block.text}
-              </h2>
+              <Fragment key={index}>
+                {photo}
+                <h2 className="mt-8 font-display text-2xl font-bold">{block.text}</h2>
+              </Fragment>
             );
           }
           if (block.type === "ul") {
             return (
-              <ul key={index} className="mt-3 list-disc space-y-2 pl-5 text-muted">
-                {block.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
+              <Fragment key={index}>
+                {photo}
+                <ul className="mt-3 list-disc space-y-2 pl-5 text-muted">
+                  {block.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </Fragment>
             );
           }
           return (
-            <p key={index} className="mt-3 leading-relaxed text-muted">
-              {block.text}
-            </p>
+            <Fragment key={index}>
+              {photo}
+              <p className="mt-3 leading-relaxed text-muted">{block.text}</p>
+            </Fragment>
           );
         })}
       </div>
@@ -191,6 +212,36 @@ export function JournalArticle({ lang, article, related }: { lang: Lang; article
         </div>
       ) : null}
     </Shell>
+  );
+}
+
+// Inline photo goes before the third h2 (after the second section); short articles get it at the middle.
+function inlinePhotoIndex(body: ArticleView["body"]) {
+  let seen = 0;
+  for (let index = 0; index < body.length; index += 1) {
+    if (body[index].type === "h2") {
+      seen += 1;
+      if (seen === 3) return index;
+    }
+  }
+  return Math.max(1, Math.ceil(body.length / 2));
+}
+
+function ArticleFigure({ photo }: { photo: ArticlePhotoView }) {
+  return (
+    <figure className="mt-8">
+      <img
+        src={`${photo.src}.webp`}
+        srcSet={photoSrcSet(photo.src)}
+        sizes="(min-width: 712px) 672px, calc(100vw - 40px)"
+        alt={photo.alt}
+        width={1280}
+        height={720}
+        loading="lazy"
+        decoding="async"
+        className="aspect-video w-full rounded-card bg-line object-cover"
+      />
+    </figure>
   );
 }
 
@@ -246,11 +297,24 @@ function ArticleCard({ lang, article, heading: Heading = "h2" }: { lang: Lang; a
   const copy = journalCopy[lang];
   const category = categories.find((item) => item.id === article.category)!;
   return (
-    <a href={getArticlePath(article, lang)} className="block h-full rounded-card border border-line bg-cream p-5">
-      <p className="text-sm font-semibold text-copper-text">{category.title[lang]}</p>
-      <Heading className="mt-2 font-display text-2xl font-bold leading-tight break-words">{article.title}</Heading>
-      <p className="mt-3 text-sm leading-relaxed text-muted">{article.description}</p>
-      <p className="mt-4 text-sm font-semibold">{copy.read}</p>
+    <a href={getArticlePath(article, lang)} className="flex h-full flex-col overflow-hidden rounded-card border border-line bg-cream">
+      <img
+        src={`${article.cover.src}-768.webp`}
+        srcSet={photoSrcSet(article.cover.src, [640, 768])}
+        sizes="(min-width: 1152px) 548px, (min-width: 640px) calc(50vw - 28px), calc(100vw - 40px)"
+        alt={article.cover.alt}
+        width={768}
+        height={480}
+        loading="lazy"
+        decoding="async"
+        className="aspect-[16/10] w-full bg-line object-cover"
+      />
+      <div className="flex flex-1 flex-col p-5">
+        <p className="text-sm font-semibold text-copper-text">{category.title[lang]}</p>
+        <Heading className="mt-2 font-display text-2xl font-bold leading-tight break-words">{article.title}</Heading>
+        <p className="mt-3 text-sm leading-relaxed text-muted">{article.description}</p>
+        <p className="mt-auto pt-4 text-sm font-semibold">{copy.read}</p>
+      </div>
     </a>
   );
 }
@@ -328,6 +392,11 @@ function Shell({ lang, tail, langHref, children }: { lang: Lang; tail: string; l
               </a>
             </li>
           </ul>
+          <p className="mt-3 text-xs text-muted">
+            <a href="https://unsplash.com/?utm_source=nova&utm_medium=referral" rel="noopener" className="inline-block py-2 underline underline-offset-2">
+              {photoCreditLabel[lang]}
+            </a>
+          </p>
         </nav>
       </footer>
     </div>

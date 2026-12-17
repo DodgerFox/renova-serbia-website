@@ -3,7 +3,7 @@ import { ArrowUpRight, Calculator, Check, Phone } from "lucide-react";
 import { ContactModal, Contacts, Request } from "@/components/renova/home";
 import { commercialPath } from "@/data/commercial-paths";
 import { heroSizes, srcSet } from "@/data/commercial-seo";
-import { categories, getArticlePath, type ArticleCardView } from "@/data/journal";
+import { categories, getArticlePath, photoSrcSet, type ArticleCardView } from "@/data/journal";
 import { photoCreditLabel } from "@/data/photo-credits";
 import { serviceIds, serviceNav, servicePath, servicesHubPath, servicesLabel, type ServiceId } from "@/data/service-paths";
 import { serviceUi, services } from "@/data/services";
@@ -260,10 +260,23 @@ export function ServiceLanding({ lang, id, articles }: { lang: Lang; id: Service
             <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {articles.map((item) => (
                 <li key={item.slug}>
-                  <a href={getArticlePath(item, lang)} className="flex h-full flex-col rounded-card border border-line bg-cream p-5">
-                    <p className="text-sm font-semibold text-copper-text">{categories.find((category) => category.id === item.category)?.title[lang]}</p>
-                    <h3 className="mt-2 flex-1 font-display text-lg font-bold leading-tight break-words">{item.title}</h3>
-                    <p className="mt-4 text-sm font-semibold">{ui.read}</p>
+                  <a href={getArticlePath(item, lang)} className="flex h-full flex-col overflow-hidden rounded-card border border-line bg-cream">
+                    <img
+                      src={`${item.cover.src}-768.webp`}
+                      srcSet={photoSrcSet(item.cover.src, [640, 768])}
+                      sizes="(min-width: 1152px) 357px, (min-width: 1024px) calc(33vw - 27px), (min-width: 640px) calc(50vw - 28px), calc(100vw - 40px)"
+                      alt={item.cover.alt}
+                      width={768}
+                      height={480}
+                      loading="lazy"
+                      decoding="async"
+                      className="aspect-[16/10] w-full bg-line object-cover"
+                    />
+                    <div className="flex flex-1 flex-col p-5">
+                      <p className="text-sm font-semibold text-copper-text">{categories.find((category) => category.id === item.category)?.title[lang]}</p>
+                      <h3 className="mt-2 flex-1 font-display text-lg font-bold leading-tight break-words">{item.title}</h3>
+                      <p className="mt-4 text-sm font-semibold">{ui.read}</p>
+                    </div>
                   </a>
                 </li>
               ))}
