@@ -200,11 +200,16 @@ const tradeGuides: [ServiceId, readonly string[]][] = [
   ["electrical-belgrade", ["elektrik", "rozetk", "osveshchen"]],
   ["kitchen-belgrade", ["kuhn"]],
   ["cosmetic-belgrade", ["kosmetichesk"]],
+  ["plumbing-belgrade", ["santehnik", "trub", "installyaciya", "protech", "smesitel", "polotencesushitel"]],
+  ["drywall-belgrade", ["gipsokarton", "potol", "peregorodk", "shumoizolyaciya"]],
+  ["plastering-screed-belgrade", ["shtukaturk", "styazhk",  "pol-"]],
+  ["demolition-belgrade", ["demontazh", "snos-sten"]],
 ];
 
 function serviceFor(slug: string, category: CategoryId): ServiceId | null {
   // Trade guides first: a tiling guide in the bath category should still point to the tiling page.
   for (const [id, parts] of tradeGuides) if (parts.some((part) => slug.includes(part))) return id;
+  if (slug.includes("novi-sad") && category === "bath") return "bathroom-novi-sad";
   if (category === "bath") return "bathroom-belgrade";
   if (slug.includes("novi-sad")) return "apartment-novi-sad";
   return null;

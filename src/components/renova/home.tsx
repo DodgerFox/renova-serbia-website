@@ -4,7 +4,7 @@ import { ArrowUpRight, Check, ChevronDown, ChevronLeft, ChevronRight, Mail, Menu
 import { articlePath, articlesPath, categories, journalCopy, type ArticleCardView } from "@/data/journal";
 import { clientsCopy, clientsPath } from "@/data/clients-paths";
 import { commercialMore, commercialNav, commercialPath } from "@/data/commercial-paths";
-import { serviceIds, serviceNav, servicePath, servicesLabel } from "@/data/service-paths";
+import { allServicesLabel, footerServiceIds, serviceNav, servicePath, servicesHubPath, servicesLabel } from "@/data/service-paths";
 import { sendLead } from "@/lib/lead";
 import {
   crewConditions,
@@ -305,13 +305,18 @@ export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView
             <nav aria-label={servicesLabel[lang]} className="mt-2 max-w-xl">
               <p className="text-xs font-semibold uppercase tracking-widest text-muted">{servicesLabel[lang]}</p>
               <ul className="mt-1 flex flex-wrap gap-x-4 text-sm font-semibold text-copper-text">
-              {serviceIds.map((id) => (
+              {footerServiceIds.map((id) => (
                 <li key={id}>
                 <a href={servicePath(lang, id)} className="inline-block py-1">
                   {serviceNav[id][lang]}
                 </a>
                 </li>
               ))}
+              <li>
+              <a href={servicesHubPath(lang)} className="inline-block py-1 underline underline-offset-2">
+                {allServicesLabel[lang]}
+              </a>
+              </li>
               <li>
               <a href={commercialPath(lang)} className="inline-block py-1">
                 {commercialMore[lang]}

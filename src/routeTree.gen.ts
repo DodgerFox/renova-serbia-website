@@ -25,6 +25,7 @@ import { Route as ClientsLightRouteImport } from './routes/clients.light'
 import { Route as CommercialIndexRouteImport } from './routes/commercial.index'
 import { Route as CommercialKindRouteImport } from './routes/commercial.$kind'
 import { Route as EnIndexRouteImport } from './routes/en.index'
+import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesIdRouteImport } from './routes/services.$id'
 import { Route as SrIndexRouteImport } from './routes/sr.index'
 import { Route as AdminProjectsIdRouteImport } from './routes/admin.projects.$id'
@@ -39,6 +40,7 @@ import { Route as EnClientsEstimateRouteImport } from './routes/en.clients.estim
 import { Route as EnClientsLightRouteImport } from './routes/en.clients.light'
 import { Route as EnCommercialIndexRouteImport } from './routes/en.commercial.index'
 import { Route as EnCommercialKindRouteImport } from './routes/en.commercial.$kind'
+import { Route as EnServicesIndexRouteImport } from './routes/en.services.index'
 import { Route as EnServicesIdRouteImport } from './routes/en.services.$id'
 import { Route as SrArticlesIndexRouteImport } from './routes/sr.articles.index'
 import { Route as SrArticlesSlugRouteImport } from './routes/sr.articles.$slug'
@@ -47,6 +49,7 @@ import { Route as SrClientsEstimateRouteImport } from './routes/sr.clients.estim
 import { Route as SrClientsLightRouteImport } from './routes/sr.clients.light'
 import { Route as SrCommercialIndexRouteImport } from './routes/sr.commercial.index'
 import { Route as SrCommercialKindRouteImport } from './routes/sr.commercial.$kind'
+import { Route as SrServicesIndexRouteImport } from './routes/sr.services.index'
 import { Route as SrServicesIdRouteImport } from './routes/sr.services.$id'
 import { Route as EnArticlesCategoryIdRouteImport } from './routes/en.articles.category.$id'
 import { Route as SrArticlesCategoryIdRouteImport } from './routes/sr.articles.category.$id'
@@ -131,6 +134,11 @@ const EnIndexRoute = EnIndexRouteImport.update({
   path: '/',
   getParentRoute: () => EnRoute,
 } as any)
+const ServicesIndexRoute = ServicesIndexRouteImport.update({
+  id: '/services/',
+  path: '/services/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesIdRoute = ServicesIdRouteImport.update({
   id: '/services/$id',
   path: '/services/$id',
@@ -201,6 +209,11 @@ const EnCommercialKindRoute = EnCommercialKindRouteImport.update({
   path: '/commercial/$kind',
   getParentRoute: () => EnRoute,
 } as any)
+const EnServicesIndexRoute = EnServicesIndexRouteImport.update({
+  id: '/services/',
+  path: '/services/',
+  getParentRoute: () => EnRoute,
+} as any)
 const EnServicesIdRoute = EnServicesIdRouteImport.update({
   id: '/services/$id',
   path: '/services/$id',
@@ -241,6 +254,11 @@ const SrCommercialKindRoute = SrCommercialKindRouteImport.update({
   path: '/commercial/$kind',
   getParentRoute: () => SrRoute,
 } as any)
+const SrServicesIndexRoute = SrServicesIndexRouteImport.update({
+  id: '/services/',
+  path: '/services/',
+  getParentRoute: () => SrRoute,
+} as any)
 const SrServicesIdRoute = SrServicesIdRouteImport.update({
   id: '/services/$id',
   path: '/services/$id',
@@ -275,6 +293,7 @@ export interface FileRoutesByFullPath {
   '/clients/': typeof ClientsIndexRoute
   '/commercial/': typeof CommercialIndexRoute
   '/en/': typeof EnIndexRoute
+  '/services/': typeof ServicesIndexRoute
   '/sr/': typeof SrIndexRoute
   '/admin/projects/$id': typeof AdminProjectsIdRoute
   '/api/admin/login': typeof ApiAdminLoginRoute
@@ -294,9 +313,11 @@ export interface FileRoutesByFullPath {
   '/en/articles/': typeof EnArticlesIndexRoute
   '/en/clients/': typeof EnClientsIndexRoute
   '/en/commercial/': typeof EnCommercialIndexRoute
+  '/en/services/': typeof EnServicesIndexRoute
   '/sr/articles/': typeof SrArticlesIndexRoute
   '/sr/clients/': typeof SrClientsIndexRoute
   '/sr/commercial/': typeof SrCommercialIndexRoute
+  '/sr/services/': typeof SrServicesIndexRoute
   '/en/articles/category/$id': typeof EnArticlesCategoryIdRoute
   '/sr/articles/category/$id': typeof SrArticlesCategoryIdRoute
 }
@@ -316,6 +337,7 @@ export interface FileRoutesByTo {
   '/clients': typeof ClientsIndexRoute
   '/commercial': typeof CommercialIndexRoute
   '/en': typeof EnIndexRoute
+  '/services': typeof ServicesIndexRoute
   '/sr': typeof SrIndexRoute
   '/admin/projects/$id': typeof AdminProjectsIdRoute
   '/api/admin/login': typeof ApiAdminLoginRoute
@@ -335,9 +357,11 @@ export interface FileRoutesByTo {
   '/en/articles': typeof EnArticlesIndexRoute
   '/en/clients': typeof EnClientsIndexRoute
   '/en/commercial': typeof EnCommercialIndexRoute
+  '/en/services': typeof EnServicesIndexRoute
   '/sr/articles': typeof SrArticlesIndexRoute
   '/sr/clients': typeof SrClientsIndexRoute
   '/sr/commercial': typeof SrCommercialIndexRoute
+  '/sr/services': typeof SrServicesIndexRoute
   '/en/articles/category/$id': typeof EnArticlesCategoryIdRoute
   '/sr/articles/category/$id': typeof SrArticlesCategoryIdRoute
 }
@@ -360,6 +384,7 @@ export interface FileRoutesById {
   '/clients/': typeof ClientsIndexRoute
   '/commercial/': typeof CommercialIndexRoute
   '/en/': typeof EnIndexRoute
+  '/services/': typeof ServicesIndexRoute
   '/sr/': typeof SrIndexRoute
   '/admin/projects/$id': typeof AdminProjectsIdRoute
   '/api/admin/login': typeof ApiAdminLoginRoute
@@ -379,9 +404,11 @@ export interface FileRoutesById {
   '/en/articles/': typeof EnArticlesIndexRoute
   '/en/clients/': typeof EnClientsIndexRoute
   '/en/commercial/': typeof EnCommercialIndexRoute
+  '/en/services/': typeof EnServicesIndexRoute
   '/sr/articles/': typeof SrArticlesIndexRoute
   '/sr/clients/': typeof SrClientsIndexRoute
   '/sr/commercial/': typeof SrCommercialIndexRoute
+  '/sr/services/': typeof SrServicesIndexRoute
   '/en/articles/category/$id': typeof EnArticlesCategoryIdRoute
   '/sr/articles/category/$id': typeof SrArticlesCategoryIdRoute
 }
@@ -405,6 +432,7 @@ export interface FileRouteTypes {
     | '/clients/'
     | '/commercial/'
     | '/en/'
+    | '/services/'
     | '/sr/'
     | '/admin/projects/$id'
     | '/api/admin/login'
@@ -424,9 +452,11 @@ export interface FileRouteTypes {
     | '/en/articles/'
     | '/en/clients/'
     | '/en/commercial/'
+    | '/en/services/'
     | '/sr/articles/'
     | '/sr/clients/'
     | '/sr/commercial/'
+    | '/sr/services/'
     | '/en/articles/category/$id'
     | '/sr/articles/category/$id'
   fileRoutesByTo: FileRoutesByTo
@@ -446,6 +476,7 @@ export interface FileRouteTypes {
     | '/clients'
     | '/commercial'
     | '/en'
+    | '/services'
     | '/sr'
     | '/admin/projects/$id'
     | '/api/admin/login'
@@ -465,9 +496,11 @@ export interface FileRouteTypes {
     | '/en/articles'
     | '/en/clients'
     | '/en/commercial'
+    | '/en/services'
     | '/sr/articles'
     | '/sr/clients'
     | '/sr/commercial'
+    | '/sr/services'
     | '/en/articles/category/$id'
     | '/sr/articles/category/$id'
   id:
@@ -489,6 +522,7 @@ export interface FileRouteTypes {
     | '/clients/'
     | '/commercial/'
     | '/en/'
+    | '/services/'
     | '/sr/'
     | '/admin/projects/$id'
     | '/api/admin/login'
@@ -508,9 +542,11 @@ export interface FileRouteTypes {
     | '/en/articles/'
     | '/en/clients/'
     | '/en/commercial/'
+    | '/en/services/'
     | '/sr/articles/'
     | '/sr/clients/'
     | '/sr/commercial/'
+    | '/sr/services/'
     | '/en/articles/category/$id'
     | '/sr/articles/category/$id'
   fileRoutesById: FileRoutesById
@@ -530,6 +566,7 @@ export interface RootRouteChildren {
   ArticlesIndexRoute: typeof ArticlesIndexRoute
   ClientsIndexRoute: typeof ClientsIndexRoute
   CommercialIndexRoute: typeof CommercialIndexRoute
+  ServicesIndexRoute: typeof ServicesIndexRoute
   ApiAdminLoginRoute: typeof ApiAdminLoginRoute
   ApiAdminLogoutRoute: typeof ApiAdminLogoutRoute
   ApiAdminProjectsRoute: typeof ApiAdminProjectsRoute
@@ -650,6 +687,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnIndexRouteImport
       parentRoute: typeof EnRoute
     }
+    '/services/': {
+      id: '/services/'
+      path: '/services'
+      fullPath: '/services/'
+      preLoaderRoute: typeof ServicesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/$id': {
       id: '/services/$id'
       path: '/services/$id'
@@ -748,6 +792,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnCommercialKindRouteImport
       parentRoute: typeof EnRoute
     }
+    '/en/services/': {
+      id: '/en/services/'
+      path: '/services'
+      fullPath: '/en/services/'
+      preLoaderRoute: typeof EnServicesIndexRouteImport
+      parentRoute: typeof EnRoute
+    }
     '/en/services/$id': {
       id: '/en/services/$id'
       path: '/services/$id'
@@ -802,6 +853,13 @@ declare module '@tanstack/react-router' {
       path: '/commercial/$kind'
       fullPath: '/sr/commercial/$kind'
       preLoaderRoute: typeof SrCommercialKindRouteImport
+      parentRoute: typeof SrRoute
+    }
+    '/sr/services/': {
+      id: '/sr/services/'
+      path: '/services'
+      fullPath: '/sr/services/'
+      preLoaderRoute: typeof SrServicesIndexRouteImport
       parentRoute: typeof SrRoute
     }
     '/sr/services/$id': {
@@ -862,6 +920,7 @@ interface EnRouteChildren {
   EnArticlesIndexRoute: typeof EnArticlesIndexRoute
   EnClientsIndexRoute: typeof EnClientsIndexRoute
   EnCommercialIndexRoute: typeof EnCommercialIndexRoute
+  EnServicesIndexRoute: typeof EnServicesIndexRoute
   EnArticlesCategoryIdRoute: typeof EnArticlesCategoryIdRoute
 }
 
@@ -875,6 +934,7 @@ const EnRouteChildren: EnRouteChildren = {
   EnArticlesIndexRoute: EnArticlesIndexRoute,
   EnClientsIndexRoute: EnClientsIndexRoute,
   EnCommercialIndexRoute: EnCommercialIndexRoute,
+  EnServicesIndexRoute: EnServicesIndexRoute,
   EnArticlesCategoryIdRoute: EnArticlesCategoryIdRoute,
 }
 
@@ -890,6 +950,7 @@ interface SrRouteChildren {
   SrArticlesIndexRoute: typeof SrArticlesIndexRoute
   SrClientsIndexRoute: typeof SrClientsIndexRoute
   SrCommercialIndexRoute: typeof SrCommercialIndexRoute
+  SrServicesIndexRoute: typeof SrServicesIndexRoute
   SrArticlesCategoryIdRoute: typeof SrArticlesCategoryIdRoute
 }
 
@@ -903,6 +964,7 @@ const SrRouteChildren: SrRouteChildren = {
   SrArticlesIndexRoute: SrArticlesIndexRoute,
   SrClientsIndexRoute: SrClientsIndexRoute,
   SrCommercialIndexRoute: SrCommercialIndexRoute,
+  SrServicesIndexRoute: SrServicesIndexRoute,
   SrArticlesCategoryIdRoute: SrArticlesCategoryIdRoute,
 }
 
@@ -923,6 +985,7 @@ const rootRouteChildren: RootRouteChildren = {
   ArticlesIndexRoute: ArticlesIndexRoute,
   ClientsIndexRoute: ClientsIndexRoute,
   CommercialIndexRoute: CommercialIndexRoute,
+  ServicesIndexRoute: ServicesIndexRoute,
   ApiAdminLoginRoute: ApiAdminLoginRoute,
   ApiAdminLogoutRoute: ApiAdminLogoutRoute,
   ApiAdminProjectsRoute: ApiAdminProjectsRoute,

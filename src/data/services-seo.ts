@@ -1,6 +1,6 @@
 import { EMAIL, PHONE_DISPLAY, TELEGRAM_URL, type Lang } from "@/data/site";
 import { serviceUi, services } from "@/data/services";
-import { servicePath, type ServiceId } from "@/data/service-paths";
+import { servicePath, servicesHubPath, servicesLabel, type ServiceId } from "@/data/service-paths";
 
 const langs = ["ru", "en", "sr"] as const;
 const homeOf: Record<Lang, string> = { ru: "/", en: "/en", sr: "/sr" };
@@ -42,6 +42,31 @@ const keywords: Record<ServiceId, Record<Lang, string>> = {
     en: "cosmetic renovation Belgrade, flat refresh Belgrade, NOVA",
     sr: "kozmetičko renoviranje stana Beograd, osvežavanje stana Beograd, NOVA",
   },
+  "plumbing-belgrade": {
+    ru: "сантехника в квартире Белград, замена труб Белград, сантехник Белград, NOVA",
+    en: "plumbing renovation Belgrade, plumber Belgrade, pipe replacement Belgrade, NOVA",
+    sr: "vodoinstalater Beograd, vodoinstalaterski radovi, zamena cevi u stanu, NOVA",
+  },
+  "drywall-belgrade": {
+    ru: "гипсокартон Белград, потолки в Белграде, натяжной потолок Белград, NOVA",
+    en: "drywall and ceilings Belgrade, plasterboard ceiling Belgrade, stretch ceiling, NOVA",
+    sr: "gipsarski radovi Beograd, gipsani radovi Beograd, spušteni plafoni Beograd, NOVA",
+  },
+  "plastering-screed-belgrade": {
+    ru: "штукатурка стен Белград, стяжка пола в Белграде, выравнивание стен, NOVA",
+    en: "plastering and floor screed Belgrade, wall plastering Belgrade, screed price, NOVA",
+    sr: "malterisanje i košuljica Beograd, malterisanje Beograd, košuljica cena po m2, NOVA",
+  },
+  "demolition-belgrade": {
+    ru: "демонтаж перед ремонтом в Белграде, снос перегородок Белград, вывоз мусора, NOVA",
+    en: "strip-out and demolition Belgrade, demolition Belgrade, debris removal, NOVA",
+    sr: "rušenje i demontaža Beograd, rušenje pregrada, odvoz šuta, NOVA",
+  },
+  "bathroom-novi-sad": {
+    ru: "ремонт ванной в Нови-Саде, ремонт санузла Нови-Сад, цена ремонта ванной, NOVA",
+    en: "bathroom renovation Novi Sad, bathroom remodel Novi Sad, NOVA",
+    sr: "renoviranje kupatila Novi Sad, adaptacija kupatila Novi Sad, cena renoviranja kupatila, NOVA",
+  },
 };
 
 const cityOf: Record<ServiceId, string> = {
@@ -52,6 +77,11 @@ const cityOf: Record<ServiceId, string> = {
   "electrical-belgrade": "Belgrade",
   "kitchen-belgrade": "Belgrade",
   "cosmetic-belgrade": "Belgrade",
+  "plumbing-belgrade": "Belgrade",
+  "drywall-belgrade": "Belgrade",
+  "plastering-screed-belgrade": "Belgrade",
+  "demolition-belgrade": "Belgrade",
+  "bathroom-novi-sad": "Novi Sad",
 };
 
 export function serviceHead(lang: Lang, origin: string, id: ServiceId) {
@@ -135,6 +165,7 @@ function jsonLd(lang: Lang, id: ServiceId, abs: (path: string) => string, url: s
         "@type": "BreadcrumbList",
         itemListElement: [
           [ui.home, homeOf[lang]],
+          [servicesLabel[lang], servicesHubPath(lang)],
           [copy.serviceName, servicePath(lang, id)],
         ].map(([name, path], index) => ({
           "@type": "ListItem",

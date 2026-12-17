@@ -5,7 +5,7 @@ import { commercialPath } from "@/data/commercial-paths";
 import { heroSizes, srcSet } from "@/data/commercial-seo";
 import { articlePath, categories, type ArticleCardView } from "@/data/journal";
 import { photoCreditLabel } from "@/data/photo-credits";
-import { serviceIds, serviceNav, servicePath, type ServiceId } from "@/data/service-paths";
+import { serviceIds, serviceNav, servicePath, servicesHubPath, servicesLabel, type ServiceId } from "@/data/service-paths";
 import { serviceUi, services } from "@/data/services";
 import { contactCopy, type Lang } from "@/data/site";
 
@@ -70,6 +70,12 @@ export function ServiceLanding({ lang, id, articles }: { lang: Lang; id: Service
               <li>
                 <a href={homeOf[lang]} className="hover:text-ink">
                   {ui.home}
+                </a>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li>
+                <a href={servicesHubPath(lang)} className="hover:text-ink">
+                  {servicesLabel[lang]}
                 </a>
               </li>
               <li aria-hidden="true">/</li>
@@ -275,6 +281,9 @@ export function ServiceLanding({ lang, id, articles }: { lang: Lang; id: Service
                 {serviceNav[key][lang]}
               </a>
             ))}
+            <a href={servicesHubPath(lang)} className="inline-flex min-h-11 items-center rounded-full border border-ink bg-paper px-4 text-sm font-semibold">
+              {servicesLabel[lang]}
+            </a>
             <a href={commercialPath(lang)} className="inline-flex min-h-11 items-center rounded-full border border-line bg-cream px-4 text-sm font-semibold">
               {ui.commercial}
             </a>
