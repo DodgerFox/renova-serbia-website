@@ -32,18 +32,6 @@ export function ServiceLanding({ lang, id, articles }: { lang: Lang; id: Service
             <span className="grid size-8 place-items-center rounded-full bg-ink font-display text-sm font-bold text-cream">N</span>
             <span className="font-display text-lg font-bold tracking-tight">NOVA</span>
           </a>
-          <nav className="hidden items-center gap-5 text-sm text-muted lg:flex" aria-label={ui.otherTitle}>
-            {serviceIds.map((key) => (
-              <a
-                key={key}
-                href={servicePath(lang, key)}
-                aria-current={key === id ? "page" : undefined}
-                className={key === id ? "font-semibold text-ink" : "transition-colors hover:text-ink"}
-              >
-                {serviceNav[key][lang]}
-              </a>
-            ))}
-          </nav>
           <div className="flex items-center gap-1.5 min-[360px]:gap-2">
             <div
               className="flex h-11 shrink-0 items-center rounded-full border border-line p-0.5 text-xs font-bold min-[360px]:p-1"

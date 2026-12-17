@@ -194,7 +194,17 @@ export function JournalArticle({ lang, article, related }: { lang: Lang; article
 }
 
 // The service landing that matches the article: bathroom guides -> Belgrade bathroom page, Novi Sad guides -> Novi Sad page.
+const tradeGuides: [ServiceId, readonly string[]][] = [
+  ["tiling-belgrade", ["plitk", "zatirk"]],
+  ["painting-belgrade", ["pokrask", "shpaklevk", "gletovan"]],
+  ["electrical-belgrade", ["elektrik", "rozetk", "osveshchen"]],
+  ["kitchen-belgrade", ["kuhn"]],
+  ["cosmetic-belgrade", ["kosmetichesk"]],
+];
+
 function serviceFor(slug: string, category: CategoryId): ServiceId | null {
+  // Trade guides first: a tiling guide in the bath category should still point to the tiling page.
+  for (const [id, parts] of tradeGuides) if (parts.some((part) => slug.includes(part))) return id;
   if (category === "bath") return "bathroom-belgrade";
   if (slug.includes("novi-sad")) return "apartment-novi-sad";
   return null;

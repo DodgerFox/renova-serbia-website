@@ -17,9 +17,42 @@ const keywords: Record<ServiceId, Record<Lang, string>> = {
     en: "apartment renovation Novi Sad, flat renovation Novi Sad, turnkey renovation Serbia, NOVA",
     sr: "renoviranje stana Novi Sad, adaptacija stana Novi Sad, renoviranje ključ u ruke, NOVA",
   },
+  "tiling-belgrade": {
+    ru: "укладка плитки в Белграде, плиточник Белград, цена укладки плитки за м², NOVA",
+    en: "tiling Belgrade, tiler Belgrade, tile installation price per m2, NOVA",
+    sr: "postavljanje pločica Beograd, keramičar Beograd, keramičar cena po m2, NOVA",
+  },
+  "painting-belgrade": {
+    ru: "покраска стен в Белграде, шпаклёвка стен Белград, малярные работы Белград, NOVA",
+    en: "painting and plastering Belgrade, wall painting Belgrade, painter Belgrade, NOVA",
+    sr: "gletovanje i krečenje Beograd, molerski radovi Beograd, krečenje stana cena, NOVA",
+  },
+  "electrical-belgrade": {
+    ru: "электрика в квартире Белград, замена проводки Белград, электрик Белград, NOVA",
+    en: "electrical rewiring Belgrade, electrician Belgrade, flat rewiring Serbia, NOVA",
+    sr: "elektroinstalacije stan Beograd, električar Beograd, zamena električnih instalacija, NOVA",
+  },
+  "kitchen-belgrade": {
+    ru: "ремонт кухни в Белграде, цена ремонта кухни, NOVA",
+    en: "kitchen renovation Belgrade, kitchen remodel Belgrade, NOVA",
+    sr: "renoviranje kuhinje Beograd, renoviranje kuhinje cena, NOVA",
+  },
+  "cosmetic-belgrade": {
+    ru: "косметический ремонт квартиры в Белграде, косметический ремонт цена, NOVA",
+    en: "cosmetic renovation Belgrade, flat refresh Belgrade, NOVA",
+    sr: "kozmetičko renoviranje stana Beograd, osvežavanje stana Beograd, NOVA",
+  },
 };
 
-const cityOf: Record<ServiceId, string> = { "bathroom-belgrade": "Belgrade", "apartment-novi-sad": "Novi Sad" };
+const cityOf: Record<ServiceId, string> = {
+  "bathroom-belgrade": "Belgrade",
+  "apartment-novi-sad": "Novi Sad",
+  "tiling-belgrade": "Belgrade",
+  "painting-belgrade": "Belgrade",
+  "electrical-belgrade": "Belgrade",
+  "kitchen-belgrade": "Belgrade",
+  "cosmetic-belgrade": "Belgrade",
+};
 
 export function serviceHead(lang: Lang, origin: string, id: ServiceId) {
   const copy = services[id][lang];
