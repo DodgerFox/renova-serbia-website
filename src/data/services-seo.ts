@@ -1,0 +1,115 @@
+import { EMAIL, PHONE_DISPLAY, TELEGRAM_URL, type Lang } from "@/data/site";
+import { serviceUi, services } from "@/data/services";
+import { servicePath, type ServiceId } from "@/data/service-paths";
+
+const langs = ["ru", "en", "sr"] as const;
+const homeOf: Record<Lang, string> = { ru: "/", en: "/en", sr: "/sr" };
+const localeOf: Record<Lang, string> = { ru: "ru_RU", en: "en_GB", sr: "sr_RS" };
+
+const keywords: Record<ServiceId, Record<Lang, string>> = {
+  "bathroom-belgrade": {
+    ru: "ремонт ванной в Белграде, ремонт ванной под ключ, ремонт санузла Белград, цена ремонта ванной, NOVA",
+    en: "bathroom renovation Belgrade, bathroom remodel Belgrade, bathroom renovation cost Serbia, NOVA",
+    sr: "renoviranje kupatila Beograd, adaptacija kupatila, cena renoviranja kupatila, NOVA",
+  },
+  "apartment-novi-sad": {
+    ru: "ремонт квартиры в Нови-Саде, ремонт квартиры под ключ Нови-Сад, цена ремонта квартиры, NOVA",
+    en: "apartment renovation Novi Sad, flat renovation Novi Sad, turnkey renovation Serbia, NOVA",
+    sr: "renoviranje stana Novi Sad, adaptacija stana Novi Sad, renoviranje ključ u ruke, NOVA",
+  },
+};
+
+const cityOf: Record<ServiceId, string> = { "bathroom-belgrade": "Belgrade", "apartment-novi-sad": "Novi Sad" };
+
+export function serviceHead(lang: Lang, origin: string, id: ServiceId) {
+  const copy = services[id][lang];
+  const abs = (path: string) => (origin ? `${origin}${path}` : path);
+  const url = abs(servicePath(lang, id));
+  const image = abs("/og-nova.jpg");
+  const title = `${copy.meta} | NOVA`;
+  return {
+    meta: [
+      { title },
+      { name: "description", content: copy.description },
+      { name: "keywords", content: keywords[id][lang] },
+      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
+      { name: "author", content: "NOVA" },
+      { name: "geo.region", content: "RS" },
+      { name: "geo.placename", content: cityOf[id] },
+      { property: "og:type", content: "website" },
+      { property: "og:title", content: title },
+      { property: "og:description", content: copy.description },
+      { property: "og:url", content: url },
+      { property: "og:image", content: image },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:locale", content: localeOf[lang] },
+      { property: "og:site_name", content: "NOVA" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: copy.description },
+      { name: "twitter:image", content: image },
+    ],
+    links: [
+      { rel: "canonical", href: url },
+      ...langs.map((code) => ({ rel: "alternate", hrefLang: code, href: abs(servicePath(code, id)) })),
+      { rel: "alternate", hrefLang: "x-default", href: abs(servicePath("ru", id)) },
+    ],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(jsonLd(lang, id, abs, url)) }],
+  };
+}
+
+function jsonLd(lang: Lang, id: ServiceId, abs: (path: string) => string, url: string) {
+  const copy = services[id][lang];
+  const ui = serviceUi[lang];
+  const city = { "@type": "City", name: cityOf[id] };
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": `${url}#service`,
+        name: copy.serviceName,
+        serviceType: copy.serviceType,
+        description: copy.description,
+        url,
+        inLanguage: lang,
+        areaServed: city,
+        provider: {
+          "@type": "HomeAndConstructionBusiness",
+          name: "NOVA",
+          url: abs(homeOf[lang]),
+          image: abs("/og-nova.jpg"),
+          telephone: PHONE_DISPLAY,
+          email: EMAIL,
+          sameAs: [TELEGRAM_URL],
+          address: { "@type": "PostalAddress", addressCountry: "RS" },
+          areaServed: [
+            { "@type": "City", name: "Belgrade" },
+            { "@type": "City", name: "Novi Sad" },
+          ],
+        },
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: copy.faq.map(([q, a]) => ({
+          "@type": "Question",
+          name: q,
+          acceptedAnswer: { "@type": "Answer", text: a },
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          [ui.home, homeOf[lang]],
+          [copy.serviceName, servicePath(lang, id)],
+        ].map(([name, path], index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name,
+          item: abs(path),
+        })),
+      },
+    ],
+  };
+}

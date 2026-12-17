@@ -54,19 +54,40 @@ export const getJournalCategory = createServerFn({ method: "GET" })
     };
   });
 
-/** One article plus the others in its category; `article: null` when the slug is unknown. */
+// Slug words that say nothing about the topic (most slugs contain them).
+const slugStop = new Set(["remont", "remonta", "kvartiry", "kvartire", "kvartiru", "kvartira", "dlya", "chto", "beograd", "belgrade", "serbii"]);
+
+function slugWords(slug: string) {
+  return new Set(slug.split("-").filter((word) => word.length > 3 && !slugStop.has(word)));
+}
+
+/**
+ * Up to four related articles, deterministic: same category first (+2), then shared slug words,
+ * newest first, slug as the last tie-break. Never the current article.
+ */
+function pickRelated<T extends { slug: string; category: string; updated: string }>(current: T, all: T[], limit = 4) {
+  const own = slugWords(current.slug);
+  return all
+    .filter((item) => item.slug !== current.slug)
+    .map((item) => {
+      let score = item.category === current.category ? 2 : 0;
+      for (const word of slugWords(item.slug)) if (own.has(word)) score += 1;
+      return { item, score };
+    })
+    .sort((a, b) => b.score - a.score || b.item.updated.localeCompare(a.item.updated) || a.item.slug.localeCompare(b.item.slug))
+    .slice(0, limit)
+    .map(({ item }) => item);
+}
+
+/** One article plus up to four related ones; `article: null` when the slug is unknown. */
 export const getJournalArticle = createServerFn({ method: "GET" })
   .validator(readArticleInput)
   .handler(async ({ data }) => {
-    const { articlesIn, articleCardView, articleView, getArticle } = await import("@/data/articles");
+    const { articles, articleCardView, articleView, getArticle } = await import("@/data/articles");
     const article = getArticle(data.slug);
     return {
       origin: origin(),
       article: article ? articleView(article, data.lang) : null,
-      related: article
-        ? articlesIn(article.category)
-            .filter((item) => item.slug !== article.slug)
-            .map((item) => articleCardView(item, data.lang))
-        : [],
+      related: article ? pickRelated(article, articles).map((item) => articleCardView(item, data.lang)) : [],
     };
   });

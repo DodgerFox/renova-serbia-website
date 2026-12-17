@@ -25,6 +25,7 @@ import { Route as ClientsLightRouteImport } from './routes/clients.light'
 import { Route as CommercialIndexRouteImport } from './routes/commercial.index'
 import { Route as CommercialKindRouteImport } from './routes/commercial.$kind'
 import { Route as EnIndexRouteImport } from './routes/en.index'
+import { Route as ServicesIdRouteImport } from './routes/services.$id'
 import { Route as SrIndexRouteImport } from './routes/sr.index'
 import { Route as AdminProjectsIdRouteImport } from './routes/admin.projects.$id'
 import { Route as ApiAdminLoginRouteImport } from './routes/api.admin.login'
@@ -38,6 +39,7 @@ import { Route as EnClientsEstimateRouteImport } from './routes/en.clients.estim
 import { Route as EnClientsLightRouteImport } from './routes/en.clients.light'
 import { Route as EnCommercialIndexRouteImport } from './routes/en.commercial.index'
 import { Route as EnCommercialKindRouteImport } from './routes/en.commercial.$kind'
+import { Route as EnServicesIdRouteImport } from './routes/en.services.$id'
 import { Route as SrArticlesIndexRouteImport } from './routes/sr.articles.index'
 import { Route as SrArticlesSlugRouteImport } from './routes/sr.articles.$slug'
 import { Route as SrClientsIndexRouteImport } from './routes/sr.clients.index'
@@ -45,6 +47,7 @@ import { Route as SrClientsEstimateRouteImport } from './routes/sr.clients.estim
 import { Route as SrClientsLightRouteImport } from './routes/sr.clients.light'
 import { Route as SrCommercialIndexRouteImport } from './routes/sr.commercial.index'
 import { Route as SrCommercialKindRouteImport } from './routes/sr.commercial.$kind'
+import { Route as SrServicesIdRouteImport } from './routes/sr.services.$id'
 import { Route as EnArticlesCategoryIdRouteImport } from './routes/en.articles.category.$id'
 import { Route as SrArticlesCategoryIdRouteImport } from './routes/sr.articles.category.$id'
 
@@ -128,6 +131,11 @@ const EnIndexRoute = EnIndexRouteImport.update({
   path: '/',
   getParentRoute: () => EnRoute,
 } as any)
+const ServicesIdRoute = ServicesIdRouteImport.update({
+  id: '/services/$id',
+  path: '/services/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SrIndexRoute = SrIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -193,6 +201,11 @@ const EnCommercialKindRoute = EnCommercialKindRouteImport.update({
   path: '/commercial/$kind',
   getParentRoute: () => EnRoute,
 } as any)
+const EnServicesIdRoute = EnServicesIdRouteImport.update({
+  id: '/services/$id',
+  path: '/services/$id',
+  getParentRoute: () => EnRoute,
+} as any)
 const SrArticlesIndexRoute = SrArticlesIndexRouteImport.update({
   id: '/articles/',
   path: '/articles/',
@@ -228,6 +241,11 @@ const SrCommercialKindRoute = SrCommercialKindRouteImport.update({
   path: '/commercial/$kind',
   getParentRoute: () => SrRoute,
 } as any)
+const SrServicesIdRoute = SrServicesIdRouteImport.update({
+  id: '/services/$id',
+  path: '/services/$id',
+  getParentRoute: () => SrRoute,
+} as any)
 const EnArticlesCategoryIdRoute = EnArticlesCategoryIdRouteImport.update({
   id: '/articles/category/$id',
   path: '/articles/category/$id',
@@ -252,6 +270,7 @@ export interface FileRoutesByFullPath {
   '/clients/estimate': typeof ClientsEstimateRoute
   '/clients/light': typeof ClientsLightRoute
   '/commercial/$kind': typeof CommercialKindRoute
+  '/services/$id': typeof ServicesIdRoute
   '/articles/': typeof ArticlesIndexRoute
   '/clients/': typeof ClientsIndexRoute
   '/commercial/': typeof CommercialIndexRoute
@@ -266,10 +285,12 @@ export interface FileRoutesByFullPath {
   '/en/clients/estimate': typeof EnClientsEstimateRoute
   '/en/clients/light': typeof EnClientsLightRoute
   '/en/commercial/$kind': typeof EnCommercialKindRoute
+  '/en/services/$id': typeof EnServicesIdRoute
   '/sr/articles/$slug': typeof SrArticlesSlugRoute
   '/sr/clients/estimate': typeof SrClientsEstimateRoute
   '/sr/clients/light': typeof SrClientsLightRoute
   '/sr/commercial/$kind': typeof SrCommercialKindRoute
+  '/sr/services/$id': typeof SrServicesIdRoute
   '/en/articles/': typeof EnArticlesIndexRoute
   '/en/clients/': typeof EnClientsIndexRoute
   '/en/commercial/': typeof EnCommercialIndexRoute
@@ -290,6 +311,7 @@ export interface FileRoutesByTo {
   '/clients/estimate': typeof ClientsEstimateRoute
   '/clients/light': typeof ClientsLightRoute
   '/commercial/$kind': typeof CommercialKindRoute
+  '/services/$id': typeof ServicesIdRoute
   '/articles': typeof ArticlesIndexRoute
   '/clients': typeof ClientsIndexRoute
   '/commercial': typeof CommercialIndexRoute
@@ -304,10 +326,12 @@ export interface FileRoutesByTo {
   '/en/clients/estimate': typeof EnClientsEstimateRoute
   '/en/clients/light': typeof EnClientsLightRoute
   '/en/commercial/$kind': typeof EnCommercialKindRoute
+  '/en/services/$id': typeof EnServicesIdRoute
   '/sr/articles/$slug': typeof SrArticlesSlugRoute
   '/sr/clients/estimate': typeof SrClientsEstimateRoute
   '/sr/clients/light': typeof SrClientsLightRoute
   '/sr/commercial/$kind': typeof SrCommercialKindRoute
+  '/sr/services/$id': typeof SrServicesIdRoute
   '/en/articles': typeof EnArticlesIndexRoute
   '/en/clients': typeof EnClientsIndexRoute
   '/en/commercial': typeof EnCommercialIndexRoute
@@ -331,6 +355,7 @@ export interface FileRoutesById {
   '/clients/estimate': typeof ClientsEstimateRoute
   '/clients/light': typeof ClientsLightRoute
   '/commercial/$kind': typeof CommercialKindRoute
+  '/services/$id': typeof ServicesIdRoute
   '/articles/': typeof ArticlesIndexRoute
   '/clients/': typeof ClientsIndexRoute
   '/commercial/': typeof CommercialIndexRoute
@@ -345,10 +370,12 @@ export interface FileRoutesById {
   '/en/clients/estimate': typeof EnClientsEstimateRoute
   '/en/clients/light': typeof EnClientsLightRoute
   '/en/commercial/$kind': typeof EnCommercialKindRoute
+  '/en/services/$id': typeof EnServicesIdRoute
   '/sr/articles/$slug': typeof SrArticlesSlugRoute
   '/sr/clients/estimate': typeof SrClientsEstimateRoute
   '/sr/clients/light': typeof SrClientsLightRoute
   '/sr/commercial/$kind': typeof SrCommercialKindRoute
+  '/sr/services/$id': typeof SrServicesIdRoute
   '/en/articles/': typeof EnArticlesIndexRoute
   '/en/clients/': typeof EnClientsIndexRoute
   '/en/commercial/': typeof EnCommercialIndexRoute
@@ -373,6 +400,7 @@ export interface FileRouteTypes {
     | '/clients/estimate'
     | '/clients/light'
     | '/commercial/$kind'
+    | '/services/$id'
     | '/articles/'
     | '/clients/'
     | '/commercial/'
@@ -387,10 +415,12 @@ export interface FileRouteTypes {
     | '/en/clients/estimate'
     | '/en/clients/light'
     | '/en/commercial/$kind'
+    | '/en/services/$id'
     | '/sr/articles/$slug'
     | '/sr/clients/estimate'
     | '/sr/clients/light'
     | '/sr/commercial/$kind'
+    | '/sr/services/$id'
     | '/en/articles/'
     | '/en/clients/'
     | '/en/commercial/'
@@ -411,6 +441,7 @@ export interface FileRouteTypes {
     | '/clients/estimate'
     | '/clients/light'
     | '/commercial/$kind'
+    | '/services/$id'
     | '/articles'
     | '/clients'
     | '/commercial'
@@ -425,10 +456,12 @@ export interface FileRouteTypes {
     | '/en/clients/estimate'
     | '/en/clients/light'
     | '/en/commercial/$kind'
+    | '/en/services/$id'
     | '/sr/articles/$slug'
     | '/sr/clients/estimate'
     | '/sr/clients/light'
     | '/sr/commercial/$kind'
+    | '/sr/services/$id'
     | '/en/articles'
     | '/en/clients'
     | '/en/commercial'
@@ -451,6 +484,7 @@ export interface FileRouteTypes {
     | '/clients/estimate'
     | '/clients/light'
     | '/commercial/$kind'
+    | '/services/$id'
     | '/articles/'
     | '/clients/'
     | '/commercial/'
@@ -465,10 +499,12 @@ export interface FileRouteTypes {
     | '/en/clients/estimate'
     | '/en/clients/light'
     | '/en/commercial/$kind'
+    | '/en/services/$id'
     | '/sr/articles/$slug'
     | '/sr/clients/estimate'
     | '/sr/clients/light'
     | '/sr/commercial/$kind'
+    | '/sr/services/$id'
     | '/en/articles/'
     | '/en/clients/'
     | '/en/commercial/'
@@ -490,6 +526,7 @@ export interface RootRouteChildren {
   ClientsEstimateRoute: typeof ClientsEstimateRoute
   ClientsLightRoute: typeof ClientsLightRoute
   CommercialKindRoute: typeof CommercialKindRoute
+  ServicesIdRoute: typeof ServicesIdRoute
   ArticlesIndexRoute: typeof ArticlesIndexRoute
   ClientsIndexRoute: typeof ClientsIndexRoute
   CommercialIndexRoute: typeof CommercialIndexRoute
@@ -613,6 +650,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnIndexRouteImport
       parentRoute: typeof EnRoute
     }
+    '/services/$id': {
+      id: '/services/$id'
+      path: '/services/$id'
+      fullPath: '/services/$id'
+      preLoaderRoute: typeof ServicesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sr/': {
       id: '/sr/'
       path: '/'
@@ -704,6 +748,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnCommercialKindRouteImport
       parentRoute: typeof EnRoute
     }
+    '/en/services/$id': {
+      id: '/en/services/$id'
+      path: '/services/$id'
+      fullPath: '/en/services/$id'
+      preLoaderRoute: typeof EnServicesIdRouteImport
+      parentRoute: typeof EnRoute
+    }
     '/sr/articles/': {
       id: '/sr/articles/'
       path: '/articles'
@@ -753,6 +804,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SrCommercialKindRouteImport
       parentRoute: typeof SrRoute
     }
+    '/sr/services/$id': {
+      id: '/sr/services/$id'
+      path: '/services/$id'
+      fullPath: '/sr/services/$id'
+      preLoaderRoute: typeof SrServicesIdRouteImport
+      parentRoute: typeof SrRoute
+    }
     '/en/articles/category/$id': {
       id: '/en/articles/category/$id'
       path: '/articles/category/$id'
@@ -800,6 +858,7 @@ interface EnRouteChildren {
   EnClientsEstimateRoute: typeof EnClientsEstimateRoute
   EnClientsLightRoute: typeof EnClientsLightRoute
   EnCommercialKindRoute: typeof EnCommercialKindRoute
+  EnServicesIdRoute: typeof EnServicesIdRoute
   EnArticlesIndexRoute: typeof EnArticlesIndexRoute
   EnClientsIndexRoute: typeof EnClientsIndexRoute
   EnCommercialIndexRoute: typeof EnCommercialIndexRoute
@@ -812,6 +871,7 @@ const EnRouteChildren: EnRouteChildren = {
   EnClientsEstimateRoute: EnClientsEstimateRoute,
   EnClientsLightRoute: EnClientsLightRoute,
   EnCommercialKindRoute: EnCommercialKindRoute,
+  EnServicesIdRoute: EnServicesIdRoute,
   EnArticlesIndexRoute: EnArticlesIndexRoute,
   EnClientsIndexRoute: EnClientsIndexRoute,
   EnCommercialIndexRoute: EnCommercialIndexRoute,
@@ -826,6 +886,7 @@ interface SrRouteChildren {
   SrClientsEstimateRoute: typeof SrClientsEstimateRoute
   SrClientsLightRoute: typeof SrClientsLightRoute
   SrCommercialKindRoute: typeof SrCommercialKindRoute
+  SrServicesIdRoute: typeof SrServicesIdRoute
   SrArticlesIndexRoute: typeof SrArticlesIndexRoute
   SrClientsIndexRoute: typeof SrClientsIndexRoute
   SrCommercialIndexRoute: typeof SrCommercialIndexRoute
@@ -838,6 +899,7 @@ const SrRouteChildren: SrRouteChildren = {
   SrClientsEstimateRoute: SrClientsEstimateRoute,
   SrClientsLightRoute: SrClientsLightRoute,
   SrCommercialKindRoute: SrCommercialKindRoute,
+  SrServicesIdRoute: SrServicesIdRoute,
   SrArticlesIndexRoute: SrArticlesIndexRoute,
   SrClientsIndexRoute: SrClientsIndexRoute,
   SrCommercialIndexRoute: SrCommercialIndexRoute,
@@ -857,6 +919,7 @@ const rootRouteChildren: RootRouteChildren = {
   ClientsEstimateRoute: ClientsEstimateRoute,
   ClientsLightRoute: ClientsLightRoute,
   CommercialKindRoute: CommercialKindRoute,
+  ServicesIdRoute: ServicesIdRoute,
   ArticlesIndexRoute: ArticlesIndexRoute,
   ClientsIndexRoute: ClientsIndexRoute,
   CommercialIndexRoute: CommercialIndexRoute,
@@ -868,3 +931,12 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { createStart } from '@tanstack/react-start'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+  }
+}

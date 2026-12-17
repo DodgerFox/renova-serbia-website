@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import { ArrowUpRight, Calculator } from "lucide-react";
 import {
   articlesPath,
   articlePath,
@@ -11,6 +12,7 @@ import {
   type ArticleView,
   type CategoryId,
 } from "@/data/journal";
+import { serviceNav, servicePath, type ServiceId } from "@/data/service-paths";
 import type { Lang } from "@/data/site";
 
 const langs: Lang[] = ["ru", "en", "sr"];
@@ -164,6 +166,7 @@ export function JournalArticle({ lang, article, related }: { lang: Lang; article
           );
         })}
       </div>
+      <ArticleCta lang={lang} slug={article.slug} category={article.category} />
       {article.faq?.length ? (
         <div className="mt-10 max-w-2xl divide-y divide-line border-y border-line">
           {article.faq.map((item) => (
@@ -186,12 +189,40 @@ export function JournalArticle({ lang, article, related }: { lang: Lang; article
           </ul>
         </div>
       ) : null}
-      <p className="mt-10">
-        <a href={`${homePath(lang)}#estimate`} className="inline-flex h-12 items-center rounded-full bg-copper px-5 font-semibold text-cream">
-          {lang === "en" ? "Open the quote" : lang === "sr" ? "Otvori predračun" : "Открыть смету"}
-        </a>
-      </p>
     </Shell>
+  );
+}
+
+// The service landing that matches the article: bathroom guides -> Belgrade bathroom page, Novi Sad guides -> Novi Sad page.
+function serviceFor(slug: string, category: CategoryId): ServiceId | null {
+  if (category === "bath") return "bathroom-belgrade";
+  if (slug.includes("novi-sad")) return "apartment-novi-sad";
+  return null;
+}
+
+function ArticleCta({ lang, slug, category }: { lang: Lang; slug: string; category: CategoryId }) {
+  const copy = journalCopy[lang];
+  const service = serviceFor(slug, category);
+  return (
+    <aside className="mt-10 max-w-2xl rounded-card border border-line bg-cream p-5 sm:p-6">
+      <h2 className="font-display text-2xl font-bold break-words">{copy.ctaTitle}</h2>
+      <p className="mt-2 leading-relaxed text-muted">{copy.ctaText}</p>
+      <div className="mt-5 flex flex-wrap gap-3">
+        <a href={`${homePath(lang)}#estimate`} className="inline-flex h-12 items-center gap-2 rounded-full bg-copper px-5 font-semibold text-cream">
+          <Calculator className="size-4" aria-hidden="true" />
+          {copy.ctaCalc}
+        </a>
+        <a href={`${homePath(lang)}#request`} className="inline-flex h-12 items-center rounded-full border border-ink px-5 font-semibold">
+          {copy.ctaRequest}
+        </a>
+      </div>
+      {service ? (
+        <a href={servicePath(lang, service)} className="mt-3 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-copper-text">
+          {serviceNav[service][lang]}
+          <ArrowUpRight className="size-4" aria-hidden="true" />
+        </a>
+      ) : null}
+    </aside>
   );
 }
 

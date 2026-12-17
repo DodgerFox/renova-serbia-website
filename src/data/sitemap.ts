@@ -2,6 +2,7 @@
 import { articlePath, articles, articlesPath, categories, categoryPath } from "@/data/articles";
 import { clientsPath, estimatePath, lightPath } from "@/data/clients-paths";
 import { commercialKinds, commercialPath } from "@/data/commercial-paths";
+import { serviceIds, servicePath } from "@/data/service-paths";
 import type { Lang } from "@/data/site";
 
 const paths: Record<Lang, string> = { ru: "/", en: "/en", sr: "/sr" };
@@ -31,6 +32,9 @@ export function sitemapXml(origin: string) {
   journal((lang) => commercialPath(lang), "0.8");
   for (const kind of commercialKinds) {
     journal((lang) => commercialPath(lang, kind), "0.8");
+  }
+  for (const id of serviceIds) {
+    journal((lang) => servicePath(lang, id), "0.9");
   }
   journal(clientsPath, "0.7");
   journal(lightPath, "0.7");
