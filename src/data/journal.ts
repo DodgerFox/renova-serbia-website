@@ -60,8 +60,14 @@ export const categories: { id: CategoryId; title: L; text: L }[] = [
   },
 ];
 
+/** Localized URL slugs: RU lives in "slug", EN and SR here. Lowercase ASCII [a-z0-9-], unique per language. */
+export type ArticleSlugs = { en: string; sr: string };
+
 export type Article = {
+  /** RU URL slug and the article's permanent key (related articles, service links, CTA matching). */
   slug: string;
+  /** EN and SR URL slugs, e.g. { en: "bathroom-renovation-timeline", sr: "rok-renoviranja-kupatila" }. */
+  slugs: ArticleSlugs;
   category: CategoryId;
   updated: string;
   title: L;
@@ -76,6 +82,7 @@ export type Article = {
 /** One article in one language — what the client gets for an article page. */
 export type ArticleView = {
   slug: string;
+  slugs: ArticleSlugs;
   category: CategoryId;
   updated: string;
   title: string;
@@ -87,9 +94,9 @@ export type ArticleView = {
 };
 
 /** One article in one language — what the client gets for lists and cards. */
-export type ArticleCardView = Pick<ArticleView, "slug" | "category" | "updated" | "title" | "description">;
+export type ArticleCardView = Pick<ArticleView, "slug" | "slugs" | "category" | "updated" | "title" | "description">;
 
-type ArticleHeadData = Pick<ArticleView, "slug" | "category" | "updated" | "title" | "seoTitle" | "description" | "faq">;
+type ArticleHeadData = Pick<ArticleView, "slug" | "slugs" | "category" | "updated" | "title" | "seoTitle" | "description" | "faq">;
 
 export const journalCopy = {
   ru: {
@@ -157,6 +164,16 @@ export function articlePath(lang: Lang, slug: string) {
   return `${articlesPath(lang)}/${slug}`;
 }
 
+/** URL slug of an article in one language (RU = the canonical slug). */
+export function getArticleSlug(article: { slug: string; slugs: ArticleSlugs }, lang: Lang) {
+  return lang === "ru" ? article.slug : article.slugs[lang];
+}
+
+/** Localized path of an article, e.g. /en/articles/bathroom-renovation-timeline. */
+export function getArticlePath(article: { slug: string; slugs: ArticleSlugs }, lang: Lang) {
+  return articlePath(lang, getArticleSlug(article, lang));
+}
+
 export function categoryPath(lang: Lang, id: CategoryId) {
   return `${articlesPath(lang)}/category/${id}`;
 }
@@ -168,7 +185,7 @@ export function getCategory(id: string) {
 export function articleHead(lang: Lang, origin: string, article: ArticleHeadData | undefined) {
   if (!article) return { meta: [] };
   // Search title can differ from the h1 when a page targets a specific query.
-  return pageHead(lang, origin, articlePath(lang, article.slug), article.seoTitle ?? article.title, article.description, articleJson(lang, origin, article), "article");
+  return pageHead(lang, origin, getArticlePath(article, lang), article.seoTitle ?? article.title, article.description, articleJson(lang, origin, article), "article", (code) => getArticlePath(article, code));
 }
 
 export function categoryHead(lang: Lang, origin: string, id: string, seo?: { title: string; description: string } | null) {
@@ -190,7 +207,17 @@ export function articlesIndexHead(lang: Lang, origin: string) {
   ]));
 }
 
-function pageHead(lang: Lang, origin: string, path: string, title: string, description: string, json: unknown, ogType: "article" | "website" = "website") {
+function pageHead(
+  lang: Lang,
+  origin: string,
+  path: string,
+  title: string,
+  description: string,
+  json: unknown,
+  ogType: "article" | "website" = "website",
+  // Path of the same page in each language (articles have their own slug per language); default swaps the /en, /sr prefix.
+  localized: (code: Lang) => string = (code) => pathFor(code, path, lang),
+) {
   const url = origin ? `${origin}${path}` : path;
   const image = origin ? `${origin}/og-nova.jpg` : "/og-nova.jpg";
   const fullTitle = `${title} | NOVA`;
@@ -198,7 +225,7 @@ function pageHead(lang: Lang, origin: string, path: string, title: string, descr
   const alternates = (["ru", "en", "sr"] as const).map((code) => ({
     rel: "alternate" as const,
     hrefLang: code,
-    href: origin ? `${origin}${pathFor(code, path, lang)}` : pathFor(code, path, lang),
+    href: origin ? `${origin}${localized(code)}` : localized(code),
   }));
   return {
     meta: [
@@ -230,7 +257,7 @@ function pageHead(lang: Lang, origin: string, path: string, title: string, descr
     links: [
       { rel: "canonical", href: url },
       ...alternates,
-      { rel: "alternate", hrefLang: "x-default", href: origin ? `${origin}${pathFor("ru", path, lang)}` : pathFor("ru", path, lang) },
+      { rel: "alternate", hrefLang: "x-default", href: origin ? `${origin}${localized("ru")}` : localized("ru") },
     ],
     scripts: [{ type: "application/ld+json", children: JSON.stringify(json) }],
   };
@@ -242,7 +269,7 @@ function pathFor(target: Lang, path: string, from: Lang) {
 }
 
 function articleJson(lang: Lang, origin: string, article: ArticleHeadData) {
-  const path = articlePath(lang, article.slug);
+  const path = getArticlePath(article, lang);
   const url = origin ? `${origin}${path}` : path;
   const graph: object[] = [
     {

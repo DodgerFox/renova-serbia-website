@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Check, ChevronDown, ChevronLeft, ChevronRight, Mail, Menu, MessageCircle, Phone, Ruler, Send, X } from "lucide-react";
-import { articlePath, articlesPath, categories, journalCopy, type ArticleCardView } from "@/data/journal";
+import { articlesPath, getArticlePath, categories, journalCopy, type ArticleCardView } from "@/data/journal";
 import { clientsCopy, clientsPath } from "@/data/clients-paths";
 import { commercialMore, commercialNav, commercialPath } from "@/data/commercial-paths";
 import { allServicesLabel, footerServiceIds, serviceNav, servicePath, servicesHubPath, servicesLabel } from "@/data/service-paths";
@@ -263,7 +263,7 @@ export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView
           <ul className="mt-8 grid gap-4 sm:grid-cols-3">
             {latest.map((item) => (
               <li key={item.slug}>
-                <a href={articlePath(lang, item.slug)} className="block h-full rounded-card border border-line bg-cream p-5">
+                <a href={getArticlePath(item, lang)} className="block h-full rounded-card border border-line bg-cream p-5">
                   <p className="text-sm font-semibold text-copper-text">
                     {categories.find((category) => category.id === item.category)?.title[lang]}
                   </p>

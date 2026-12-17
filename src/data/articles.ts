@@ -1,5 +1,5 @@
 import type { Lang } from "@/data/site";
-import type { Article, Block, CategoryId } from "@/data/journal";
+import { getArticleSlug, type Article, type Block, type CategoryId } from "@/data/journal";
 
 // Article texts. Server-only: import this file from server functions
 // (src/lib/journal-data.ts) or server routes, never from components or route
@@ -13,6 +13,7 @@ const ul = (items: string[]): Block => ({ type: "ul", items });
 export const articles: Article[] = [
   {
     slug: "remont-kvartiry-beograd-2026",
+    slugs: { en: "apartment-renovation-cost-belgrade-2026", sr: "cena-renoviranja-stana-beograd-2026" },
     category: "prices",
     updated: "2026-11-18",
     title: {
@@ -112,6 +113,7 @@ export const articles: Article[] = [
   },
   {
     slug: "cena-za-m2-chto-vhodit",
+    slugs: { en: "renovation-price-per-m2-what-is-included", sr: "cena-po-m2-sta-ulazi" },
     category: "prices",
     updated: "2026-11-18",
     title: {
@@ -185,6 +187,7 @@ export const articles: Article[] = [
   },
   {
     slug: "remont-sanuzla-beograd",
+    slugs: { en: "bathroom-renovation-belgrade", sr: "renoviranje-kupatila-beograd" },
     category: "bath",
     updated: "2026-11-18",
     title: {
@@ -259,6 +262,7 @@ export const articles: Article[] = [
   },
   {
     slug: "elektrika-kvartira-beograd",
+    slugs: { en: "apartment-electrical-wiring-belgrade", sr: "elektroinstalacije-u-stanu-beograd" },
     category: "engineering",
     updated: "2026-11-18",
     title: {
@@ -330,6 +334,7 @@ export const articles: Article[] = [
   },
   {
     slug: "priemka-remonta",
+    slugs: { en: "accepting-renovation-work-stage-payment", sr: "prijem-radova-renoviranja" },
     category: "handover",
     updated: "2026-11-18",
     title: {
@@ -401,6 +406,7 @@ export const articles: Article[] = [
   },
   {
     slug: "kvartira-pod-chistovuyu",
+    slugs: { en: "new-build-flat-before-finishes", sr: "stan-u-novogradnji-pre-zavrsnih-radova" },
     category: "prep",
     updated: "2026-11-18",
     title: {
@@ -478,6 +484,7 @@ export const articles: Article[] = [
   },
   {
     slug: "kak-vybrat-brigadu-beograd",
+    slugs: { en: "how-to-choose-renovation-crew-belgrade", sr: "kako-izabrati-majstore-za-renoviranje-beograd" },
     category: "handover",
     updated: "2026-11-23",
     title: {
@@ -621,6 +628,7 @@ export const articles: Article[] = [
   },
   {
     slug: "sroki-remonta-kvartiry-beograd",
+    slugs: { en: "apartment-renovation-timeline-belgrade", sr: "koliko-traje-renoviranje-stana-beograd" },
     category: "prep",
     updated: "2026-11-23",
     title: {
@@ -776,6 +784,7 @@ export const articles: Article[] = [
   },
   {
     slug: "remont-starogo-fonda-beograd",
+    slugs: { en: "renovating-old-apartment-belgrade", sr: "renoviranje-stana-stara-gradnja-beograd" },
     category: "prep",
     updated: "2026-11-23",
     title: {
@@ -907,6 +916,7 @@ export const articles: Article[] = [
   },
   {
     slug: "kak-sekonomit-na-remonte-kvartiry",
+    slugs: { en: "how-to-save-on-apartment-renovation", sr: "kako-ustedeti-na-renoviranju-stana" },
     category: "prices",
     updated: "2026-11-24",
     title: {
@@ -1104,6 +1114,7 @@ export const articles: Article[] = [
   },
   {
     slug: "dush-bez-poddona-ili-vanna",
+    slugs: { en: "walk-in-shower-or-bathtub", sr: "tus-u-ravni-poda-ili-kada" },
     category: "bath",
     updated: "2026-11-24",
     title: {
@@ -1307,6 +1318,7 @@ export const articles: Article[] = [
   },
   {
     slug: "otoplenie-i-kondicioner-pri-remonte",
+    slugs: { en: "heating-and-air-conditioning-renovation", sr: "grejanje-i-klima-pri-renoviranju" },
     category: "engineering",
     updated: "2026-11-24",
     title: {
@@ -1510,6 +1522,7 @@ export const articles: Article[] = [
   },
   {
     slug: "remont-kvartiry-udalenno-beograd",
+    slugs: { en: "renovating-flat-belgrade-remotely", sr: "renoviranje-stana-na-daljinu-beograd" },
     category: "handover",
     updated: "2026-11-28",
     title: {
@@ -1716,6 +1729,7 @@ export const articles: Article[] = [
   },
   {
     slug: "kak-vybrat-plitku-dlya-vannoj",
+    slugs: { en: "how-to-choose-bathroom-tiles", sr: "kako-izabrati-plocice-za-kupatilo" },
     category: "bath",
     updated: "2026-11-28",
     title: {
@@ -1913,6 +1927,7 @@ export const articles: Article[] = [
   },
   {
     slug: "plesen-v-kvartire-pri-remonte",
+    slugs: { en: "mould-in-flat-renovation-fix", sr: "budj-u-stanu-renoviranje" },
     category: "engineering",
     updated: "2026-11-28",
     title: {
@@ -2135,6 +2150,7 @@ export const articles: Article[] = [
   },
   {
     slug: "remont-kuhni-beograd",
+    slugs: { en: "kitchen-renovation-belgrade", sr: "renoviranje-kuhinje-beograd" },
     category: "prices",
     updated: "2026-11-29",
     title: {
@@ -2395,6 +2411,7 @@ export const articles: Article[] = [
   },
   {
     slug: "shpaklevka-sten-pod-pokrasku",
+    slugs: { en: "preparing-walls-for-paint-skim-coat", sr: "priprema-zidova-za-krecenje-glet" },
     category: "prep",
     updated: "2026-11-29",
     title: {
@@ -2652,6 +2669,7 @@ export const articles: Article[] = [
   },
   {
     slug: "kakoj-pol-vybrat-v-kvartiru",
+    slugs: { en: "best-flooring-for-apartment", sr: "koji-pod-izabrati-za-stan" },
     category: "prep",
     updated: "2026-11-29",
     title: {
@@ -2927,6 +2945,7 @@ export const articles: Article[] = [
   },
   {
     slug: "zamena-trub-v-kvartire",
+    slugs: { en: "replacing-pipes-in-apartment", sr: "zamena-cevi-u-stanu" },
     category: "engineering",
     updated: "2026-11-30",
     title: {
@@ -3166,6 +3185,7 @@ export const articles: Article[] = [
   },
   {
     slug: "installyaciya-dlya-unitaza",
+    slugs: { en: "concealed-toilet-frame-installation", sr: "ugradni-vodokotlic-montaza" },
     category: "bath",
     updated: "2026-11-30",
     title: {
@@ -3382,6 +3402,7 @@ export const articles: Article[] = [
   },
   {
     slug: "garantiya-na-remont-kvartiry",
+    slugs: { en: "renovation-warranty-defects", sr: "garancija-na-renoviranje-stana" },
     category: "handover",
     updated: "2026-11-30",
     title: {
@@ -3657,6 +3678,7 @@ export const articles: Article[] = [
   },
   {
     slug: "remont-kvartiry-pod-arendu",
+    slugs: { en: "renovating-flat-to-rent-belgrade", sr: "renoviranje-stana-za-izdavanje-beograd" },
     category: "prices",
     updated: "2026-12-01",
     title: {
@@ -3878,6 +3900,7 @@ export const articles: Article[] = [
   },
   {
     slug: "shumoizolyaciya-kvartiry",
+    slugs: { en: "apartment-soundproofing-renovation", sr: "zvucna-izolacija-stana" },
     category: "engineering",
     updated: "2026-12-01",
     title: {
@@ -4118,6 +4141,7 @@ export const articles: Article[] = [
   },
   {
     slug: "potolok-v-kvartire",
+    slugs: { en: "apartment-ceiling-options-drywall-stretch", sr: "plafon-u-stanu-gips-ili-rastegljivi" },
     category: "prep",
     updated: "2026-12-01",
     title: {
@@ -4335,6 +4359,7 @@ export const articles: Article[] = [
   },
   {
     slug: "kosmeticheskij-remont-kvartiry",
+    slugs: { en: "cosmetic-apartment-renovation-belgrade", sr: "kozmeticko-renoviranje-stana-beograd" },
     category: "prices",
     updated: "2026-12-02",
     title: {
@@ -4544,6 +4569,7 @@ export const articles: Article[] = [
   },
   {
     slug: "malenkaya-vannaya-komnata",
+    slugs: { en: "small-bathroom-renovation-ideas", sr: "malo-kupatilo-renoviranje" },
     category: "bath",
     updated: "2026-12-02",
     title: {
@@ -4759,6 +4785,7 @@ export const articles: Article[] = [
   },
   {
     slug: "dopolnitelnye-raboty-pri-remonte",
+    slugs: { en: "extra-work-during-renovation-budget", sr: "dodatni-radovi-pri-renoviranju" },
     category: "handover",
     updated: "2026-12-02",
     title: {
@@ -4964,6 +4991,7 @@ export const articles: Article[] = [
   },
   {
     slug: "priemka-kvartiry-v-novostrojke",
+    slugs: { en: "new-build-flat-handover-checklist", sr: "prijem-stana-u-novogradnji" },
     category: "handover",
     updated: "2026-12-03",
     title: {
@@ -5206,6 +5234,7 @@ export const articles: Article[] = [
   },
   {
     slug: "bojler-v-kvartire",
+    slugs: { en: "water-heater-in-apartment", sr: "bojler-u-stanu" },
     category: "engineering",
     updated: "2026-12-03",
     title: {
@@ -5451,6 +5480,7 @@ export const articles: Article[] = [
   },
   {
     slug: "zamena-okon-v-kvartire",
+    slugs: { en: "replacing-windows-during-renovation", sr: "zamena-stolarije-u-stanu" },
     category: "prep",
     updated: "2026-12-03",
     title: {
@@ -5678,6 +5708,7 @@ export const articles: Article[] = [
   },
   {
     slug: "remont-garsonjery-beograd",
+    slugs: { en: "studio-flat-renovation-belgrade", sr: "renoviranje-garsonjere-beograd" },
     category: "prices",
     updated: "2026-12-04",
     title: {
@@ -5851,6 +5882,7 @@ export const articles: Article[] = [
   },
   {
     slug: "smesitel-dlya-vannoj-i-dusha",
+    slugs: { en: "bathroom-shower-mixer-taps", sr: "slavina-za-kupatilo-i-tus" },
     category: "bath",
     updated: "2026-12-04",
     title: {
@@ -6038,6 +6070,7 @@ export const articles: Article[] = [
   },
   {
     slug: "mezhkomnatnye-dveri-pri-remonte",
+    slugs: { en: "interior-doors-renovation", sr: "sobna-vrata-pri-renoviranju" },
     category: "prep",
     updated: "2026-12-04",
     title: {
@@ -6229,6 +6262,7 @@ export const articles: Article[] = [
   },
   {
     slug: "osveshchenie-v-kvartire-pri-remonte",
+    slugs: { en: "how-to-remodel-lighting-flat", sr: "rasveta-u-stanu-pri-renoviranju" },
     category: "engineering",
     updated: "2026-12-05",
     title: {
@@ -6475,6 +6509,7 @@ export const articles: Article[] = [
   },
   {
     slug: "kakuyu-vannu-vybrat",
+    slugs: { en: "which-bathtub-to-choose", sr: "koju-kadu-izabrati" },
     category: "bath",
     updated: "2026-12-05",
     title: {
@@ -6693,6 +6728,7 @@ export const articles: Article[] = [
   },
   {
     slug: "uborka-posle-remonta",
+    slugs: { en: "post-renovation-cleaning", sr: "ciscenje-posle-renoviranja" },
     category: "handover",
     updated: "2026-12-05",
     title: {
@@ -6920,6 +6956,7 @@ export const articles: Article[] = [
   },
   {
     slug: "remont-kvartiry-novi-sad",
+    slugs: { en: "apartment-renovation-novi-sad", sr: "renoviranje-stana-novi-sad" },
     category: "prices",
     updated: "2026-12-06",
     title: {
@@ -7150,6 +7187,7 @@ export const articles: Article[] = [
   },
   {
     slug: "dizajn-proekt-dlya-remonta",
+    slugs: { en: "interior-design-project-for-renovation", sr: "dizajn-projekat-za-renoviranje-stana" },
     category: "prep",
     updated: "2026-12-06",
     title: {
@@ -7392,6 +7430,7 @@ export const articles: Article[] = [
   },
   {
     slug: "rozetki-v-kvartire",
+    slugs: { en: "how-many-sockets-apartment", sr: "koliko-uticnica-u-stanu" },
     category: "engineering",
     updated: "2026-12-06",
     title: {
@@ -7646,6 +7685,7 @@ export const articles: Article[] = [
   },
   {
     slug: "remont-kvartiry-pered-prodazhej",
+    slugs: { en: "renovating-flat-before-selling-belgrade", sr: "renoviranje-stana-pre-prodaje" },
     category: "prices",
     updated: "2026-12-07",
     title: {
@@ -7873,6 +7913,7 @@ export const articles: Article[] = [
   },
   {
     slug: "mebel-dlya-vannoj-pri-remonte",
+    slugs: { en: "bathroom-vanity-furniture-renovation", sr: "namestaj-za-kupatilo" },
     category: "bath",
     updated: "2026-12-07",
     title: {
@@ -8109,6 +8150,7 @@ export const articles: Article[] = [
   },
   {
     slug: "remont-kvartiry-s-prozhivaniem",
+    slugs: { en: "renovating-while-living-in-flat", sr: "renoviranje-stana-dok-zivite-u-njemu" },
     category: "handover",
     updated: "2026-12-07",
     title: {
@@ -8351,6 +8393,7 @@ export const articles: Article[] = [
   },
   {
     slug: "teplyj-pol-v-kvartire",
+    slugs: { en: "underfloor-heating-apartment", sr: "podno-grejanje-u-stanu" },
     category: "engineering",
     updated: "2026-12-08",
     title: {
@@ -8617,6 +8660,7 @@ export const articles: Article[] = [
   },
   {
     slug: "styazhka-pola-v-kvartire",
+    slugs: { en: "floor-screed-apartment", sr: "kosuljica-u-stanu" },
     category: "prep",
     updated: "2026-12-08",
     title: {
@@ -8883,6 +8927,7 @@ export const articles: Article[] = [
   },
   {
     slug: "zatirka-dlya-plitki",
+    slugs: { en: "bathroom-tile-grout", sr: "fug-masa-za-plocice" },
     category: "bath",
     updated: "2026-12-08",
     title: {
@@ -9170,6 +9215,7 @@ export const articles: Article[] = [
   },
   {
     slug: "materialy-dlya-remonta-kto-pokupaet",
+    slugs: { en: "who-buys-renovation-materials", sr: "ko-kupuje-materijal-za-renoviranje" },
     category: "prices",
     updated: "2026-12-09",
     title: {
@@ -9415,6 +9461,7 @@ export const articles: Article[] = [
   },
   {
     slug: "remont-kvartiry-i-sosedi",
+    slugs: { en: "renovating-flat-neighbours-rules-belgrade", sr: "renoviranje-stana-i-komsije" },
     category: "handover",
     updated: "2026-12-09",
     title: {
@@ -9675,6 +9722,7 @@ export const articles: Article[] = [
   },
   {
     slug: "zashchita-ot-protechek-v-kvartire",
+    slugs: { en: "apartment-water-leak-protection", sr: "zastita-od-curenja-vode-u-stanu" },
     category: "engineering",
     updated: "2026-12-09",
     title: {
@@ -9947,6 +9995,7 @@ export const articles: Article[] = [
   },
   {
     slug: "polotencesushitel-v-vannoj",
+    slugs: { en: "heated-towel-rail-bathroom", sr: "grejac-za-peskire-u-kupatilu" },
     category: "bath",
     updated: "2026-12-10",
     title: {
@@ -10201,6 +10250,7 @@ export const articles: Article[] = [
   },
   {
     slug: "pokraska-sten-v-kvartire",
+    slugs: { en: "painting-apartment-walls", sr: "krecenje-i-farbanje-zidova-u-stanu" },
     category: "prep",
     updated: "2026-12-10",
     title: {
@@ -10476,6 +10526,7 @@ export const articles: Article[] = [
   },
   {
     slug: "tehnadzor-pri-remonte-kvartiry",
+    slugs: { en: "renovation-site-inspection", sr: "strucni-nadzor-pri-renoviranju" },
     category: "handover",
     updated: "2026-12-10",
     title: {
@@ -10754,6 +10805,7 @@ export const articles: Article[] = [
   },
   {
     slug: "pochemu-smety-na-remont-otlichayutsya",
+    slugs: { en: "why-renovation-quotes-differ", sr: "zasto-se-ponude-za-renoviranje-razlikuju" },
     category: "prices",
     updated: "2026-12-11",
     title: {
@@ -10968,6 +11020,7 @@ export const articles: Article[] = [
   },
   {
     slug: "nuzhno-li-razreshenie-na-remont-v-serbii",
+    slugs: { en: "renovation-permit-serbia", sr: "dozvola-za-renoviranje-stana-srbija" },
     category: "prep",
     updated: "2026-12-11",
     title: {
@@ -11227,6 +11280,7 @@ export const articles: Article[] = [
   },
   {
     slug: "dogovor-s-brigadoj-na-remont-v-serbii",
+    slugs: { en: "renovation-contract-serbia", sr: "ugovor-o-izvodjenju-radova-renoviranje" },
     category: "handover",
     updated: "2026-12-11",
     title: {
@@ -11585,6 +11639,7 @@ export const articles: Article[] = [
   },
   {
     slug: "cena-remonta-vannoj-beograd",
+    slugs: { en: "bathroom-renovation-cost-belgrade", sr: "cena-renoviranja-kupatila-beograd" },
     category: "bath",
     updated: "2026-12-12",
     title: {
@@ -11793,6 +11848,7 @@ export const articles: Article[] = [
   },
   {
     slug: "cena-remonta-kvartiry-50-60-m2",
+    slugs: { en: "renovation-cost-50-60-m2-flat", sr: "renoviranje-stana-50-60-m2-cena" },
     category: "prices",
     updated: "2026-12-12",
     title: {
@@ -11998,6 +12054,7 @@ export const articles: Article[] = [
   },
   {
     slug: "snos-sten-nesushchaya-stena-beograd",
+    slugs: { en: "removing-wall-in-flat-belgrade", sr: "rusenje-zida-u-stanu-beograd" },
     category: "prep",
     updated: "2026-12-12",
     title: {
@@ -12248,6 +12305,7 @@ export const articles: Article[] = [
   },
   {
     slug: "skrytye-rashody-remonta-beograd",
+    slugs: { en: "hidden-renovation-costs-belgrade", sr: "skriveni-troskovi-renoviranja-beograd" },
     category: "prices",
     updated: "2026-12-13",
     title: {
@@ -12519,6 +12577,7 @@ export const articles: Article[] = [
   },
   {
     slug: "kupil-kvartiru-s-chego-nachat-remont",
+    slugs: { en: "bought-flat-where-to-start-renovation", sr: "kupili-ste-stan-odakle-poceti-renoviranje" },
     category: "prep",
     updated: "2026-12-13",
     title: {
@@ -12802,6 +12861,7 @@ export const articles: Article[] = [
   },
   {
     slug: "kvartira-bez-upotrebnoj-dozvoly-i-legalizaciya",
+    slugs: { en: "flat-without-usage-permit-renovation", sr: "stan-bez-upotrebne-dozvole-renoviranje" },
     category: "prep",
     updated: "2026-12-13",
     title: {
@@ -13028,6 +13088,7 @@ export const articles: Article[] = [
   },
   {
     slug: "cena-remonta-kvartiry-70-80-m2",
+    slugs: { en: "renovation-cost-70-80-m2-flat", sr: "renoviranje-stana-70-80-m2-cena" },
     category: "prices",
     updated: "2026-12-14",
     title: {
@@ -13242,6 +13303,7 @@ export const articles: Article[] = [
   },
   {
     slug: "klyuch-v-ruki-ili-master-po-master",
+    slugs: { en: "turnkey-or-separate-tradesmen", sr: "kljuc-u-ruke-ili-majstor-po-majstor" },
     category: "prices",
     updated: "2026-12-14",
     title: {
@@ -13456,6 +13518,7 @@ export const articles: Article[] = [
   },
   {
     slug: "remont-kvartiry-inostrancu-v-serbii",
+    slugs: { en: "renovating-flat-serbia-as-foreigner", sr: "renoviranje-stana-za-strance-srbija" },
     category: "handover",
     updated: "2026-12-14",
     title: {
@@ -13688,6 +13751,7 @@ export const articles: Article[] = [
   },
   {
     slug: "stavki-masterov-v-belgrade",
+    slugs: { en: "tradesman-rates-belgrade", sr: "cene-majstora-beograd" },
     category: "prices",
     updated: "2026-12-15",
     title: {
@@ -13899,6 +13963,7 @@ export const articles: Article[] = [
   },
   {
     slug: "kredit-na-remont-kvartiry-v-serbii",
+    slugs: { en: "home-renovation-loan-serbia", sr: "kredit-za-renoviranje-stana" },
     category: "prices",
     updated: "2026-12-15",
     title: {
@@ -14125,6 +14190,7 @@ export const articles: Article[] = [
   },
   {
     slug: "chto-proverit-pri-pokupke-vtorichki-v-belgrade",
+    slugs: { en: "what-to-inspect-before-buying-flat", sr: "sta-proveriti-pre-kupovine-stana" },
     category: "prep",
     updated: "2026-12-15",
     title: {
@@ -14353,6 +14419,7 @@ export const articles: Article[] = [
   },
   {
     slug: "cena-ukladki-plitki-v-belgrade",
+    slugs: { en: "tiling-cost-per-m2-belgrade", sr: "keramicar-cena-po-m2-beograd" },
     category: "prices",
     updated: "2026-12-16",
     title: {
@@ -14546,6 +14613,7 @@ export const articles: Article[] = [
   },
   {
     slug: "cena-pokraski-i-gletovaniya-sten",
+    slugs: { en: "painting-skim-coat-price-per-m2", sr: "krecenje-i-gletovanje-cena-po-m2" },
     category: "prices",
     updated: "2026-12-16",
     title: {
@@ -14760,6 +14828,7 @@ export const articles: Article[] = [
   },
   {
     slug: "cena-gidroizolyacii-vannoj",
+    slugs: { en: "bathroom-waterproofing-cost-per-m2", sr: "hidroizolacija-kupatila-cena" },
     category: "bath",
     updated: "2026-12-16",
     title: {
@@ -14965,6 +15034,7 @@ export const articles: Article[] = [
   },
   {
     slug: "remont-kvartiry-novyj-beograd",
+    slugs: { en: "apartment-renovation-new-belgrade", sr: "adaptacija-stana-novi-beograd" },
     category: "prep",
     updated: "2026-12-17",
     title: {
@@ -15134,6 +15204,7 @@ export const articles: Article[] = [
   },
   {
     slug: "srok-remonta-vannoj",
+    slugs: { en: "bathroom-renovation-timeline", sr: "rok-renoviranja-kupatila" },
     category: "bath",
     updated: "2026-12-17",
     title: {
@@ -15300,6 +15371,7 @@ export const articles: Article[] = [
   },
   {
     slug: "oficialnaya-brigada-i-chek-pdv",
+    slugs: { en: "registered-firm-or-cash-crew-vat", sr: "firma-ili-majstor-bez-racuna-pdv" },
     category: "handover",
     updated: "2026-12-17",
     title: {
@@ -15500,8 +15572,21 @@ const writtenOrder = new Map(articles.map((item, index) => [item.slug, index]));
 articles.sort(
   (a, b) => b.updated.localeCompare(a.updated) || (writtenOrder.get(b.slug) ?? 0) - (writtenOrder.get(a.slug) ?? 0),
 );
+/** Article by its canonical key (the RU slug). */
 export function getArticle(slug: string) {
   return articles.find((item) => item.slug === slug);
+}
+
+/**
+ * Resolves a URL slug for one language. canonical: true when the slug is that language's own slug;
+ * canonical: false when it is another language's slug (or an old shared slug) and the page should
+ * 301 to getArticlePath(article, lang). Undefined when no article has that slug.
+ */
+export function findArticleBySlug(slug: string, lang: Lang): { article: Article; canonical: boolean } | undefined {
+  const own = articles.find((item) => getArticleSlug(item, lang) === slug);
+  if (own) return { article: own, canonical: true };
+  const other = articles.find((item) => item.slug === slug || item.slugs.en === slug || item.slugs.sr === slug);
+  return other ? { article: other, canonical: false } : undefined;
 }
 
 export function articlesIn(id: CategoryId) {
@@ -15511,6 +15596,7 @@ export function articlesIn(id: CategoryId) {
 export function articleView(article: Article, lang: Lang) {
   return {
     slug: article.slug,
+    slugs: article.slugs,
     category: article.category,
     updated: article.updated,
     title: article.title[lang],
@@ -15525,6 +15611,7 @@ export function articleView(article: Article, lang: Lang) {
 export function articleCardView(article: Article, lang: Lang) {
   return {
     slug: article.slug,
+    slugs: article.slugs,
     category: article.category,
     updated: article.updated,
     title: article.title[lang],

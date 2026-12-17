@@ -32,9 +32,43 @@ export const footerServiceIds: readonly ServiceId[] = [
 ];
 export type ServiceId = (typeof serviceIds)[number];
 
-export const servicePath = (lang: Lang, id: ServiceId) => (lang === "ru" ? `/services/${id}` : `/${lang}/services/${id}`);
+/**
+ * URL slug of each service landing per language. EN keeps the service id; RU is transliterated Russian,
+ * SR is Serbian Latin without diacritics. Lowercase ASCII [a-z0-9-], unique per language.
+ */
+export const serviceSlugs: Record<ServiceId, Record<Lang, string>> = {
+  "bathroom-belgrade": { ru: "remont-vannoj-belgrad", en: "bathroom-belgrade", sr: "renoviranje-kupatila-beograd" },
+  "apartment-novi-sad": { ru: "remont-kvartiry-novi-sad", en: "apartment-novi-sad", sr: "renoviranje-stana-novi-sad" },
+  "tiling-belgrade": { ru: "ukladka-plitki-belgrad", en: "tiling-belgrade", sr: "postavljanje-plocica-beograd" },
+  "painting-belgrade": { ru: "pokraska-i-shpaklevka-belgrad", en: "painting-belgrade", sr: "krecenje-i-gletovanje-beograd" },
+  "electrical-belgrade": { ru: "elektrika-v-kvartire-belgrad", en: "electrical-belgrade", sr: "elektroinstalacije-beograd" },
+  "kitchen-belgrade": { ru: "remont-kuhni-belgrad", en: "kitchen-belgrade", sr: "renoviranje-kuhinje-beograd" },
+  "cosmetic-belgrade": { ru: "kosmeticheskij-remont-belgrad", en: "cosmetic-belgrade", sr: "kozmeticko-renoviranje-beograd" },
+  "plumbing-belgrade": { ru: "santehnika-belgrad", en: "plumbing-belgrade", sr: "vodoinstalaterski-radovi-beograd" },
+  "drywall-belgrade": { ru: "gipsokarton-i-potolki-belgrad", en: "drywall-belgrade", sr: "gipsani-radovi-i-plafoni-beograd" },
+  "plastering-screed-belgrade": { ru: "shtukaturka-i-styazhka-belgrad", en: "plastering-screed-belgrade", sr: "malterisanje-i-kosuljica-beograd" },
+  "demolition-belgrade": { ru: "demontazh-belgrad", en: "demolition-belgrade", sr: "rusenje-i-demontaza-beograd" },
+  "bathroom-novi-sad": { ru: "remont-vannoj-novi-sad", en: "bathroom-novi-sad", sr: "renoviranje-kupatila-novi-sad" },
+};
+
+export const getServiceSlug = (id: ServiceId, lang: Lang) => serviceSlugs[id][lang];
+
+/** Localized path of a service landing, e.g. /sr/services/renoviranje-kupatila-beograd. */
+export const servicePath = (lang: Lang, id: ServiceId) =>
+  lang === "ru" ? `/services/${getServiceSlug(id, lang)}` : `/${lang}/services/${getServiceSlug(id, lang)}`;
 
 export const isServiceId = (value: string): value is ServiceId => (serviceIds as readonly string[]).includes(value);
+
+/**
+ * Resolves a URL slug for one language. canonical: false means the slug belongs to another language
+ * (or is the old shared id) and the page should 301 to servicePath(lang, id).
+ */
+export function findServiceBySlug(slug: string, lang: Lang): { id: ServiceId; canonical: boolean } | undefined {
+  const own = serviceIds.find((id) => serviceSlugs[id][lang] === slug);
+  if (own) return { id: own, canonical: true };
+  const other = serviceIds.find((id) => id === slug || Object.values(serviceSlugs[id]).includes(slug));
+  return other ? { id: other, canonical: false } : undefined;
+}
 
 /** Short link labels (footer, chips, article CTA). */
 export const serviceNav: Record<ServiceId, Record<Lang, string>> = {

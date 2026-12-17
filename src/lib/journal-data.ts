@@ -79,14 +79,16 @@ function pickRelated<T extends { slug: string; category: string; updated: string
     .map(({ item }) => item);
 }
 
-/** One article plus up to four related ones; `article: null` when the slug is unknown. */
+/** One article plus up to four related ones; article: null when the slug is unknown or belongs to another language (then redirect is set). */
 export const getJournalArticle = createServerFn({ method: "GET" })
   .validator(readArticleInput)
   .handler(async ({ data }) => {
-    const { articles, articleCardView, articleView, getArticle } = await import("@/data/articles");
-    const article = getArticle(data.slug);
+    const { articles, articleCardView, articleView, findArticleBySlug, getArticlePath } = await import("@/data/articles");
+    const found = findArticleBySlug(data.slug, data.lang);
+    const article = found?.canonical ? found.article : undefined;
     return {
       origin: origin(),
+      redirect: found && !found.canonical ? getArticlePath(found.article, data.lang) : null,
       article: article ? articleView(article, data.lang) : null,
       related: article ? pickRelated(article, articles).map((item) => articleCardView(item, data.lang)) : [],
     };

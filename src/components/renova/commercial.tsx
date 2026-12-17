@@ -6,7 +6,7 @@ import { ContactModal, Contacts, Request, type RequestKinds } from "@/components
 import { commercialUi, landings } from "@/data/commercial";
 import { commercialKinds, commercialPath, type LandingId } from "@/data/commercial-paths";
 import { heroSizes, srcSet } from "@/data/commercial-seo";
-import { articlePath, categories, type ArticleCardView } from "@/data/journal";
+import { categories, getArticlePath, type ArticleCardView } from "@/data/journal";
 import { contactCopy, type Lang } from "@/data/site";
 
 const langs: Lang[] = ["ru", "en", "sr"];
@@ -335,7 +335,7 @@ export function CommercialLanding({ lang, id, articles }: { lang: Lang; id: Land
             <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {articles.map((item) => (
                 <li key={item.slug}>
-                  <a href={articlePath(lang, item.slug)} className="flex h-full flex-col rounded-card border border-line bg-cream p-5">
+                  <a href={getArticlePath(item, lang)} className="flex h-full flex-col rounded-card border border-line bg-cream p-5">
                     <p className="text-sm font-semibold text-copper-text">{categories.find((category) => category.id === item.category)?.title[lang]}</p>
                     <h3 className="mt-2 flex-1 font-display text-lg font-bold leading-tight break-words">{item.title}</h3>
                     <p className="mt-4 text-sm font-semibold">{ui.read}</p>

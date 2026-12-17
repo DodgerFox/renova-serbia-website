@@ -2,9 +2,9 @@ import type { CSSProperties, ReactNode } from "react";
 import { ArrowUpRight, Calculator } from "lucide-react";
 import {
   articlesPath,
-  articlePath,
   categories,
   categoryPath,
+  getArticlePath,
   getCategory,
   homePath,
   journalCopy,
@@ -115,7 +115,7 @@ export function JournalArticle({ lang, article, related }: { lang: Lang; article
   const copy = journalCopy[lang];
   const category = categories.find((item) => item.id === article.category)!;
   return (
-    <Shell lang={lang} tail={`/${article.slug}`}>
+    <Shell lang={lang} tail="" langHref={(code) => getArticlePath(article, code)}>
       <nav className="text-sm text-muted">
         <a href={homePath(lang)} className="hover:text-ink">
           {copy.home}
@@ -246,7 +246,7 @@ function ArticleCard({ lang, article, heading: Heading = "h2" }: { lang: Lang; a
   const copy = journalCopy[lang];
   const category = categories.find((item) => item.id === article.category)!;
   return (
-    <a href={articlePath(lang, article.slug)} className="block h-full rounded-card border border-line bg-cream p-5">
+    <a href={getArticlePath(article, lang)} className="block h-full rounded-card border border-line bg-cream p-5">
       <p className="text-sm font-semibold text-copper-text">{category.title[lang]}</p>
       <Heading className="mt-2 font-display text-2xl font-bold leading-tight break-words">{article.title}</Heading>
       <p className="mt-3 text-sm leading-relaxed text-muted">{article.description}</p>
@@ -274,7 +274,8 @@ function CategoryNav({ lang, current }: { lang: Lang; current?: CategoryId }) {
   );
 }
 
-function Shell({ lang, tail, children }: { lang: Lang; tail: string; children: ReactNode }) {
+// langHref: the same page in another language (articles have a different slug per language); default swaps the prefix.
+function Shell({ lang, tail, langHref, children }: { lang: Lang; tail: string; langHref?: (code: Lang) => string; children: ReactNode }) {
   const copy = journalCopy[lang];
   return (
     <div className="min-h-screen bg-paper text-ink">
@@ -292,7 +293,7 @@ function Shell({ lang, tail, children }: { lang: Lang; tail: string; children: R
               {langs.map((code) => (
                 <a
                   key={code}
-                  href={`${articlesPath(code)}${tail}`}
+                  href={langHref ? langHref(code) : `${articlesPath(code)}${tail}`}
                   className={code === lang ? "font-semibold text-ink" : ""}
                   aria-current={code === lang ? "page" : undefined}
                   hrefLang={code}
