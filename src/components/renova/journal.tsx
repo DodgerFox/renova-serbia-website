@@ -29,9 +29,9 @@ export function JournalIndex({ lang, list }: { lang: Lang; list: ArticleCardView
       <p className="mt-4 max-w-xl text-lg text-muted">{copy.lead}</p>
       <CategoryNav lang={lang} />
       <ul className="mt-10 grid gap-4 sm:grid-cols-2">
-        {list.map((item) => (
+        {list.map((item, index) => (
           <li key={item.slug}>
-            <ArticleCard lang={lang} article={item} />
+            <ArticleCard lang={lang} article={item} eager={index < 2} />
           </li>
         ))}
       </ul>
@@ -51,9 +51,9 @@ export function JournalCategory({ lang, id, list }: { lang: Lang; id: string; li
       <CategoryNav lang={lang} current={category.id} />
       {list.length === 0 ? <p className="mt-8 text-muted">{copy.empty}</p> : null}
       <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-        {list.map((item) => (
+        {list.map((item, index) => (
           <li key={item.slug}>
-            <ArticleCard lang={lang} article={item} />
+            <ArticleCard lang={lang} article={item} eager={index < 2} />
           </li>
         ))}
       </ul>
@@ -293,7 +293,8 @@ function ArticleCta({ lang, slug, category }: { lang: Lang; slug: string; catego
   );
 }
 
-function ArticleCard({ lang, article, heading: Heading = "h2" }: { lang: Lang; article: ArticleCardView; heading?: "h2" | "h3" }) {
+// eager: the first cards of the index/category lists sit in the first viewport and one of them is the LCP image.
+function ArticleCard({ lang, article, heading: Heading = "h2", eager = false }: { lang: Lang; article: ArticleCardView; heading?: "h2" | "h3"; eager?: boolean }) {
   const copy = journalCopy[lang];
   const category = categories.find((item) => item.id === article.category)!;
   return (
@@ -305,7 +306,8 @@ function ArticleCard({ lang, article, heading: Heading = "h2" }: { lang: Lang; a
         alt={article.cover.alt}
         width={768}
         height={480}
-        loading="lazy"
+        loading={eager ? "eager" : "lazy"}
+        fetchPriority={eager ? "high" : undefined}
         decoding="async"
         className="aspect-[16/10] w-full bg-line object-cover"
       />
