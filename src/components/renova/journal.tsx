@@ -249,7 +249,7 @@ function ArticleFigure({ photo }: { photo: ArticlePhotoView }) {
 const tradeGuides: [ServiceId, readonly string[]][] = [
   ["tiling-belgrade", ["plitk", "zatirk"]],
   ["painting-belgrade", ["pokrask", "shpaklevk", "gletovan"]],
-  ["electrical-belgrade", ["elektrik", "rozetk", "osveshchen"]],
+  ["electrical-belgrade", ["elektrik", "rozetk", "osveshchen", "provodk"]],
   ["kitchen-belgrade", ["kuhn"]],
   ["cosmetic-belgrade", ["kosmetichesk"]],
   ["plumbing-belgrade", ["santehnik", "trub", "installyaciya", "protech", "smesitel", "polotencesushitel"]],

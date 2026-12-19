@@ -16845,7 +16845,7 @@ export const articles: Article[] = [
     },
     description: {
       ru: "Укладка ламината и реставрация паркета в Белграде и Нови-Саде: из чего складывается цена за м², какие работы считают отдельно и как получить понятную смету.",
-      en: "Laminate fitting and parquet restoration cost in Belgrade and Novi Sad: what makes up the price per m², which jobs are priced separately and how to get a clear quote",
+      en: "Laminate fitting and parquet restoration cost in Belgrade and Novi Sad: what makes up the price per m², which jobs are priced separately and how to get a quote",
       sr: "Koliko košta postavljanje laminata i obnova parketa u Beogradu i Novom Sadu: od čega se sastoji cena po m², šta se računa posebno i kako dobiti jasnu ponudu.",
     },
     lead: {

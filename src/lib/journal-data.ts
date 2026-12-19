@@ -65,13 +65,21 @@ function slugWords(slug: string) {
  * Up to four related articles, deterministic: same category first (+2), then shared slug words,
  * newest first, slug as the last tie-break. Never the current article.
  */
+// Overview guides whose slug shares no words with the newer price article on the same job.
+const relatedPins: Record<string, string> = {
+  "potolok-v-kvartire": "cena-gipsokartona-i-spushchennogo-potolka",
+  "kakoj-pol-vybrat-v-kvartiru": "cena-ukladki-laminata-i-parketa",
+};
+
 function pickRelated<T extends { slug: string; category: string; updated: string }>(current: T, all: T[], limit = 4) {
   const own = slugWords(current.slug);
+  const pinned = relatedPins[current.slug];
   return all
     .filter((item) => item.slug !== current.slug)
     .map((item) => {
       let score = item.category === current.category ? 2 : 0;
       for (const word of slugWords(item.slug)) if (own.has(word)) score += 1;
+      if (pinned && item.slug === pinned) score += 10;
       return { item, score };
     })
     .sort((a, b) => b.score - a.score || b.item.updated.localeCompare(a.item.updated) || a.item.slug.localeCompare(b.item.slug))

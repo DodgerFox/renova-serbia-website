@@ -965,7 +965,7 @@ export const services: Record<ServiceId, Record<Lang, ServiceCopy>> = {
       notePh: "Например: квартира 60 м² в старом доме, меняем всю проводку",
       serviceName: "Электрика в квартире в Белграде",
       serviceType: "Электромонтажные работы",
-      articles: ["elektrika-kvartira-beograd","rozetki-v-kvartire","osveshchenie-v-kvartire-pri-remonte"],
+      articles: ["cena-zameny-elektroprovodki","elektrika-kvartira-beograd","rozetki-v-kvartire","osveshchenie-v-kvartire-pri-remonte"],
     },
     en: {
       meta: "Electrical rewiring in Belgrade: price per m²",
@@ -1025,7 +1025,7 @@ export const services: Record<ServiceId, Record<Lang, ServiceCopy>> = {
       notePh: "E.g. 60 m² flat in an old building, full rewire",
       serviceName: "Electrical rewiring in Belgrade",
       serviceType: "Electrical installation",
-      articles: ["elektrika-kvartira-beograd","rozetki-v-kvartire","osveshchenie-v-kvartire-pri-remonte"],
+      articles: ["cena-zameny-elektroprovodki","elektrika-kvartira-beograd","rozetki-v-kvartire","osveshchenie-v-kvartire-pri-remonte"],
     },
     sr: {
       meta: "Elektroinstalacije u stanu Beograd: cena po m²",
@@ -1085,7 +1085,7 @@ export const services: Record<ServiceId, Record<Lang, ServiceCopy>> = {
       notePh: "Npr. stan 60 m² u staroj zgradi, menja se cela instalacija",
       serviceName: "Elektroinstalacije u stanu u Beogradu",
       serviceType: "Elektroinstalacije",
-      articles: ["elektrika-kvartira-beograd","rozetki-v-kvartire","osveshchenie-v-kvartire-pri-remonte"],
+      articles: ["cena-zameny-elektroprovodki","elektrika-kvartira-beograd","rozetki-v-kvartire","osveshchenie-v-kvartire-pri-remonte"],
     },
   },
   "kitchen-belgrade": {
@@ -1697,7 +1697,7 @@ export const services: Record<ServiceId, Record<Lang, ServiceCopy>> = {
       notePh: "Например: гипсокартонный потолок с точечным светом в коридоре",
       serviceName: "Гипсокартон и потолки в Белграде",
       serviceType: "Гипсокартонные работы и потолки",
-      articles: ["potolok-v-kvartire","shumoizolyaciya-kvartiry","installyaciya-dlya-unitaza"],
+      articles: ["cena-gipsokartona-i-spushchennogo-potolka","potolok-v-kvartire","shumoizolyaciya-kvartiry","installyaciya-dlya-unitaza"],
     },
     en: {
       meta: "Drywall and ceilings in Belgrade: price per m²",
@@ -1758,7 +1758,7 @@ export const services: Record<ServiceId, Record<Lang, ServiceCopy>> = {
       notePh: "E.g. plasterboard ceiling with spotlights in the hallway",
       serviceName: "Drywall and ceilings in Belgrade",
       serviceType: "Drywall and ceiling installation",
-      articles: ["potolok-v-kvartire","shumoizolyaciya-kvartiry","installyaciya-dlya-unitaza"],
+      articles: ["cena-gipsokartona-i-spushchennogo-potolka","potolok-v-kvartire","shumoizolyaciya-kvartiry","installyaciya-dlya-unitaza"],
     },
     sr: {
       meta: "Gipsani radovi i spušteni plafoni Beograd: cena",
@@ -1819,7 +1819,7 @@ export const services: Record<ServiceId, Record<Lang, ServiceCopy>> = {
       notePh: "Npr. gipsani plafon sa spot svetlima u hodniku",
       serviceName: "Gipsani radovi i spušteni plafoni u Beogradu",
       serviceType: "Gipsani radovi i plafoni",
-      articles: ["potolok-v-kvartire","shumoizolyaciya-kvartiry","installyaciya-dlya-unitaza"],
+      articles: ["cena-gipsokartona-i-spushchennogo-potolka","potolok-v-kvartire","shumoizolyaciya-kvartiry","installyaciya-dlya-unitaza"],
     },
   },
   "plastering-screed-belgrade": {
