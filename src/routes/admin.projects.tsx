@@ -1,4 +1,4 @@
-import { createFileRoute, redirect, Link } from "@tanstack/react-router";
+import { createFileRoute, redirect, Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { getAdminSession, listProjectsFn } from "@/lib/admin/admin.functions";
 
 export const Route = createFileRoute("/admin/projects")({
@@ -7,8 +7,15 @@ export const Route = createFileRoute("/admin/projects")({
     if (!authed) throw redirect({ to: "/admin" });
   },
   loader: () => listProjectsFn(),
-  component: ProjectsList,
+  component: ProjectsLayout,
 });
+
+function ProjectsLayout() {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  // Child routes (new / $id) render themselves. List only on the exact path.
+  if (pathname !== "/admin/projects") return <Outlet />;
+  return <ProjectsList />;
+}
 
 function ProjectsList() {
   const projects = Route.useLoaderData();
