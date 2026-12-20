@@ -6,7 +6,10 @@ export const Route = createFileRoute("/admin")({
   head: () => ({
     meta: [{ title: "NOVA Admin" }, { name: "robots", content: "noindex, nofollow" }],
   }),
-  beforeLoad: async () => {
+  beforeLoad: async ({ location }) => {
+    // Only redirect on the exact login page. This route is also the layout
+    // for /admin/*, so redirecting whenever authed loops on /admin/projects.
+    if (location.pathname !== "/admin") return;
     const { authed } = await getAdminSession();
     if (authed) throw redirect({ to: "/admin/projects" });
   },

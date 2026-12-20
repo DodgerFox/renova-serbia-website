@@ -54,7 +54,7 @@ export async function recordAttempt(ip: string, success: boolean): Promise<void>
   `;
 }
 
-export async function createSession(ip: string, ua: string): Promise<void> {
+export async function createSession(ip: string, ua: string): Promise<string> {
   const token = randomBytes(32).toString("hex");
   const tokenHash = hashToken(token);
   const id = randomBytes(16).toString("hex");
@@ -64,6 +64,8 @@ export async function createSession(ip: string, ua: string): Promise<void> {
     insert into admin_sessions (id, token_hash, expires_at, ip, user_agent)
     values (${id}, ${tokenHash}, ${expires.toISOString()}, ${ip}, ${ua})
   `;
+  // Also set via TanStack helper for server functions; the API route sets
+  // the header on its own Response (see api.admin.login).
   setCookie(COOKIE, token, {
     httpOnly: true,
     secure: true,
@@ -71,6 +73,7 @@ export async function createSession(ip: string, ua: string): Promise<void> {
     path: "/",
     maxAge: SESSION_DAYS * 86400,
   });
+  return token;
 }
 
 export async function getSession(): Promise<{ id: string } | null> {
