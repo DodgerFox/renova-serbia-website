@@ -1,20 +1,24 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { createFileRoute, redirect, Outlet, useRouterState } from "@tanstack/react-router";
 import { getAdminSession } from "@/lib/admin/admin.functions";
 
 export const Route = createFileRoute("/admin")({
-  // Keep the login page (and the /admin/* pages under it) out of search results.
   head: () => ({
     meta: [{ title: "NOVA Admin" }, { name: "robots", content: "noindex, nofollow" }],
   }),
   beforeLoad: async ({ location }) => {
-    // Only redirect on the exact login page. This route is also the layout
-    // for /admin/*, so redirecting whenever authed loops on /admin/projects.
     if (location.pathname !== "/admin") return;
     const { authed } = await getAdminSession();
     if (authed) throw redirect({ to: "/admin/projects" });
   },
-  component: AdminLogin,
+  component: AdminLayout,
 });
+
+function AdminLayout() {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  // Login form only on the exact /admin path. Child routes render via Outlet.
+  if (pathname === "/admin") return <AdminLogin />;
+  return <Outlet />;
+}
 
 function AdminLogin() {
   return (
