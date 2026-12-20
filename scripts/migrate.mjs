@@ -81,8 +81,22 @@ async function main() {
 }
 
 main().catch((err) => {
-  console.error("[migrate] failed:", err?.message || err);
-  // pg errors carry the context needed to debug a bad SQL file.
+  const msg = err?.message || String(err);
+  const code = err?.code;
+  // Railway internal host is only resolvable at runtime, not during build.
+  // Skip instead of failing the build — migrations will run on start.
+  if (
+    code === "ENOTFOUND" ||
+    code === "ECONNREFUSED" ||
+    code === "ETIMEDOUT" ||
+    msg.includes("ENOTFOUND") ||
+    msg.includes("getaddrinfo")
+  ) {
+    console.warn("[migrate] database unreachable during build — will migrate on start.");
+    console.warn(`[migrate]   ${msg}`);
+    process.exit(0);
+  }
+  console.error("[migrate] failed:", msg);
   for (const key of ["code", "detail", "hint", "position", "where"]) {
     if (err?.[key] != null) console.error(`[migrate]   ${key}: ${err[key]}`);
   }
