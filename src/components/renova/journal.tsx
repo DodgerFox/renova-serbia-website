@@ -252,7 +252,7 @@ const tradeGuides: [ServiceId, readonly string[]][] = [
   ["electrical-belgrade", ["elektrik", "rozetk", "osveshchen", "provodk"]],
   ["kitchen-belgrade", ["kuhn"]],
   ["cosmetic-belgrade", ["kosmetichesk"]],
-  ["plumbing-belgrade", ["santehnik", "trub", "installyaciya", "protech", "smesitel", "polotencesushitel"]],
+  ["plumbing-belgrade", ["santehnik", "trub", "installyaciya", "protech", "smesitel", "polotencesushitel", "bojler"]],
   ["drywall-belgrade", ["gipsokarton", "potol", "peregorodk", "shumoizolyaciya"]],
   ["plastering-screed-belgrade", ["shtukaturk", "styazhk",  "pol-"]],
   ["demolition-belgrade", ["demontazh", "snos-sten"]],
@@ -351,7 +351,10 @@ function Shell({ lang, tail, langHref, children }: { lang: Lang; tail: string; l
             <span className="grid size-8 place-items-center rounded-full bg-ink font-display text-sm font-bold text-cream">N</span>
             <span className="font-display text-lg font-bold tracking-tight">NOVA</span>
           </a>
-          <nav className="flex items-center gap-4 text-sm">
+          <nav className="flex items-center gap-3 text-sm sm:gap-4">
+            <a href={servicesHubPath(lang)} className="text-muted hover:text-ink">
+              {servicesLabel[lang]}
+            </a>
             <a href={articlesPath(lang)} className="font-semibold">
               {copy.nav}
             </a>
