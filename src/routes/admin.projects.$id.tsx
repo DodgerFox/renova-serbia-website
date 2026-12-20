@@ -1,5 +1,5 @@
 import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
-import { getAdminSession, getProjectFormData } from "@/lib/admin/admin.functions";
+import { getAdminSession, getProjectFormData, saveProjectFn } from "@/lib/admin/admin.functions";
 import { useState } from "react";
 
 export const Route = createFileRoute("/admin/projects/$id")({
@@ -28,19 +28,24 @@ function ProjectForm() {
     master_ids: project?.master_ids ?? [],
   });
 
+  const [error, setError] = useState<string | null>(null);
+
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const res = await fetch("/api/admin/projects", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        id: project?.id,
-        ...form,
-        lat: form.lat ? Number(form.lat) : null,
-        lng: form.lng ? Number(form.lng) : null,
-      }),
-    });
-    if (res.ok) navigate({ to: "/admin/projects" });
+    setError(null);
+    try {
+      await saveProjectFn({
+        data: {
+          id: project?.id,
+          ...form,
+          lat: form.lat ? Number(form.lat) : null,
+          lng: form.lng ? Number(form.lng) : null,
+        },
+      });
+      navigate({ to: "/admin/projects" });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Не удалось сохранить");
+    }
   }
 
   function toggleMaster(id: string) {
@@ -153,6 +158,7 @@ function ProjectForm() {
             )}
           </div>
         </div>
+        {error && <p className="text-sm text-red-400">{error}</p>}
         <button type="submit" className="rounded-lg bg-white text-stone-950 px-4 py-2 font-medium">
           Сохранить
         </button>

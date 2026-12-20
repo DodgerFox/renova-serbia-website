@@ -31,3 +31,12 @@ export const getProjectFormData = createServerFn({ method: "GET" })
     ]);
     return { project, masters };
   });
+
+export const saveProjectFn = createServerFn({ method: "POST" })
+  .inputValidator((p: Record<string, unknown>) => p)
+  .handler(async ({ data }) => {
+    await assertAdmin();
+    const { upsertProject } = await import("@/lib/admin/projects.server");
+    const id = await upsertProject(data as Parameters<typeof upsertProject>[0]);
+    return { id };
+  });
