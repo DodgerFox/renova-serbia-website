@@ -258,7 +258,10 @@ export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView
             {reviews.map((review) => (
               <figure key={review.name} className="rounded-card border border-line bg-cream p-5">
                 <div className="flex items-center justify-between gap-3">
-                  <figcaption className="font-display text-lg font-bold">{review.name}</figcaption>
+                  <div className="flex items-center gap-3">
+                    <img src={review.photo} alt="" className="size-10 rounded-full object-cover" />
+                    <figcaption className="font-display text-lg font-bold">{review.name}</figcaption>
+                  </div>
                   <span className="flex items-center gap-0.5 text-copper-text" aria-label="5">
                     {Array.from({ length: 5 }).map((_, i) => (
                       <Star key={i} className="size-4 fill-current" />

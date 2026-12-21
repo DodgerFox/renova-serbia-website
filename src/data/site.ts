@@ -40,9 +40,10 @@ export const included: L[] = [
   t("Гарантия на выполненные работы", "Warranty on completed work", "Garancija na izvedene radove"),
 ];
 
-export const reviews: { name: string; text: L; when: L }[] = [
+export const reviews: { name: string; photo: string; text: L; when: L }[] = [
   {
     name: "Den Kuzminov",
+    photo: "/reviews/den.jpg",
     text: t(
       "Хочу выразить глубокую благодарность команде NOVA Renovation! Настоящие профессионалы, которым можно доверить дом. Внимание к деталям, качество работы и ответственный подход впечатляют. Видно, что вкладывают душу в каждый проект и стремятся не просто отремонтировать, а создать действительно красивое и удобное пространство. Отдельно отмечу вкус, педантичность и стремление к совершенству. Рекомендую всем, кто ценит качество, стиль и профессионализм!",
       "I want to express my deepest gratitude to the NOVA Renovation team! They are true professionals, and you can truly trust them with your home. Their attention to detail, quality workmanship, and responsible approach are impressive. It's clear they put their heart into every project and strive to create a truly beautiful, comfortable space. I'd especially highlight their aesthetic taste, meticulousness, and commitment to perfection. I definitely recommend NOVA Renovation to anyone who values quality, style, and professionalism!",
@@ -52,6 +53,7 @@ export const reviews: { name: string; text: L; when: L }[] = [
   },
   {
     name: "Mariia",
+    photo: "/reviews/mariia.jpg",
     text: t(
       "Спасибо бригаде NOVA за снятие груза забот по ремонту! Очень облегчили жизнь. Нужно было освежить квартиру, в которой было невозможно жить: плесень, плитка уже сыпалась... Ребята приехали, все обсудили, составили смету, решили какие материалы лучше подойдут, выбрали решения подешевле и сделали реально хорошо! Еще и общаться приятно. Я довольна!",
       "Thank you to the NOVA crew for taking the renovation off my hands! They made life much easier. The apartment was unlivable — mould, tile already falling off. The guys came, we talked it through, they made a quote, chose the right materials, picked the cheaper solutions, and did a genuinely good job. Pleasant to deal with too. I'm happy!",
@@ -61,6 +63,7 @@ export const reviews: { name: string; text: L; when: L }[] = [
   },
   {
     name: "Никита Барабанов",
+    photo: "/reviews/semyon.jpg",
     text: t(
       "Хочу выразить искреннюю благодарность этой команде за отличную работу! Помогли с ремонтом дома: сделали под ключ во всех комнатах, включая санузел. Результат превзошёл ожидания — всё было действительно на высоте! Приятно было работать и общаться. Всегда готовы предложить решения, подсказать лучший способ, и, что важно, помогли сэкономить значительную сумму благодаря грамотному подходу и оптимизации затрат. Доволен результатом и уверенно рекомендую.",
       "I want to express my sincere gratitude to this team for their excellent work! They helped me with my house renovation: turnkey in every room, including the bathroom. The result exceeded my expectations — everything was truly superb! A pleasure to work and communicate with. Always ready to offer solutions, suggest the best way, and, most importantly, they helped me save a significant amount thanks to their competent approach and cost optimisation. Very pleased with the result and confidently recommend this team.",
@@ -70,6 +73,7 @@ export const reviews: { name: string; text: L; when: L }[] = [
   },
   {
     name: "Закс Клейтон",
+    photo: "/reviews/zaks.jpg",
     text: t(
       "Очень доволен результатом! Работают эффективно, план объясняют ясно, а итоговый результат выше всяких похвал!",
       "I'm very pleased with the results! They work efficiently, explain the plan clearly, and the final result is beyond praise!",
