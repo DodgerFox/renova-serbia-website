@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Check, ChevronDown, ChevronLeft, ChevronRight, ClipboardList, HardHat, KeyRound, Mail, Menu, MessageCircle, Phone, Ruler, Send, X } from "lucide-react";
+import { ArrowUpRight, Check, ChevronDown, ChevronLeft, ChevronRight, ClipboardList, HardHat, KeyRound, Mail, Menu, MessageCircle, Phone, Ruler, Send, Star, X } from "lucide-react";
 import { articlesPath, getArticlePath, categories, journalCopy, type ArticleCardView } from "@/data/journal";
 import { clientsCopy, clientsPath } from "@/data/clients-paths";
 import { commercialMore, commercialNav, commercialPath } from "@/data/commercial-paths";
@@ -19,6 +19,7 @@ import {
   faqs,
   gallery,
   included,
+  reviews,
   jobKinds,
   jobsCopy,
   openings,
@@ -242,6 +243,33 @@ export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView
               </li>
             ))}
           </ul>
+        </section>
+
+        <section className="mx-auto max-w-6xl px-5 py-16">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 className="font-display text-4xl font-bold">{lang === "ru" ? "Отзывы" : lang === "sr" ? "Utisci" : "Reviews"}</h2>
+            <a href="https://www.google.com/maps/place/NOVA+Renovation/@44.7997538,20.4520825,17z" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-copper-text">
+              <Star className="size-4 fill-copper-text" />
+              5.0 · Google
+              <ArrowUpRight className="size-4" />
+            </a>
+          </div>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2">
+            {reviews.map((review) => (
+              <figure key={review.name} className="rounded-card border border-line bg-cream p-5">
+                <div className="flex items-center justify-between gap-3">
+                  <figcaption className="font-display text-lg font-bold">{review.name}</figcaption>
+                  <span className="flex items-center gap-0.5 text-copper-text" aria-label="5">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Star key={i} className="size-4 fill-current" />
+                    ))}
+                  </span>
+                </div>
+                <p className="mt-3 text-sm leading-relaxed text-muted">{review.text[lang]}</p>
+                <p className="mt-3 text-xs text-muted">{review.when[lang]}</p>
+              </figure>
+            ))}
+          </div>
         </section>
 
         <Estimate lang={lang} onOpenQuote={() => setQuoteOpen(true)} onLock={lockQuote} />

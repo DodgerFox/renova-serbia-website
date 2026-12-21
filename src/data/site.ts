@@ -40,6 +40,45 @@ export const included: L[] = [
   t("Гарантия на выполненные работы", "Warranty on completed work", "Garancija na izvedene radove"),
 ];
 
+export const reviews: { name: string; text: L; when: L }[] = [
+  {
+    name: "Den Kuzminov",
+    text: t(
+      "Хочу выразить глубокую благодарность команде NOVA Renovation! Настоящие профессионалы, которым можно доверить дом. Внимание к деталям, качество работы и ответственный подход впечатляют. Видно, что вкладывают душу в каждый проект и стремятся не просто отремонтировать, а создать действительно красивое и удобное пространство. Отдельно отмечу вкус, педантичность и стремление к совершенству. Рекомендую всем, кто ценит качество, стиль и профессионализм!",
+      "I want to express my deepest gratitude to the NOVA Renovation team! They are true professionals, and you can truly trust them with your home. Their attention to detail, quality workmanship, and responsible approach are impressive. It's clear they put their heart into every project and strive to create a truly beautiful, comfortable space. I'd especially highlight their aesthetic taste, meticulousness, and commitment to perfection. I definitely recommend NOVA Renovation to anyone who values quality, style, and professionalism!",
+      "Želim da izrazim duboku zahvalnost timu NOVA Renovation! Pravi su profesionalci, kojima se kuća može poveriti. Pažnja na detalje, kvalitet rada i odgovoran pristup ostavljaju utisak. Vidi se da ulažu dušu u svaki projekat i teže ne samo da renoviraju, već da stvore zaista lep i udoban prostor. Posebno ističem ukus, pedantnost i težnju ka savršenstvu. Preporučujem svima koji cene kvalitet, stil i profesionalizam!"
+    ),
+    when: t("неделю назад", "a week ago", "pre nedelju dana"),
+  },
+  {
+    name: "Mariia",
+    text: t(
+      "Спасибо бригаде NOVA за снятие груза забот по ремонту! Очень облегчили жизнь. Нужно было освежить квартиру, в которой было невозможно жить: плесень, плитка уже сыпалась... Ребята приехали, все обсудили, составили смету, решили какие материалы лучше подойдут, выбрали решения подешевле и сделали реально хорошо! Еще и общаться приятно. Я довольна!",
+      "Thank you to the NOVA crew for taking the renovation off my hands! They made life much easier. The apartment was unlivable — mould, tile already falling off. The guys came, we talked it through, they made a quote, chose the right materials, picked the cheaper solutions, and did a genuinely good job. Pleasant to deal with too. I'm happy!",
+      "Hvala ekipi NOVA što su skinuli teret renoviranja! Mnogo su olakšali život. Trebalo je osvežiti stan u kom se nije moglo živeti: buđ, pločice su već otpadale... Momci su došli, sve prošli, napravili predračun, odabrali materijale, izabrali jeftinija rešenja i uradili stvarno dobro! I prijatno se komunicira. Zadovoljna sam!"
+    ),
+    when: t("неделю назад", "a week ago", "pre nedelju dana"),
+  },
+  {
+    name: "Никита Барабанов",
+    text: t(
+      "Хочу выразить искреннюю благодарность этой команде за отличную работу! Помогли с ремонтом дома: сделали под ключ во всех комнатах, включая санузел. Результат превзошёл ожидания — всё было действительно на высоте! Приятно было работать и общаться. Всегда готовы предложить решения, подсказать лучший способ, и, что важно, помогли сэкономить значительную сумму благодаря грамотному подходу и оптимизации затрат. Доволен результатом и уверенно рекомендую.",
+      "I want to express my sincere gratitude to this team for their excellent work! They helped me with my house renovation: turnkey in every room, including the bathroom. The result exceeded my expectations — everything was truly superb! A pleasure to work and communicate with. Always ready to offer solutions, suggest the best way, and, most importantly, they helped me save a significant amount thanks to their competent approach and cost optimisation. Very pleased with the result and confidently recommend this team.",
+      "Želim da izrazim iskrenu zahvalnost ovom timu za odličan rad! Pomogli su mi sa renoviranjem kuće: uradili su ključ u ruke u svim sobama, uključujući kupatilo. Rezultat je nadmašio očekivanja — sve je bilo zaista na visokom nivou! Prijatno je bilo raditi i komunicirati. Uvek spremni da ponude rešenja, predlože najbolji način i, što je važno, pomogli su da uštedim značajnu sumu zahvaljujući kompetentnom pristupu i optimizaciji troškova. Zadovoljan sam rezultatom i sa sigurnošću preporučujem."
+    ),
+    when: t("2 дня назад", "2 days ago", "pre 2 dana"),
+  },
+  {
+    name: "Закс Клейтон",
+    text: t(
+      "Очень доволен результатом! Работают эффективно, план объясняют ясно, а итоговый результат выше всяких похвал!",
+      "I'm very pleased with the results! They work efficiently, explain the plan clearly, and the final result is beyond praise!",
+      "Veoma sam zadovoljan rezultatom! Rade efikasno, plan objašnjavaju jasno, a krajnji rezultat je iznad svake pohvale!"
+    ),
+    when: t("неделю назад", "a week ago", "pre nedelju dana"),
+  },
+];
+
 export const faqs: { q: L; a: L }[] = [
   { q: t("Работаете только в Белграде?", "Only Belgrade?", "Radite samo u Beogradu?"), a: t("Основная география — Белград и Нови-Сад. Объекты рядом обсуждаем отдельно после замера.", "Belgrade and Novi Sad are the core area. Nearby jobs we discuss after a measure.", "Osnova su Beograd i Novi Sad. Objekte u blizini dogovaramo posle merenja.") },
   { q: t("Можно заказать только санузел или одну комнату?", "Can I book just a bathroom or one room?", "Mogu samo kupatilo ili jedna soba?"), a: t("Да. Берём и точечные работы: санузел, кухня, электрика, покраска, плитка.", "Yes. Bathroom, kitchen, electrics, paint or tile on their own are fine.", "Da. Uzimamo i pojedinačne radove: kupatilo, kuhinju, elektriku, krečenje, pločice.") },
