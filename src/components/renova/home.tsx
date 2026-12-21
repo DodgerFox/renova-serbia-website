@@ -248,7 +248,7 @@ export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView
         <section className="mx-auto max-w-6xl px-5 py-16">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 className="font-display text-4xl font-bold">{lang === "ru" ? "Отзывы" : lang === "sr" ? "Utisci" : "Reviews"}</h2>
-            <a href="https://www.google.com/maps/place/NOVA+Renovation/@44.7997538,20.4520825,17z" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-copper-text">
+            <a href="https://maps.app.goo.gl/vgHw3sMedcEeGnFp7" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-copper-text">
               <Star className="size-4 fill-copper-text" />
               5.0 · Google
               <ArrowUpRight className="size-4" />
