@@ -277,6 +277,20 @@ export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView
 
         <Estimate lang={lang} onOpenQuote={() => setQuoteOpen(true)} onLock={lockQuote} />
 
+        <section className="mx-auto max-w-6xl px-5 py-16">
+          <h2 className="font-display text-4xl font-bold">{lang === "ru" ? "До и после" : lang === "sr" ? "Pre i posle" : "Before and after"}</h2>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2">
+            {[
+              { src: "/photos/before-after-1.jpg", alt: lang === "ru" ? "Комната до и после покраски и укладки пола" : lang === "sr" ? "Soba pre i posle krečenja i poda" : "Room before and after paint and flooring" },
+              { src: "/photos/before-after-2.jpg", alt: lang === "ru" ? "Прихожая до и после ремонта" : lang === "sr" ? "Hodnik pre i posle renoviranja" : "Hallway before and after renovation" },
+            ].map((item) => (
+              <figure key={item.src} className="overflow-hidden rounded-card border border-line">
+                <img src={item.src} alt={item.alt} className="w-full" loading="lazy" />
+              </figure>
+            ))}
+          </div>
+        </section>
+
         <section id="work" className="bg-ink text-cream">
           <div className="mx-auto max-w-6xl px-5 py-16">
             <h2 className="font-display text-4xl font-bold">{copy.workTitle}</h2>
