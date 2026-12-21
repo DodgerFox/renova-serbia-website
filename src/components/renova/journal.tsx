@@ -251,7 +251,7 @@ const tradeGuides: [ServiceId, readonly string[]][] = [
   ["painting-belgrade", ["pokrask", "shpaklevk", "gletovan"]],
   ["electrical-belgrade", ["elektrik", "rozetk", "osveshchen", "provodk"]],
   ["kitchen-belgrade", ["kuhn"]],
-  ["cosmetic-belgrade", ["kosmetichesk"]],
+  ["cosmetic-belgrade", ["kosmetichesk", "laminat", "parket"]],
   ["plumbing-belgrade", ["santehnik", "trub", "installyaciya", "protech", "smesitel", "polotencesushitel", "bojler"]],
   ["drywall-belgrade", ["gipsokarton", "potol", "peregorodk", "shumoizolyaciya"]],
   ["plastering-screed-belgrade", ["shtukaturk", "styazhk",  "pol-"]],

@@ -69,6 +69,10 @@ function slugWords(slug: string) {
 const relatedPins: Record<string, string> = {
   "potolok-v-kvartire": "cena-gipsokartona-i-spushchennogo-potolka",
   "kakoj-pol-vybrat-v-kvartiru": "cena-ukladki-laminata-i-parketa",
+  // The laminate/parquet price guide points back to the flooring choice guide, and the leak-protection
+  // guide to the boiler guide (engineering guides that otherwise get no related-card links).
+  "cena-ukladki-laminata-i-parketa": "kakoj-pol-vybrat-v-kvartiru",
+  "zashchita-ot-protechek-v-kvartire": "bojler-v-kvartire",
 };
 
 function pickRelated<T extends { slug: string; category: string; updated: string }>(current: T, all: T[], limit = 4) {

@@ -1330,7 +1330,7 @@ export const services: Record<ServiceId, Record<Lang, ServiceCopy>> = {
       notePh: "Например: квартира 45 м², покраска и новый ламинат",
       serviceName: "Косметический ремонт квартиры в Белграде",
       serviceType: "Косметический ремонт квартиры",
-      articles: ["kosmeticheskij-remont-kvartiry","cena-pokraski-i-gletovaniya-sten","kakoj-pol-vybrat-v-kvartiru"],
+      articles: ["kosmeticheskij-remont-kvartiry","cena-pokraski-i-gletovaniya-sten","kakoj-pol-vybrat-v-kvartiru","cena-ukladki-laminata-i-parketa"],
     },
     en: {
       meta: "Cosmetic renovation in Belgrade: price per m²",
@@ -1391,7 +1391,7 @@ export const services: Record<ServiceId, Record<Lang, ServiceCopy>> = {
       notePh: "E.g. 45 m² flat, paint and new laminate",
       serviceName: "Cosmetic renovation in Belgrade",
       serviceType: "Cosmetic apartment renovation",
-      articles: ["kosmeticheskij-remont-kvartiry","cena-pokraski-i-gletovaniya-sten","kakoj-pol-vybrat-v-kvartiru"],
+      articles: ["kosmeticheskij-remont-kvartiry","cena-pokraski-i-gletovaniya-sten","kakoj-pol-vybrat-v-kvartiru","cena-ukladki-laminata-i-parketa"],
     },
     sr: {
       meta: "Kozmetičko renoviranje stana Beograd: cena",
@@ -1452,7 +1452,7 @@ export const services: Record<ServiceId, Record<Lang, ServiceCopy>> = {
       notePh: "Npr. stan 45 m², krečenje i novi laminat",
       serviceName: "Kozmetičko renoviranje stana u Beogradu",
       serviceType: "Kozmetičko renoviranje stana",
-      articles: ["kosmeticheskij-remont-kvartiry","cena-pokraski-i-gletovaniya-sten","kakoj-pol-vybrat-v-kvartiru"],
+      articles: ["kosmeticheskij-remont-kvartiry","cena-pokraski-i-gletovaniya-sten","kakoj-pol-vybrat-v-kvartiru","cena-ukladki-laminata-i-parketa"],
     },
   },
   "plumbing-belgrade": {
@@ -1514,7 +1514,7 @@ export const services: Record<ServiceId, Record<Lang, ServiceCopy>> = {
       notePh: "Например: старый дом, меняем трубы в ванной и на кухне",
       serviceName: "Сантехника в квартире в Белграде",
       serviceType: "Сантехнические работы",
-      articles: ["zamena-trub-v-kvartire","installyaciya-dlya-unitaza","zashchita-ot-protechek-v-kvartire"],
+      articles: ["zamena-trub-v-kvartire","installyaciya-dlya-unitaza","zashchita-ot-protechek-v-kvartire","bojler-v-kvartire"],
     },
     en: {
       meta: "Plumbing renovation in Belgrade: pipe replacement",
@@ -1574,7 +1574,7 @@ export const services: Record<ServiceId, Record<Lang, ServiceCopy>> = {
       notePh: "E.g. old building, replacing pipes in the bathroom and kitchen",
       serviceName: "Plumbing renovation in Belgrade",
       serviceType: "Plumbing",
-      articles: ["zamena-trub-v-kvartire","installyaciya-dlya-unitaza","zashchita-ot-protechek-v-kvartire"],
+      articles: ["zamena-trub-v-kvartire","installyaciya-dlya-unitaza","zashchita-ot-protechek-v-kvartire","bojler-v-kvartire"],
     },
     sr: {
       meta: "Vodoinstalater Beograd: zamena cevi u stanu",
@@ -1634,7 +1634,7 @@ export const services: Record<ServiceId, Record<Lang, ServiceCopy>> = {
       notePh: "Npr. stara zgrada, menja se vodovod u kupatilu i kuhinji",
       serviceName: "Vodoinstalaterski radovi u Beogradu",
       serviceType: "Vodoinstalaterski radovi",
-      articles: ["zamena-trub-v-kvartire","installyaciya-dlya-unitaza","zashchita-ot-protechek-v-kvartire"],
+      articles: ["zamena-trub-v-kvartire","installyaciya-dlya-unitaza","zashchita-ot-protechek-v-kvartire","bojler-v-kvartire"],
     },
   },
   "drywall-belgrade": {
