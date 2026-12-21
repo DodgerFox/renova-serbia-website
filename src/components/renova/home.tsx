@@ -176,6 +176,22 @@ export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView
               </div>
             ))}
           </dl>
+          <ul className="mt-6 flex flex-wrap gap-2 lg:col-span-12">
+            {(
+              [
+                [lang === "ru" ? "Замер бесплатно" : lang === "sr" ? "Merenje besplatno" : "Free measure", Ruler],
+                [lang === "ru" ? "Смета до старта" : lang === "sr" ? "Predračun pre početka" : "Quote before work", ClipboardList],
+                [lang === "ru" ? "50/50 по этапам" : lang === "sr" ? "50/50 po fazama" : "50/50 by stage", HardHat],
+                [lang === "ru" ? "Гарантия в договоре" : lang === "sr" ? "Garancija u ugovoru" : "Warranty in contract", KeyRound],
+                [lang === "ru" ? "RU · EN · SR" : "RU · EN · SR", MessageCircle],
+              ] as const
+            ).map(([label, Icon]) => (
+              <li key={label} className="inline-flex items-center gap-2 rounded-full border border-line bg-cream px-3 py-1.5 text-sm">
+                <Icon className="size-4 text-copper-text" />
+                {label}
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section id="services" className="border-y border-line bg-cream">
@@ -360,6 +376,15 @@ export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView
         <ContactModal lang={lang} message={contactMessage} onClose={() => setContactMessage(null)} />
       ) : null}
       {quoteOpen ? <QuoteModal lang={lang} onClose={() => setQuoteOpen(false)} onLock={lockQuote} /> : null}
+      <a
+        href={`https://wa.me/${PHONE_E164}`}
+        target="_blank"
+        rel="noreferrer"
+        className="fixed bottom-24 right-4 z-40 flex size-12 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg sm:bottom-6 sm:right-6"
+        aria-label="WhatsApp"
+      >
+        <MessageCircle className="size-6" />
+      </a>
       {notice ? (
         <div
           role="status"
