@@ -396,6 +396,9 @@ export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView
           </div>
           <Contacts />
         </div>
+        <p className="mx-auto max-w-6xl border-t border-line px-5 py-4 text-xs text-muted">
+          © {new Date().getFullYear()} NOVA. {lang === "ru" ? "Все права защищены." : lang === "sr" ? "Sva prava zadržana." : "All rights reserved."}
+        </p>
       </footer>
 
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/95 p-3 backdrop-blur sm:hidden">
