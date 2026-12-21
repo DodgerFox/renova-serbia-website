@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Check, ChevronDown, ChevronLeft, ChevronRight, Mail, Menu, MessageCircle, Phone, Ruler, Send, X } from "lucide-react";
+import { ArrowUpRight, Check, ChevronDown, ChevronLeft, ChevronRight, ClipboardList, HardHat, KeyRound, Mail, Menu, MessageCircle, Phone, Ruler, Send, X } from "lucide-react";
 import { articlesPath, getArticlePath, categories, journalCopy, type ArticleCardView } from "@/data/journal";
 import { clientsCopy, clientsPath } from "@/data/clients-paths";
 import { commercialMore, commercialNav, commercialPath } from "@/data/commercial-paths";
@@ -202,13 +202,21 @@ export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView
         <section id="process" className="mx-auto max-w-6xl px-5 py-16">
           <h2 className="font-display text-4xl font-bold">{copy.processTitle}</h2>
           <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {steps.map((step) => (
-              <li key={step.n} className="rounded-card border border-line bg-cream p-5">
-                <span className="font-display text-sm font-bold text-copper-text">{step.n}</span>
-                <h3 className="mt-3 font-display text-2xl font-bold">{step.title[lang]}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{step.text[lang]}</p>
-              </li>
-            ))}
+            {steps.map((step) => {
+              const Icon = step.n === "01" ? Ruler : step.n === "02" ? ClipboardList : step.n === "03" ? HardHat : KeyRound;
+              return (
+                <li key={step.n} className="rounded-card border border-line bg-cream p-5">
+                  <div className="flex items-center justify-between">
+                    <span className="font-display text-sm font-bold text-copper-text">{step.n}</span>
+                    <span className="flex size-10 items-center justify-center rounded-full bg-copper/10 text-copper-text">
+                      <Icon className="size-5" strokeWidth={1.75} />
+                    </span>
+                  </div>
+                  <h3 className="mt-3 font-display text-2xl font-bold">{step.title[lang]}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{step.text[lang]}</p>
+                </li>
+              );
+            })}
           </ol>
           <ul className="mt-8 grid gap-3 sm:grid-cols-2">
             {included.map((line) => (
