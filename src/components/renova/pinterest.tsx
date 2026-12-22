@@ -234,6 +234,11 @@ export function PinterestLanding({ lang }: { lang: Lang }) {
           ))}
         </ol>
 
+        <section className="mt-12 rounded-card border border-line bg-cream p-6">
+          <h2 className="font-display text-2xl font-bold">{lang === "ru" ? "Думаете, это дорого?" : lang === "sr" ? "Mislite da je skupo?" : "Think it's expensive?"}</h2>
+          <p className="mt-3 text-muted">{lang === "ru" ? "Подберём решения под ваш бюджет. Покажем, где можно сэкономить без потери вида, а где лучше не экономить. Смета прозрачная — видите, за что платите." : lang === "sr" ? "Odabraćemo rešenja za vaš budžet. Pokazaćemo gde se može uštedeti bez gubitka izgleda, a gde ne. Predračun je jasan — vidite za šta plaćate." : "We'll pick solutions for your budget. We'll show where you can save without losing the look, and where not to. The quote is clear — you see what you pay for."}</p>
+        </section>
+
         <Form lang={lang} />
 
         <ul className="mt-8 flex flex-wrap gap-3 text-sm text-muted">
