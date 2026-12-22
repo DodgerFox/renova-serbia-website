@@ -108,45 +108,37 @@ const copy = {
 };
 
 function PinterestPins({ lang }: { lang: Lang }) {
+  const [apartment, setApartment] = useState<string[]>([]);
+  const [home, setHome] = useState<string[]>([]);
+
   useEffect(() => {
-    const id = "pinterest-pinit";
-    if (document.getElementById(id)) {
-      const w = window as unknown as { PinUtils?: { build: () => void } };
-      if (w.PinUtils) w.PinUtils.build();
-      return;
+    async function load(name: string, setter: (urls: string[]) => void) {
+      try {
+        const res = await fetch(`https://widgets.pinterest.com/v3/pidgets/boards/limmeco/${encodeURIComponent(name)}/pins/`);
+        const data = await res.json();
+        const urls = (data?.data?.pins ?? []).slice(0, 8).map((p: { images?: { "236x"?: { url: string } } }) => p.images?.["236x"]?.url).filter(Boolean);
+        setter(urls);
+      } catch {
+        setter([]);
+      }
     }
-    const script = document.createElement("script");
-    script.id = id;
-    script.src = "https://assets.pinterest.com/js/pinit.js";
-    script.async = true;
-    script.defer = true;
-    script.setAttribute("data-pin-build", "doBuild");
-    (window as unknown as { doBuild?: () => void }).doBuild = () => {
-      const w = window as unknown as { PinUtils?: { build: () => void } };
-      if (w.PinUtils) w.PinUtils.build();
-    };
-    document.body.appendChild(script);
+    load("интерьер-квартиры", setApartment);
+    load("интерьер-дома", setHome);
   }, []);
+
+  const grid = (urls: string[]) => (
+    <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      {urls.length ? urls.map((url) => (
+        <img key={url} src={url} alt="" className="aspect-[3/4] w-full rounded-card object-cover" loading="lazy" />
+      )) : null}
+    </div>
+  );
 
   return (
     <div className="mt-8">
-      <a
-        data-pin-do="embedBoard"
-        data-pin-board-width="900"
-        data-pin-scale-height="320"
-        data-pin-scale-width="100"
-        href={board}
-      />
+      {grid(apartment)}
       <h2 className="mt-10 font-display text-2xl font-bold sm:text-3xl">{lang === "ru" ? "Интерьер дома" : lang === "sr" ? "Enterijer kuće" : "Home interior"}</h2>
-      <div className="mt-4">
-        <a
-          data-pin-do="embedBoard"
-          data-pin-board-width="900"
-          data-pin-scale-height="280"
-          data-pin-scale-width="100"
-          href={homeBoard}
-        />
-      </div>
+      {grid(home)}
     </div>
   );
 }
