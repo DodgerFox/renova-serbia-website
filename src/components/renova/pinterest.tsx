@@ -248,7 +248,7 @@ export function PinterestLanding({ lang }: { lang: Lang }) {
         <p className="text-sm font-semibold uppercase tracking-widest text-copper">{c.kicker}</p>
         <h1 className="mt-3 flex flex-wrap items-center gap-3 font-display text-4xl font-bold leading-tight sm:text-5xl">
           {lang === "ru" ? "Ремонт как в" : lang === "sr" ? "Renoviranje kao na" : "Renovation like on"}
-          <img src="/pinterest-logo.png" alt="Pinterest" className="h-8 sm:h-10" />
+          <img src="/pinterest-logo.svg" alt="Pinterest" className="h-8 sm:h-10" />
         </h1>
         <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">{c.lead}</p>
 

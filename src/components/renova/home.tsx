@@ -303,7 +303,7 @@ export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 className="flex flex-wrap items-center gap-3 font-display text-4xl font-bold">
               {lang === "ru" ? "Интерьеры как в" : lang === "sr" ? "Enterijeri kao na" : "Interiors like on"}
-              <img src="/pinterest-logo.png" alt="Pinterest" className="h-7" />
+              <img src="/pinterest-logo.svg" alt="Pinterest" className="h-7" />
             </h2>
             <a href={pinterestPath(lang)} className="inline-flex items-center gap-2 text-sm font-semibold text-copper-text">
               {lang === "ru" ? "Смотреть" : lang === "sr" ? "Pogledaj" : "See"}
