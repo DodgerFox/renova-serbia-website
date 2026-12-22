@@ -142,60 +142,6 @@ function PinterestPins({ lang }: { lang: Lang }) {
     </div>
   );
 }
-    <div className="mt-8 pinterest-hide-profile">
-      <style>{`
-        .pinterest-hide-profile span[class*="_hd"],
-        .pinterest-hide-profile span[class*="_header"],
-        .pinterest-hide-profile [data-pin-log="embed_header"],
-        .pinterest-hide-profile > span > span:first-child > a,
-        .pinterest-hide-profile > a + span > span:first-child {
-          display: none !important;
-        }
-        .pinterest-hide-profile span[class*="_bd"],
-        .pinterest-hide-profile > span > span:last-child {
-          margin-top: 0 !important;
-        }
-        .pinterest-card {
-          overflow: hidden;
-          border-radius: 1.25rem;
-          border: 1px solid var(--color-line, #e5e2dc);
-          background: var(--color-cream, #f7f4ef);
-        }
-        .pinterest-card > span,
-        .pinterest-card > a + span {
-          display: block !important;
-          width: 100% !important;
-        }
-      `}</style>
-
-      <div className="pinterest-card">
-        <a
-          data-pin-do="embedBoard"
-          data-pin-board-width="900"
-          data-pin-scale-height="360"
-          data-pin-scale-width="100"
-          href={board}
-          className="block"
-        />
-      </div>
-
-      <h2 className="mt-10 font-display text-2xl font-bold sm:text-3xl">{lang === "ru" ? "Интерьер дома" : lang === "sr" ? "Enterijer kuće" : "Home interior"}</h2>
-      <div className="mt-4 pinterest-card">
-        <a
-          data-pin-do="embedBoard"
-          data-pin-board-width="900"
-          data-pin-scale-height="280"
-          data-pin-scale-width="100"
-          href={homeBoard}
-          className="block"
-        />
-      </div>
-    </div>
-  );
-}
-    </div>
-  );
-}
 
 function Form({ lang }: { lang: Lang }) {
   const c = copy[lang];
