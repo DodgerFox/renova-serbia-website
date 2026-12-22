@@ -5,6 +5,7 @@ export const clientsPath = (lang: Lang) => (lang === "ru" ? "/clients" : `/${lan
 export const lightPath = (lang: Lang) => `${clientsPath(lang)}/light`;
 export const estimatePath = (lang: Lang) => `${clientsPath(lang)}/estimate`;
 export const pinterestPath = (lang: Lang) => (lang === "ru" ? "/pinterest" : `/${lang}/pinterest`);
+export const referralPath = (lang: Lang) => (lang === "ru" ? "/referral" : `/${lang}/referral`);
 
 type Copy = {
   nav: string;

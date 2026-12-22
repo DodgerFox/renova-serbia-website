@@ -1,6 +1,6 @@
 // Server-only: reads the full article list (see src/data/articles.ts).
 import { getArticlePath, articles, articlesPath, categories, categoryPath } from "@/data/articles";
-import { clientsPath, estimatePath, lightPath, pinterestPath } from "@/data/clients-paths";
+import { clientsPath, estimatePath, lightPath, pinterestPath, referralPath } from "@/data/clients-paths";
 import { commercialKinds, commercialPath } from "@/data/commercial-paths";
 import { serviceIds, servicePath, servicesHubPath } from "@/data/service-paths";
 import type { Lang } from "@/data/site";
@@ -39,6 +39,7 @@ export function sitemapXml(origin: string) {
   }
   journal(clientsPath, "0.7");
   journal(pinterestPath, "0.8");
+  journal(referralPath, "0.7");
   journal(lightPath, "0.7");
   journal(estimatePath, "0.7");
   for (const category of categories) {
