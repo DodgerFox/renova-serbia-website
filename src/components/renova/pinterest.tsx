@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { ArrowLeft, ArrowRight, Check, Phone } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, KeyRound, Phone, Wallet } from "lucide-react";
 import { PHONE_DISPLAY, PHONE_E164, type Lang } from "@/data/site";
 
 const homeOf = { ru: "/", en: "/en", sr: "/sr" } as const;
@@ -339,12 +339,14 @@ export function PinterestLanding({ lang }: { lang: Lang }) {
         </ol>
 
         <section className="mt-10 rounded-card bg-ink p-6 text-cream">
-          <h2 className="font-display text-2xl font-bold">{lang === "ru" ? "Воплотим мечту под ключ" : lang === "sr" ? "Ostvarujemo san ključ u ruke" : "We'll make the dream turnkey"}</h2>
+          <KeyRound className="size-8 text-copper" />
+          <h2 className="mt-3 font-display text-2xl font-bold">{lang === "ru" ? "Воплотим мечту под ключ" : lang === "sr" ? "Ostvarujemo san ključ u ruke" : "We'll make the dream turnkey"}</h2>
           <p className="mt-3 leading-relaxed text-sand">{lang === "ru" ? "От референса до ключей. Берём на себя демонтаж, электрику, сантехнику, штукатурку, плитку, покраску и финальную сборку. Вам остаётся выбрать картинку и принять работу." : lang === "sr" ? "Od reference do ključeva. Preuzimamo demontažu, elektriku, vodovod, malter, pločice, krečenje i finalno stilizovanje. Vama ostaje da izaberete sliku i primite rad." : "From reference to keys. We handle demolition, electrics, plumbing, plaster, tile, paint and final styling. You pick the picture and accept the work."}</p>
         </section>
 
         <section className="mt-10 rounded-card border border-copper/30 bg-copper/5 p-6">
-          <h2 className="font-display text-2xl font-bold">{lang === "ru" ? "Думаете, это дорого?" : lang === "sr" ? "Mislite da je skupo?" : "Think it's expensive?"}</h2>
+          <Wallet className="size-8 text-copper" />
+          <h2 className="mt-3 font-display text-2xl font-bold">{lang === "ru" ? "Думаете, это дорого?" : lang === "sr" ? "Mislite da je skupo?" : "Think it's expensive?"}</h2>
           <p className="mt-3 leading-relaxed text-muted">{lang === "ru" ? "Подберём решения под ваш бюджет. Покажем, где можно сэкономить без потери вида, а где лучше не экономить. Смета прозрачная — видите, за что платите." : lang === "sr" ? "Odabraćemo rešenja za vaš budžet. Pokazaćemo gde se može uštedeti bez gubitka izgleda, a gde ne. Predračun je jasan — vidite za šta plaćate." : "We'll pick solutions for your budget. We'll show where you can save without losing the look, and where not to. The quote is clear — you see what you pay for."}</p>
         </section>
 
