@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Check, ChevronDown, ChevronLeft, ChevronRight, ClipboardList, HardHat, KeyRound, Mail, Menu, MessageCircle, Phone, Ruler, Send, Star, X } from "lucide-react";
 import { articlesPath, getArticlePath, categories, journalCopy, type ArticleCardView } from "@/data/journal";
-import { clientsCopy, clientsPath } from "@/data/clients-paths";
+import { clientsCopy, clientsPath, pinterestPath } from "@/data/clients-paths";
 import { commercialMore, commercialNav, commercialPath } from "@/data/commercial-paths";
 import { allServicesLabel, footerServiceIds, serviceNav, servicePath, servicesHubPath, servicesLabel } from "@/data/service-paths";
 import { sendLead } from "@/lib/lead";
@@ -289,6 +289,22 @@ export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView
               </figure>
             ))}
           </div>
+        </section>
+
+        <section className="mx-auto max-w-6xl px-5 py-16">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 className="font-display text-4xl font-bold">{lang === "ru" ? "Интерьеры как в Pinterest" : lang === "sr" ? "Enterijeri kao na Pinterestu" : "Interiors like on Pinterest"}</h2>
+            <a href={pinterestPath(lang)} className="inline-flex items-center gap-2 text-sm font-semibold text-copper-text">
+              {lang === "ru" ? "Смотреть" : lang === "sr" ? "Pogledaj" : "See"}
+              <ArrowUpRight className="size-4" />
+            </a>
+          </div>
+          <p className="mt-3 max-w-lg text-muted">{lang === "ru" ? "Соберём референсы и сделаем квартиру как на картинке." : lang === "sr" ? "Skupljamo reference i pravimo stan kao na slici." : "We collect references and make the apartment look like the picture."}</p>
+          <a href={pinterestPath(lang)} className="mt-8 grid grid-cols-2 gap-2 overflow-hidden rounded-card sm:grid-cols-4">
+            {["/photos/pinterest/living.jpg", "/photos/pinterest/kitchen.jpg", "/photos/pinterest/bath.jpg", "/photos/pinterest/bedroom.jpg"].map((src) => (
+              <img key={src} src={src} alt="" className="aspect-square object-cover" loading="lazy" />
+            ))}
+          </a>
         </section>
 
         <section id="work" className="bg-ink text-cream">
