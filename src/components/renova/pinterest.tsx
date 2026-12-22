@@ -1,14 +1,13 @@
-import { useState } from "react";
-import { ArrowLeft, ArrowRight, Check, Phone } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Check, Phone } from "lucide-react";
 import { PHONE_DISPLAY, PHONE_E164, type Lang } from "@/data/site";
 
 const homeOf = { ru: "/", en: "/en", sr: "/sr" } as const;
 
-const slides = [
-  { src: "/photos/pinterest/living.jpg", title: { ru: "Гостиная", en: "Living room", sr: "Dnevna soba" } },
-  { src: "/photos/pinterest/kitchen.jpg", title: { ru: "Кухня", en: "Kitchen", sr: "Kuhinja" } },
-  { src: "/photos/pinterest/bath.jpg", title: { ru: "Ванная", en: "Bathroom", sr: "Kupatilo" } },
-  { src: "/photos/pinterest/bedroom.jpg", title: { ru: "Спальня", en: "Bedroom", sr: "Spavaća soba" } },
+// Public Pinterest boards with interior inspiration. Replace with your own boards.
+const boards = [
+  { url: "https://www.pinterest.com/fancy_house/modern-apartment-interior-design-and-decorating-id/", title: { ru: "Современные квартиры", en: "Modern apartments", sr: "Moderni stanovi" } },
+  { url: "https://www.pinterest.com/siimplystyledhomes/apartment-decorating-ideas/", title: { ru: "Идеи для квартир", en: "Apartment ideas", sr: "Ideje za stanove" } },
 ];
 
 const stages = {
@@ -41,6 +40,7 @@ const copy = {
     h1: "Ремонт как в Pinterest",
     lead: "Соберём референсы, переведём их в реальные материалы и сделаем квартиру, которая выглядит как на картинке. Белград и Нови-Сад.",
     stages: "Как это работает",
+    boards: "Референсы с Pinterest",
     cta: "Записаться на замер",
     formLead: "Телефон или Telegram — перезвоним и обсудим референсы.",
     sent: "Заявка ушла. Напишем в ближайшее время.",
@@ -50,6 +50,7 @@ const copy = {
     h1: "Renovation like on Pinterest",
     lead: "We collect references, turn them into real materials, and make the apartment look like the picture. Belgrade and Novi Sad.",
     stages: "How it works",
+    boards: "References from Pinterest",
     cta: "Book a measure",
     formLead: "Phone or Telegram — we’ll call and talk through the references.",
     sent: "Request sent. We’ll write back shortly.",
@@ -59,37 +60,39 @@ const copy = {
     h1: "Renoviranje kao na Pinterestu",
     lead: "Skupljamo reference, pretvaramo ih u stvarne materijale i pravimo stan koji izgleda kao na slici. Beograd i Novi Sad.",
     stages: "Kako radi",
+    boards: "Reference sa Pinteresta",
     cta: "Zakažite merenje",
     formLead: "Telefon ili Telegram — javićemo se i proći ćemo reference.",
     sent: "Zahtev je poslat. Javićemo se uskoro.",
   },
 };
 
-function Slider() {
-  const [index, setIndex] = useState(0);
-  const slide = slides[index];
-  const prev = () => setIndex((i) => (i === 0 ? slides.length - 1 : i - 1));
-  const next = () => setIndex((i) => (i === slides.length - 1 ? 0 : i + 1));
+function PinterestBoards({ lang }: { lang: Lang }) {
+  useEffect(() => {
+    const existing = document.querySelector('script[src*="pinit.js"]');
+    if (existing) return;
+    const script = document.createElement("script");
+    script.src = "https://assets.pinterest.com/js/pinit.js";
+    script.async = true;
+    script.defer = true;
+    document.body.appendChild(script);
+  }, []);
 
   return (
-    <div className="relative mt-8 overflow-hidden rounded-card bg-ink">
-      <img src={slide.src} alt={slide.title.ru} className="aspect-[16/9] w-full object-cover" />
-      <div className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-black/60 to-transparent p-4">
-        <span className="font-display text-lg font-bold text-white">{slide.title.ru}</span>
-        <div className="flex gap-2">
-          <button type="button" onClick={prev} className="grid size-10 place-items-center rounded-full bg-white/90 text-ink" aria-label="Prev">
-            <ArrowLeft className="size-5" />
-          </button>
-          <button type="button" onClick={next} className="grid size-10 place-items-center rounded-full bg-white/90 text-ink" aria-label="Next">
-            <ArrowRight className="size-5" />
-          </button>
+    <div className="mt-8 grid gap-6">
+      {boards.map((board) => (
+        <div key={board.url}>
+          <h3 className="font-display text-xl font-bold">{board.title[lang]}</h3>
+          <a
+            data-pin-do="embedBoard"
+            data-pin-board-width="900"
+            data-pin-scale-height="320"
+            data-pin-scale-width="100"
+            href={board.url}
+            className="mt-3 block"
+          />
         </div>
-      </div>
-      <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-1.5">
-        {slides.map((_, i) => (
-          <button key={i} type="button" onClick={() => setIndex(i)} className={`size-2 rounded-full ${i === index ? "bg-white" : "bg-white/40"}`} aria-label={`Slide ${i + 1}`} />
-        ))}
-      </div>
+      ))}
     </div>
   );
 }
@@ -157,7 +160,8 @@ export function PinterestLanding({ lang }: { lang: Lang }) {
         <h1 className="mt-3 font-display text-4xl font-bold">{c.h1}</h1>
         <p className="mt-4 text-lg text-muted">{c.lead}</p>
 
-        <Slider />
+        <h2 className="mt-12 font-display text-3xl font-bold">{c.boards}</h2>
+        <PinterestBoards lang={lang} />
 
         <h2 className="mt-12 font-display text-3xl font-bold">{c.stages}</h2>
         <ol className="mt-6 grid gap-4">
