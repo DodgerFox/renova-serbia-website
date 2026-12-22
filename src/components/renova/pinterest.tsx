@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { ArrowLeft, ArrowRight, Check, KeyRound, Phone, Wallet } from "lucide-react";
 import { PHONE_DISPLAY, PHONE_E164, type Lang } from "@/data/site";
 
@@ -46,7 +46,9 @@ function HeroSlider() {
   );
 }
 
-// Local interior references. Replace with your own photos.
+// Public Pinterest boards with interior inspiration. Replace with your own boards.
+const board = "https://www.pinterest.com/limmeco/%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%8C%D0%B5%D1%80-%D0%BA%D0%B2%D0%B0%D1%80%D1%82%D0%B8%D1%80%D1%8B/";
+const homeBoard = "https://www.pinterest.com/limmeco/%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%8C%D0%B5%D1%80-%D0%B4%D0%BE%D0%BC%D0%B0/";
 
 const stages = {
   ru: [
@@ -106,21 +108,68 @@ const copy = {
 };
 
 function PinterestPins({ lang }: { lang: Lang }) {
+  useEffect(() => {
+    const existing = document.querySelector('script[src*="pinit.js"]');
+    if (existing) return;
+    const script = document.createElement("script");
+    script.src = "https://assets.pinterest.com/js/pinit.js";
+    script.async = true;
+    script.defer = true;
+    document.body.appendChild(script);
+  }, []);
+
   return (
-    <div className="mt-8">
-      <h2 className="mt-10 font-display text-2xl font-bold sm:text-3xl">{lang === "ru" ? "Интерьер квартиры" : lang === "sr" ? "Enterijer stana" : "Apartment interior"}</h2>
-      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {["living", "kitchen", "bath", "bedroom"].map((name) => (
-          <img key={name} src={`/photos/pinterest/${name}.jpg`} alt="" className="aspect-[3/4] w-full rounded-card object-cover" loading="lazy" />
-        ))}
+    <div className="mt-8 pinterest-hide-profile">
+      <style>{`
+        .pinterest-hide-profile span[class*="_hd"],
+        .pinterest-hide-profile span[class*="_header"],
+        .pinterest-hide-profile [data-pin-log="embed_header"],
+        .pinterest-hide-profile > span > span:first-child > a,
+        .pinterest-hide-profile > a + span > span:first-child {
+          display: none !important;
+        }
+        .pinterest-hide-profile span[class*="_bd"],
+        .pinterest-hide-profile > span > span:last-child {
+          margin-top: 0 !important;
+        }
+        .pinterest-card {
+          overflow: hidden;
+          border-radius: 1.25rem;
+          border: 1px solid var(--color-line, #e5e2dc);
+          background: var(--color-cream, #f7f4ef);
+        }
+        .pinterest-card > span,
+        .pinterest-card > a + span {
+          display: block !important;
+          width: 100% !important;
+        }
+      `}</style>
+
+      <div className="pinterest-card">
+        <a
+          data-pin-do="embedBoard"
+          data-pin-board-width="900"
+          data-pin-scale-height="360"
+          data-pin-scale-width="100"
+          href={board}
+          className="block"
+        />
       </div>
 
       <h2 className="mt-10 font-display text-2xl font-bold sm:text-3xl">{lang === "ru" ? "Интерьер дома" : lang === "sr" ? "Enterijer kuće" : "Home interior"}</h2>
-      <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {["bedroom", "living", "kitchen", "bath"].map((name) => (
-          <img key={name} src={`/photos/pinterest/${name}.jpg`} alt="" className="aspect-[3/4] w-full rounded-card object-cover" loading="lazy" />
-        ))}
+      <div className="mt-4 pinterest-card">
+        <a
+          data-pin-do="embedBoard"
+          data-pin-board-width="900"
+          data-pin-scale-height="280"
+          data-pin-scale-width="100"
+          href={homeBoard}
+          className="block"
+        />
       </div>
+    </div>
+  );
+}
     </div>
   );
 }
