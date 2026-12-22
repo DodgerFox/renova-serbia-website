@@ -108,85 +108,37 @@ const copy = {
 };
 
 function PinterestPins({ lang }: { lang: Lang }) {
-  const [el, setEl] = useState<HTMLDivElement | null>(null);
+  const [apartment, setApartment] = useState<string[]>([]);
+  const [home, setHome] = useState<string[]>([]);
 
   useEffect(() => {
-    if (!el) return;
-    let cancelled = false;
-
-    function build() {
-      if (cancelled) return;
-      const w = window as unknown as { PinUtils?: { build: () => void } };
-      if (w.PinUtils) w.PinUtils.build();
+    async function load(board: string, setter: (urls: string[]) => void) {
+      try {
+        const res = await fetch(`https://widgets.pinterest.com/v3/pidgets/boards/limmeco/${encodeURIComponent(board)}/pins/`);
+        const data = await res.json();
+        const urls = (data?.data?.pins ?? []).slice(0, 8).map((p: { images?: { "236x"?: { url: string } } }) => p.images?.["236x"]?.url).filter(Boolean);
+        setter(urls);
+      } catch {
+        setter([]);
+      }
     }
+    load("интерьер-квартиры", setApartment);
+    load("интерьер-дома", setHome);
+  }, []);
 
-    const existing = document.querySelector('script[src*="pinit.js"]') as HTMLScriptElement | null;
-    if (existing && (window as unknown as { PinUtils?: unknown }).PinUtils) {
-      build();
-    } else if (existing) {
-      existing.addEventListener("load", build);
-    } else {
-      const script = document.createElement("script");
-      script.src = "https://assets.pinterest.com/js/pinit.js";
-      script.async = true;
-      script.defer = true;
-      script.onload = build;
-      document.body.appendChild(script);
-    }
-
-    return () => { cancelled = true; };
-  }, [el]);
+  const grid = (urls: string[]) => (
+    <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      {urls.map((url) => (
+        <img key={url} src={url} alt="" className="aspect-[3/4] w-full rounded-card object-cover" loading="lazy" />
+      ))}
+    </div>
+  );
 
   return (
-    <div ref={setEl} className="mt-8 pinterest-hide-profile">
-      <style>{`
-        .pinterest-hide-profile span[class*="_hd"],
-        .pinterest-hide-profile span[class*="_header"],
-        .pinterest-hide-profile [data-pin-log="embed_header"],
-        .pinterest-hide-profile > span > span:first-child > a,
-        .pinterest-hide-profile > a + span > span:first-child {
-          display: none !important;
-        }
-        .pinterest-hide-profile span[class*="_bd"],
-        .pinterest-hide-profile > span > span:last-child {
-          margin-top: 0 !important;
-        }
-        .pinterest-card {
-          overflow: hidden;
-          border-radius: 1.25rem;
-          border: 1px solid var(--color-line, #e5e2dc);
-          background: var(--color-cream, #f7f4ef);
-          min-height: 200px;
-        }
-        .pinterest-card > span,
-        .pinterest-card > a + span {
-          display: block !important;
-          width: 100% !important;
-        }
-      `}</style>
-
-      <div className="pinterest-card">
-        <a
-          data-pin-do="embedBoard"
-          data-pin-board-width="900"
-          data-pin-scale-height="360"
-          data-pin-scale-width="100"
-          href={board}
-          className="block"
-        />
-      </div>
-
+    <div className="mt-8">
+      {apartment.length ? grid(apartment) : null}
       <h2 className="mt-10 font-display text-2xl font-bold sm:text-3xl">{lang === "ru" ? "Интерьер дома" : lang === "sr" ? "Enterijer kuće" : "Home interior"}</h2>
-      <div className="mt-4 pinterest-card">
-        <a
-          data-pin-do="embedBoard"
-          data-pin-board-width="900"
-          data-pin-scale-height="280"
-          data-pin-scale-width="100"
-          href={homeBoard}
-          className="block"
-        />
-      </div>
+      {home.length ? grid(home) : null}
     </div>
   );
 }
