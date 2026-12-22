@@ -173,7 +173,7 @@ function Form({ lang }: { lang: Lang }) {
   }
 
   return (
-    <form onSubmit={submit} className="mt-8 grid gap-3 rounded-card border border-line bg-cream p-5">
+    <form id="request" onSubmit={submit} className="mt-10 grid gap-3 rounded-card border border-line bg-cream p-5">
       <p className="text-sm text-muted">{c.formLead}</p>
       <input
         required
@@ -210,43 +210,51 @@ export function PinterestLanding({ lang }: { lang: Lang }) {
           </a>
         </div>
       </header>
-      <main className="mx-auto max-w-3xl px-5 py-12">
+      <main className="mx-auto max-w-3xl px-5 py-10 pb-24">
         <p className="text-sm font-semibold uppercase tracking-widest text-copper">{c.kicker}</p>
-        <h1 className="mt-3 flex flex-wrap items-center gap-3 font-display text-4xl font-bold">
+        <h1 className="mt-3 flex flex-wrap items-center gap-3 font-display text-4xl font-bold leading-tight sm:text-5xl">
           {lang === "ru" ? "Ремонт как в" : lang === "sr" ? "Renoviranje kao na" : "Renovation like on"}
-          <img src="/pinterest-logo.png" alt="Pinterest" className="h-8" />
+          <img src="/pinterest-logo.png" alt="Pinterest" className="h-8 sm:h-10" />
         </h1>
-        <p className="mt-4 text-lg text-muted">{c.lead}</p>
+        <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">{c.lead}</p>
 
-        <h2 className="mt-12 font-display text-3xl font-bold">{c.boards}</h2>
+        <ul className="mt-6 flex flex-wrap gap-2">
+          {(lang === "ru" ? ["Белград и Нови-Сад", "50/50 по этапам", "Замер бесплатно"] : lang === "sr" ? ["Beograd i Novi Sad", "50/50 po fazama", "Merenje besplatno"] : ["Belgrade and Novi Sad", "50/50 by stage", "Measure free"]).map((item) => (
+            <li key={item} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-cream px-3 py-1.5 text-sm">
+              <Check className="size-3.5 text-copper" />
+              {item}
+            </li>
+          ))}
+        </ul>
+
+        <h2 className="mt-12 font-display text-2xl font-bold sm:text-3xl">{c.boards}</h2>
         <PinterestPins />
 
-        <h2 className="mt-16 font-display text-3xl font-bold">{c.stages}</h2>
-        <ol className="mt-6 grid gap-3">
+        <h2 className="mt-14 font-display text-2xl font-bold sm:text-3xl">{c.stages}</h2>
+        <ol className="mt-5 grid gap-3">
           {list.map((stage, index) => (
             <li key={stage.title} className="flex gap-4 rounded-card border border-line bg-cream p-4">
-              <span className="grid size-8 shrink-0 place-items-center rounded-full bg-ink font-display text-sm font-bold text-cream">{index + 1}</span>
+              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-ink font-display text-sm font-bold text-cream">{index + 1}</span>
               <div className="min-w-0">
                 <h3 className="font-display text-lg font-bold">{stage.title}</h3>
-                <p className="mt-1 text-sm text-muted">{stage.text}</p>
+                <p className="mt-1 text-sm leading-relaxed text-muted">{stage.text}</p>
               </div>
             </li>
           ))}
         </ol>
 
-        <section className="mt-12 rounded-card border border-line bg-cream p-6">
+        <section className="mt-10 rounded-card border border-copper/30 bg-copper/5 p-6">
           <h2 className="font-display text-2xl font-bold">{lang === "ru" ? "Думаете, это дорого?" : lang === "sr" ? "Mislite da je skupo?" : "Think it's expensive?"}</h2>
-          <p className="mt-3 text-muted">{lang === "ru" ? "Подберём решения под ваш бюджет. Покажем, где можно сэкономить без потери вида, а где лучше не экономить. Смета прозрачная — видите, за что платите." : lang === "sr" ? "Odabraćemo rešenja za vaš budžet. Pokazaćemo gde se može uštedeti bez gubitka izgleda, a gde ne. Predračun je jasan — vidite za šta plaćate." : "We'll pick solutions for your budget. We'll show where you can save without losing the look, and where not to. The quote is clear — you see what you pay for."}</p>
+          <p className="mt-3 leading-relaxed text-muted">{lang === "ru" ? "Подберём решения под ваш бюджет. Покажем, где можно сэкономить без потери вида, а где лучше не экономить. Смета прозрачная — видите, за что платите." : lang === "sr" ? "Odabraćemo rešenja za vaš budžet. Pokazaćemo gde se može uštedeti bez gubitka izgleda, a gde ne. Predračun je jasan — vidite za šta plaćate." : "We'll pick solutions for your budget. We'll show where you can save without losing the look, and where not to. The quote is clear — you see what you pay for."}</p>
         </section>
 
         <Form lang={lang} />
-
-        <ul className="mt-8 flex flex-wrap gap-3 text-sm text-muted">
-          <li className="inline-flex items-center gap-1"><Check className="size-4 text-copper" /> Белград и Нови-Сад</li>
-          <li className="inline-flex items-center gap-1"><Check className="size-4 text-copper" /> 50/50 по этапам</li>
-          <li className="inline-flex items-center gap-1"><Check className="size-4 text-copper" /> Замер бесплатно</li>
-        </ul>
       </main>
-    </div>
+
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper/95 p-3 backdrop-blur sm:hidden">
+        <a href="#request" className="flex h-12 items-center justify-center rounded-full bg-copper font-semibold text-cream">
+          {c.cta}
+        </a>
+      </div>
   );
 }
