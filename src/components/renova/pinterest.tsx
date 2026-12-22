@@ -301,5 +301,19 @@ export function PinterestLanding({ lang }: { lang: Lang }) {
           {c.cta}
         </a>
       </div>
+
+      <footer className="border-t border-line">
+        <div className="mx-auto flex max-w-3xl flex-col gap-2 px-5 py-8 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="font-display font-bold">NOVA</p>
+            <p className="text-sm text-muted">{lang === "ru" ? "Ремонт квартир в Белграде и Нови-Саде" : lang === "sr" ? "Renoviranje stanova u Beogradu i Novom Sadu" : "Apartment renovation in Belgrade and Novi Sad"}</p>
+          </div>
+          <a href={`tel:+${PHONE_E164}`} className="text-sm font-semibold text-copper-text">{PHONE_DISPLAY}</a>
+        </div>
+        <p className="mx-auto max-w-3xl border-t border-line px-5 py-4 text-xs text-muted">
+          © {new Date().getFullYear()} NOVA. {lang === "ru" ? "Все права защищены." : lang === "sr" ? "Sva prava zadržana." : "All rights reserved."}
+        </p>
+      </footer>
+    </div>
   );
 }
