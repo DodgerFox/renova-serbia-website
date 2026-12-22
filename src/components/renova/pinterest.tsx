@@ -84,7 +84,7 @@ function PinterestPins() {
   }, []);
 
   return (
-    <div className="mt-8 grid gap-8 pinterest-hide-profile">
+    <div className="mt-8 pinterest-hide-profile">
       <style>{`
         .pinterest-hide-profile span[class*="_hd"],
         .pinterest-hide-profile span[class*="_header"],
@@ -97,26 +97,55 @@ function PinterestPins() {
         .pinterest-hide-profile > span > span:last-child {
           margin-top: 0 !important;
         }
+        .pinterest-card {
+          overflow: hidden;
+          border-radius: 1.25rem;
+          border: 1px solid var(--color-line, #e5e2dc);
+          background: var(--color-cream, #f7f4ef);
+        }
+        .pinterest-card > span,
+        .pinterest-card > a + span {
+          display: block !important;
+          width: 100% !important;
+        }
       `}</style>
-      <a
-        data-pin-do="embedBoard"
-        data-pin-board-width="900"
-        data-pin-scale-height="400"
-        data-pin-scale-width="100"
-        href={board}
-        className="block"
-      />
-      <a
-        data-pin-do="embedBoard"
-        data-pin-board-width="900"
-        data-pin-scale-height="320"
-        data-pin-scale-width="100"
-        href={kitchenBoard}
-        className="block"
-      />
-      <div className="grid gap-4 sm:grid-cols-2">
-        {pins.map((url) => (
-          <a key={url} data-pin-do="embedPin" href={url} />
+
+      <div className="pinterest-card">
+        <a
+          data-pin-do="embedBoard"
+          data-pin-board-width="900"
+          data-pin-scale-height="480"
+          data-pin-scale-width="120"
+          href={board}
+          className="block"
+        />
+      </div>
+
+      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        <div className="pinterest-card">
+          <a
+            data-pin-do="embedBoard"
+            data-pin-board-width="400"
+            data-pin-scale-height="360"
+            data-pin-scale-width="100"
+            href={kitchenBoard}
+            className="block"
+          />
+        </div>
+        <div className="grid gap-4">
+          {pins.slice(0, 2).map((url) => (
+            <div key={url} className="pinterest-card">
+              <a data-pin-do="embedPin" href={url} />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        {pins.slice(2).map((url) => (
+          <div key={url} className="pinterest-card">
+            <a data-pin-do="embedPin" href={url} />
+          </div>
         ))}
       </div>
     </div>
@@ -189,14 +218,14 @@ export function PinterestLanding({ lang }: { lang: Lang }) {
         <h2 className="mt-12 font-display text-3xl font-bold">{c.boards}</h2>
         <PinterestPins />
 
-        <h2 className="mt-12 font-display text-3xl font-bold">{c.stages}</h2>
-        <ol className="mt-6 grid gap-4">
+        <h2 className="mt-16 font-display text-3xl font-bold">{c.stages}</h2>
+        <ol className="mt-6 grid gap-3">
           {list.map((stage, index) => (
-            <li key={stage.title} className="flex gap-4 rounded-card border border-line bg-cream p-5">
+            <li key={stage.title} className="flex gap-4 rounded-card border border-line bg-cream p-4">
               <span className="grid size-8 shrink-0 place-items-center rounded-full bg-ink font-display text-sm font-bold text-cream">{index + 1}</span>
-              <div>
+              <div className="min-w-0">
                 <h3 className="font-display text-lg font-bold">{stage.title}</h3>
-                <p className="mt-1 text-muted">{stage.text}</p>
+                <p className="mt-1 text-sm text-muted">{stage.text}</p>
               </div>
             </li>
           ))}
