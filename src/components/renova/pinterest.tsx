@@ -47,13 +47,6 @@ function HeroSlider() {
 }
 
 // Public Pinterest boards with interior inspiration. Replace with your own boards.
-const pins = [
-  "https://www.pinterest.com/pin/46302702416515809/",
-  "https://www.pinterest.com/pin/856317316679351413/",
-  "https://www.pinterest.com/pin/166140673749236835/",
-  "https://www.pinterest.com/pin/4600145633935467072/",
-];
-
 const board = "https://www.pinterest.com/limmeco/%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%8C%D0%B5%D1%80-%D0%BA%D0%B2%D0%B0%D1%80%D1%82%D0%B8%D1%80%D1%8B/";
 const kitchenBoard = "https://www.pinterest.com/limmeco/%D1%81%D1%82%D0%B5%D0%BD%D0%B0-%D0%BA%D1%83%D1%85%D0%BD%D0%B8/";
 
@@ -163,24 +156,15 @@ function PinterestPins() {
         />
       </div>
 
-      <div className="mt-4 grid gap-4 sm:grid-cols-2">
-        <div className="pinterest-card">
-          <a
-            data-pin-do="embedBoard"
-            data-pin-board-width="400"
-            data-pin-scale-height="280"
-            data-pin-scale-width="90"
-            href={kitchenBoard}
-            className="block"
-          />
-        </div>
-        <div className="grid grid-cols-2 gap-4">
-          {pins.map((url) => (
-            <div key={url} className="pinterest-card">
-              <a data-pin-do="embedPin" href={url} />
-            </div>
-          ))}
-        </div>
+      <div className="mt-4 pinterest-card">
+        <a
+          data-pin-do="embedBoard"
+          data-pin-board-width="900"
+          data-pin-scale-height="280"
+          data-pin-scale-width="100"
+          href={kitchenBoard}
+          className="block"
+        />
       </div>
     </div>
   );
