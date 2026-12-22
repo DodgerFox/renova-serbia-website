@@ -48,7 +48,7 @@ function HeroSlider() {
 
 // Public Pinterest boards with interior inspiration. Replace with your own boards.
 const board = "https://www.pinterest.com/limmeco/%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%8C%D0%B5%D1%80-%D0%BA%D0%B2%D0%B0%D1%80%D1%82%D0%B8%D1%80%D1%8B/";
-const kitchenBoard = "https://www.pinterest.com/limmeco/%D1%81%D1%82%D0%B5%D0%BD%D0%B0-%D0%BA%D1%83%D1%85%D0%BD%D0%B8/";
+const homeBoard = "https://www.pinterest.com/limmeco/%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%8C%D0%B5%D1%80-%D0%B4%D0%BE%D0%BC%D0%B0/";
 
 const stages = {
   ru: [
@@ -107,7 +107,7 @@ const copy = {
   },
 };
 
-function PinterestPins() {
+function PinterestPins({ lang }: { lang: Lang }) {
   useEffect(() => {
     const existing = document.querySelector('script[src*="pinit.js"]');
     if (existing) return;
@@ -156,13 +156,14 @@ function PinterestPins() {
         />
       </div>
 
+      <h2 className="mt-10 font-display text-2xl font-bold sm:text-3xl">{lang === "ru" ? "Интерьер дома" : lang === "sr" ? "Enterijer kuće" : "Home interior"}</h2>
       <div className="mt-4 pinterest-card">
         <a
           data-pin-do="embedBoard"
           data-pin-board-width="900"
           data-pin-scale-height="280"
           data-pin-scale-width="100"
-          href={kitchenBoard}
+          href={homeBoard}
           className="block"
         />
       </div>
@@ -313,8 +314,8 @@ export function PinterestLanding({ lang }: { lang: Lang }) {
           ))}
         </ul>
 
-        <h2 className="mt-12 font-display text-2xl font-bold sm:text-3xl">{c.boards}</h2>
-        <PinterestPins />
+        <h2 className="mt-12 font-display text-2xl font-bold sm:text-3xl">{lang === "ru" ? "Интерьер квартиры" : lang === "sr" ? "Enterijer stana" : "Apartment interior"}</h2>
+        <PinterestPins lang={lang} />
 
         <a href="#request" className="mt-6 flex h-12 items-center justify-center rounded-full bg-copper font-semibold text-cream">
           {c.cta}
