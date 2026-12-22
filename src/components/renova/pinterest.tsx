@@ -190,11 +190,20 @@ function Form({ lang }: { lang: Lang }) {
   const c = copy[lang];
   const [contact, setContact] = useState("");
   const [note, setNote] = useState("");
-  const [selected, setSelected] = useState<string[]>([]);
+  const [pinUrl, setPinUrl] = useState("");
+  const [pins, setPins] = useState<string[]>([]);
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
-  function toggle(src: string) {
-    setSelected((current) => (current.includes(src) ? current.filter((item) => item !== src) : [...current, src]));
+  function addPin() {
+    const value = pinUrl.trim();
+    if (!value) return;
+    const normalized = value.startsWith("http") ? value : `https://www.pinterest.com/search/pins/?q=${encodeURIComponent(value)}`;
+    if (!pins.includes(normalized)) setPins((current) => [...current, normalized]);
+    setPinUrl("");
+  }
+
+  function removePin(url: string) {
+    setPins((current) => current.filter((item) => item !== url));
   }
 
   async function submit(event: React.FormEvent) {
@@ -202,8 +211,8 @@ function Form({ lang }: { lang: Lang }) {
     const value = contact.trim();
     const channel = value.startsWith("@") ? "telegram" : "phone";
     const normalized = channel === "phone" && !value.startsWith("+") ? `+${value.replace(/\D/g, "")}` : value;
-    const refs = selected.map((src) => `https://renovaserbia.team${src}`).join("\n");
-    const comment = [note.trim(), refs ? `Референсы:\n${refs}` : ""].filter(Boolean).join("\n\n");
+    const refs = pins.length ? `Референсы:\n${pins.join("\n")}` : "";
+    const comment = [note.trim(), refs].filter(Boolean).join("\n\n");
     setState("sending");
     try {
       const { sendLead } = await import("@/lib/lead");
@@ -217,19 +226,31 @@ function Form({ lang }: { lang: Lang }) {
   return (
     <form id="request" onSubmit={submit} className="mt-10 grid gap-4 rounded-card border border-line bg-cream p-5">
       <div>
-        <p className="font-display text-lg font-bold">{lang === "ru" ? "Выберите референсы" : lang === "sr" ? "Izaberite reference" : "Pick references"}</p>
-        <p className="mt-1 text-sm text-muted">{lang === "ru" ? "Можно несколько. Они уйдут вместе с заявкой." : lang === "sr" ? "Može više. Stići će sa zahtevom." : "You can pick several. They go with the request."}</p>
-        <div className="mt-3 grid grid-cols-4 gap-2">
-          {heroSlides.map((slide) => {
-            const on = selected.includes(slide.src);
-            return (
-              <button key={slide.src} type="button" onClick={() => toggle(slide.src)} className={`relative overflow-hidden rounded-xl border-2 ${on ? "border-copper" : "border-transparent"}`}>
-                <img src={slide.src} alt="" className="aspect-square w-full object-cover" />
-                {on ? <span className="absolute right-1 top-1 grid size-5 place-items-center rounded-full bg-copper text-xs text-white">✓</span> : null}
-              </button>
-            );
-          })}
+        <p className="font-display text-lg font-bold">{lang === "ru" ? "Референсы с Pinterest" : lang === "sr" ? "Reference sa Pinteresta" : "Pinterest references"}</p>
+        <p className="mt-1 text-sm text-muted">{lang === "ru" ? "Вставьте ссылку на пин или найдите на Pinterest и скопируйте." : lang === "sr" ? "Nalepite link pina ili pronađite na Pinterestu i kopirajte." : "Paste a pin link, or search on Pinterest and copy it."}</p>
+        <div className="mt-3 flex gap-2">
+          <input
+            value={pinUrl}
+            onChange={(event) => setPinUrl(event.target.value)}
+            onKeyDown={(event) => { if (event.key === "Enter") { event.preventDefault(); addPin(); } }}
+            placeholder="https://www.pinterest.com/pin/…"
+            className="h-11 flex-1 rounded-2xl border border-line bg-paper px-4 text-sm"
+          />
+          <button type="button" onClick={addPin} className="h-11 rounded-full bg-ink px-4 text-sm font-semibold text-cream">{lang === "ru" ? "Добавить" : lang === "sr" ? "Dodaj" : "Add"}</button>
         </div>
+        <a href="https://www.pinterest.com/search/pins/?q=interior" target="_blank" rel="noreferrer" className="mt-2 inline-block text-sm font-semibold text-copper-text">
+          {lang === "ru" ? "Искать на Pinterest →" : lang === "sr" ? "Traži na Pinterestu →" : "Search on Pinterest →"}
+        </a>
+        {pins.length ? (
+          <ul className="mt-3 grid gap-2">
+            {pins.map((url) => (
+              <li key={url} className="flex items-center justify-between gap-2 rounded-xl border border-line bg-paper px-3 py-2 text-sm">
+                <a href={url} target="_blank" rel="noreferrer" className="truncate text-copper-text">{url}</a>
+                <button type="button" onClick={() => removePin(url)} className="shrink-0 text-muted" aria-label="Remove">×</button>
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </div>
       <p className="text-sm text-muted">{c.formLead}</p>
       <input
