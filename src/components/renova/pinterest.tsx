@@ -114,9 +114,9 @@ function PinterestPins({ lang }: { lang: Lang }) {
   function masonry(prefix: string) {
     const urls = Array.from({ length: 8 }, (_, i) => `/pins/${prefix}-${i}.jpg`);
     return (
-      <div className="mt-4 columns-2 gap-3 sm:columns-3 lg:columns-4">
+      <div className="mt-4 columns-2 gap-4 sm:columns-3 lg:columns-4">
         {urls.map((url) => (
-          <button key={url} type="button" onClick={() => setOpen(url)} className="mb-3 block w-full break-inside-avoid overflow-hidden rounded-card">
+          <button key={url} type="button" onClick={() => setOpen(url)} className="mb-4 block w-full break-inside-avoid overflow-hidden rounded-2xl transition hover:opacity-90">
             <img src={url} alt="" className="w-full" loading="lazy" />
           </button>
         ))}
@@ -135,11 +135,11 @@ function PinterestPins({ lang }: { lang: Lang }) {
       {masonry("home")}
 
       {open ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90" onClick={() => setOpen(null)}>
-          <button type="button" onClick={(e) => { e.stopPropagation(); prev(); }} className="absolute left-4 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white/20 text-white" aria-label="Prev"><ArrowLeft className="size-6" /></button>
-          <img src={open} alt="" className="max-h-[90vh] max-w-[90vw] rounded-card" onClick={(e) => e.stopPropagation()} />
-          <button type="button" onClick={(e) => { e.stopPropagation(); next(); }} className="absolute right-4 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white/20 text-white" aria-label="Next"><ArrowRight className="size-6" /></button>
-          <button type="button" onClick={() => setOpen(null)} className="absolute right-4 top-4 grid size-10 place-items-center rounded-full bg-white/20 text-white" aria-label="Close">✕</button>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/95" onClick={() => setOpen(null)}>
+          <button type="button" onClick={() => setOpen(null)} className="absolute left-4 top-4 grid size-11 place-items-center rounded-full bg-white text-ink" aria-label="Close">✕</button>
+          <button type="button" onClick={(e) => { e.stopPropagation(); prev(); }} className="absolute left-4 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20" aria-label="Prev"><ArrowLeft className="size-6" /></button>
+          <img src={open} alt="" className="max-h-[85vh] max-w-[85vw] rounded-2xl" onClick={(e) => e.stopPropagation()} />
+          <button type="button" onClick={(e) => { e.stopPropagation(); next(); }} className="absolute right-4 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20" aria-label="Next"><ArrowRight className="size-6" /></button>
         </div>
       ) : null}
     </div>
