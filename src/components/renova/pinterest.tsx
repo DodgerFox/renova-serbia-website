@@ -13,11 +13,23 @@ const heroSlides = [
 
 function HeroSlider() {
   const [index, setIndex] = useState(0);
+  const [startX, setStartX] = useState<number | null>(null);
   const prev = () => setIndex((i) => (i === 0 ? heroSlides.length - 1 : i - 1));
   const next = () => setIndex((i) => (i === heroSlides.length - 1 ? 0 : i + 1));
 
+  function onTouchStart(event: React.TouchEvent) {
+    setStartX(event.touches[0].clientX);
+  }
+  function onTouchEnd(event: React.TouchEvent) {
+    if (startX === null) return;
+    const diff = event.changedTouches[0].clientX - startX;
+    if (diff > 40) prev();
+    else if (diff < -40) next();
+    setStartX(null);
+  }
+
   return (
-    <div className="relative mt-6 overflow-hidden rounded-card bg-ink">
+    <div className="relative mt-6 overflow-hidden rounded-card bg-ink" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
       <img src={heroSlides[index].src} alt={heroSlides[index].alt} className="aspect-[4/3] w-full object-cover sm:aspect-[16/9]" />
       <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/50 to-transparent p-4">
         <div className="flex gap-1.5">
@@ -144,39 +156,31 @@ function PinterestPins() {
         <a
           data-pin-do="embedBoard"
           data-pin-board-width="900"
-          data-pin-scale-height="480"
-          data-pin-scale-width="120"
+          data-pin-scale-height="360"
+          data-pin-scale-width="100"
           href={board}
           className="block"
         />
       </div>
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+      <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <div className="pinterest-card">
           <a
             data-pin-do="embedBoard"
             data-pin-board-width="400"
-            data-pin-scale-height="360"
-            data-pin-scale-width="100"
+            data-pin-scale-height="280"
+            data-pin-scale-width="90"
             href={kitchenBoard}
             className="block"
           />
         </div>
-        <div className="grid gap-4">
-          {pins.slice(0, 2).map((url) => (
+        <div className="grid grid-cols-2 gap-4">
+          {pins.map((url) => (
             <div key={url} className="pinterest-card">
               <a data-pin-do="embedPin" href={url} />
             </div>
           ))}
         </div>
-      </div>
-
-      <div className="mt-4 grid gap-4 sm:grid-cols-2">
-        {pins.slice(2).map((url) => (
-          <div key={url} className="pinterest-card">
-            <a data-pin-do="embedPin" href={url} />
-          </div>
-        ))}
       </div>
     </div>
   );
