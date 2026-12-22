@@ -46,7 +46,7 @@ const copy = {
     lead: "Соберём референсы, переведём их в реальные материалы и сделаем квартиру, которая выглядит как на картинке. Белград и Нови-Сад.",
     stages: "Как это работает",
     boards: "Референсы с Pinterest",
-    cta: "Записаться на замер",
+    cta: "Хочу так же",
     formLead: "Телефон или Telegram — перезвоним и обсудим референсы.",
     sent: "Заявка ушла. Напишем в ближайшее время.",
   },
@@ -56,7 +56,7 @@ const copy = {
     lead: "We collect references, turn them into real materials, and make the apartment look like the picture. Belgrade and Novi Sad.",
     stages: "How it works",
     boards: "References from Pinterest",
-    cta: "Book a measure",
+    cta: "I want the same",
     formLead: "Phone or Telegram — we’ll call and talk through the references.",
     sent: "Request sent. We’ll write back shortly.",
   },
@@ -66,7 +66,7 @@ const copy = {
     lead: "Skupljamo reference, pretvaramo ih u stvarne materijale i pravimo stan koji izgleda kao na slici. Beograd i Novi Sad.",
     stages: "Kako radi",
     boards: "Reference sa Pinteresta",
-    cta: "Zakažite merenje",
+    cta: "Hoću isto",
     formLead: "Telefon ili Telegram — javićemo se i proći ćemo reference.",
     sent: "Zahtev je poslat. Javićemo se uskoro.",
   },
@@ -229,6 +229,10 @@ export function PinterestLanding({ lang }: { lang: Lang }) {
 
         <h2 className="mt-12 font-display text-2xl font-bold sm:text-3xl">{c.boards}</h2>
         <PinterestPins />
+
+        <a href="#request" className="mt-6 flex h-12 items-center justify-center rounded-full bg-copper font-semibold text-cream">
+          {c.cta}
+        </a>
 
         <h2 className="mt-14 font-display text-2xl font-bold sm:text-3xl">{c.stages}</h2>
         <ol className="mt-5 grid gap-3">
