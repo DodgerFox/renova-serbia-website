@@ -212,12 +212,9 @@ export function PinterestLanding({ lang }: { lang: Lang }) {
       </header>
       <main className="mx-auto max-w-3xl px-5 py-12">
         <p className="text-sm font-semibold uppercase tracking-widest text-copper">{c.kicker}</p>
-        <h1 className="mt-3 flex flex-wrap items-center gap-2 font-display text-4xl font-bold">
+        <h1 className="mt-3 flex flex-wrap items-center gap-3 font-display text-4xl font-bold">
           {lang === "ru" ? "Ремонт как в" : lang === "sr" ? "Renoviranje kao na" : "Renovation like on"}
-          <svg viewBox="0 0 24 24" className="size-9" aria-label="Pinterest">
-            <circle cx="12" cy="12" r="12" fill="#E60023" />
-            <path fill="#fff" d="M12.3 5.5c-3.6 0-5.5 2.4-5.5 5.1 0 1.4.5 2.7 1.6 3.1.2.1.3 0 .3-.1l.2-.9c0-.1 0-.2-.1-.3-.3-.3-.4-.7-.4-1.3 0-1.7 1.3-3.3 3.4-3.3 1.9 0 3.2 1.2 3.2 3 0 2.3-1 4.2-2.6 4.2-.8 0-1.5-.7-1.3-1.5.2-.9.6-1.8.6-2.4 0-.6-.3-1-.9-1-.7 0-1.3.7-1.3 1.7 0 .6.2 1 .2 1l-1 4.1c-.3 1.2 0 2.7 0 2.8.1.1.1.1.2 0 .2-.3 1.4-1.7 1.8-3.3.1-.4.5-2 .5-2 .3.5 1 1 1.8 1 2.4 0 4-2.2 4-5.1 0-2.2-1.9-4.3-4.7-4.3z" />
-          </svg>
+          <img src="/pinterest-logo.png" alt="Pinterest" className="h-8" />
         </h1>
         <p className="mt-4 text-lg text-muted">{c.lead}</p>
 

@@ -301,12 +301,9 @@ export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView
 
         <section className="mx-auto max-w-6xl px-5 py-16">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 className="flex flex-wrap items-center gap-2 font-display text-4xl font-bold">
+            <h2 className="flex flex-wrap items-center gap-3 font-display text-4xl font-bold">
               {lang === "ru" ? "Интерьеры как в" : lang === "sr" ? "Enterijeri kao na" : "Interiors like on"}
-              <svg viewBox="0 0 24 24" className="size-8" aria-label="Pinterest">
-                <circle cx="12" cy="12" r="12" fill="#E60023" />
-                <path fill="#fff" d="M12.3 5.5c-3.6 0-5.5 2.4-5.5 5.1 0 1.4.5 2.7 1.6 3.1.2.1.3 0 .3-.1l.2-.9c0-.1 0-.2-.1-.3-.3-.3-.4-.7-.4-1.3 0-1.7 1.3-3.3 3.4-3.3 1.9 0 3.2 1.2 3.2 3 0 2.3-1 4.2-2.6 4.2-.8 0-1.5-.7-1.3-1.5.2-.9.6-1.8.6-2.4 0-.6-.3-1-.9-1-.7 0-1.3.7-1.3 1.7 0 .6.2 1 .2 1l-1 4.1c-.3 1.2 0 2.7 0 2.8.1.1.1.1.2 0 .2-.3 1.4-1.7 1.8-3.3.1-.4.5-2 .5-2 .3.5 1 1 1.8 1 2.4 0 4-2.2 4-5.1 0-2.2-1.9-4.3-4.7-4.3z" />
-              </svg>
+              <img src="/pinterest-logo.png" alt="Pinterest" className="h-7" />
             </h2>
             <a href={pinterestPath(lang)} className="inline-flex items-center gap-2 text-sm font-semibold text-copper-text">
               {lang === "ru" ? "Смотреть" : lang === "sr" ? "Pogledaj" : "See"}
