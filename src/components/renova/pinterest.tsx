@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { ArrowLeft, ArrowRight, Check, KeyRound, Phone, Wallet } from "lucide-react";
 import { PHONE_DISPLAY, PHONE_E164, type Lang } from "@/data/site";
 
@@ -108,37 +108,19 @@ const copy = {
 };
 
 function PinterestPins({ lang }: { lang: Lang }) {
-  const [apartment, setApartment] = useState<string[]>([]);
-  const [home, setHome] = useState<string[]>([]);
-
-  useEffect(() => {
-    async function load(name: string, setter: (urls: string[]) => void) {
-      try {
-        const res = await fetch(`https://widgets.pinterest.com/v3/pidgets/boards/limmeco/${encodeURIComponent(name)}/pins/`);
-        const data = await res.json();
-        const urls = (data?.data?.pins ?? []).slice(0, 8).map((p: { images?: { "236x"?: { url: string } } }) => p.images?.["236x"]?.url).filter(Boolean);
-        setter(urls);
-      } catch {
-        setter([]);
-      }
-    }
-    load("интерьер-квартиры", setApartment);
-    load("интерьер-дома", setHome);
-  }, []);
-
-  const grid = (urls: string[]) => (
+  const grid = (prefix: string) => (
     <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-      {urls.length ? urls.map((url) => (
-        <img key={url} src={url} alt="" className="aspect-[3/4] w-full rounded-card object-cover" loading="lazy" />
-      )) : null}
+      {Array.from({ length: 8 }).map((_, i) => (
+        <img key={i} src={`/pins/${prefix}-${i}.jpg`} alt="" className="aspect-[3/4] w-full rounded-card object-cover" loading="lazy" />
+      ))}
     </div>
   );
 
   return (
     <div className="mt-8">
-      {grid(apartment)}
+      {grid("apt")}
       <h2 className="mt-10 font-display text-2xl font-bold sm:text-3xl">{lang === "ru" ? "Интерьер дома" : lang === "sr" ? "Enterijer kuće" : "Home interior"}</h2>
-      {grid(home)}
+      {grid("home")}
     </div>
   );
 }
