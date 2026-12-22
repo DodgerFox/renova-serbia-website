@@ -189,17 +189,25 @@ function PinterestPins() {
 function Form({ lang }: { lang: Lang }) {
   const c = copy[lang];
   const [contact, setContact] = useState("");
+  const [note, setNote] = useState("");
+  const [selected, setSelected] = useState<string[]>([]);
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+
+  function toggle(src: string) {
+    setSelected((current) => (current.includes(src) ? current.filter((item) => item !== src) : [...current, src]));
+  }
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     const value = contact.trim();
     const channel = value.startsWith("@") ? "telegram" : "phone";
     const normalized = channel === "phone" && !value.startsWith("+") ? `+${value.replace(/\D/g, "")}` : value;
+    const refs = selected.map((src) => `https://renovaserbia.team${src}`).join("\n");
+    const comment = [note.trim(), refs ? `Референсы:\n${refs}` : ""].filter(Boolean).join("\n\n");
     setState("sending");
     try {
       const { sendLead } = await import("@/lib/lead");
-      const result = await sendLead({ data: { channel, contact: normalized, comment: "Pinterest landing", quote: "pinterest" } });
+      const result = await sendLead({ data: { channel, contact: normalized, comment, quote: "pinterest" } });
       setState(result.ok ? "sent" : "error");
     } catch {
       setState("error");
@@ -207,7 +215,22 @@ function Form({ lang }: { lang: Lang }) {
   }
 
   return (
-    <form id="request" onSubmit={submit} className="mt-10 grid gap-3 rounded-card border border-line bg-cream p-5">
+    <form id="request" onSubmit={submit} className="mt-10 grid gap-4 rounded-card border border-line bg-cream p-5">
+      <div>
+        <p className="font-display text-lg font-bold">{lang === "ru" ? "Выберите референсы" : lang === "sr" ? "Izaberite reference" : "Pick references"}</p>
+        <p className="mt-1 text-sm text-muted">{lang === "ru" ? "Можно несколько. Они уйдут вместе с заявкой." : lang === "sr" ? "Može više. Stići će sa zahtevom." : "You can pick several. They go with the request."}</p>
+        <div className="mt-3 grid grid-cols-4 gap-2">
+          {heroSlides.map((slide) => {
+            const on = selected.includes(slide.src);
+            return (
+              <button key={slide.src} type="button" onClick={() => toggle(slide.src)} className={`relative overflow-hidden rounded-xl border-2 ${on ? "border-copper" : "border-transparent"}`}>
+                <img src={slide.src} alt="" className="aspect-square w-full object-cover" />
+                {on ? <span className="absolute right-1 top-1 grid size-5 place-items-center rounded-full bg-copper text-xs text-white">✓</span> : null}
+              </button>
+            );
+          })}
+        </div>
+      </div>
       <p className="text-sm text-muted">{c.formLead}</p>
       <input
         required
@@ -216,6 +239,13 @@ function Form({ lang }: { lang: Lang }) {
         placeholder="+381 … или @telegram"
         className="h-12 rounded-2xl border border-line bg-paper px-4"
         autoComplete="tel"
+      />
+      <textarea
+        value={note}
+        onChange={(event) => setNote(event.target.value)}
+        rows={3}
+        placeholder={lang === "ru" ? "Что нужно сделать" : lang === "sr" ? "Šta treba uraditi" : "What you need done"}
+        className="rounded-2xl border border-line bg-paper px-4 py-3"
       />
       <button type="submit" disabled={state === "sending"} className="h-12 rounded-full bg-copper font-semibold text-cream">
         {state === "sending" ? "…" : c.cta}
