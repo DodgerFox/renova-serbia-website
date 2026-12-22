@@ -108,43 +108,88 @@ const copy = {
 };
 
 function PinterestPins({ lang }: { lang: Lang }) {
-  const [fallback, setFallback] = useState(false);
+  const [el, setEl] = useState<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    const existing = document.querySelector('script[src*="pinit.js"]');
-    if (!existing) {
+    if (!el) return;
+    let cancelled = false;
+
+    function build() {
+      if (cancelled) return;
+      const w = window as unknown as { PinUtils?: { build: () => void } };
+      if (w.PinUtils) w.PinUtils.build();
+    }
+
+    const existing = document.querySelector('script[src*="pinit.js"]') as HTMLScriptElement | null;
+    if (existing && (window as unknown as { PinUtils?: unknown }).PinUtils) {
+      build();
+    } else if (existing) {
+      existing.addEventListener("load", build);
+    } else {
       const script = document.createElement("script");
       script.src = "https://assets.pinterest.com/js/pinit.js";
       script.async = true;
       script.defer = true;
+      script.onload = build;
       document.body.appendChild(script);
     }
-    const timer = setTimeout(() => {
-      const rendered = document.querySelector(".pinterest-card iframe, .pinterest-card span[data-pin-log]");
-      if (!rendered) setFallback(true);
-    }, 3500);
-    return () => clearTimeout(timer);
-  }, []);
 
-  if (fallback) {
-    return (
-      <div className="mt-8">
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {["living", "kitchen", "bath", "bedroom"].map((name) => (
-            <img key={name} src={`/photos/pinterest/${name}.jpg`} alt="" className="aspect-[3/4] w-full rounded-card object-cover" loading="lazy" />
-          ))}
-        </div>
-        <h2 className="mt-10 font-display text-2xl font-bold sm:text-3xl">{lang === "ru" ? "Интерьер дома" : lang === "sr" ? "Enterijer kuće" : "Home interior"}</h2>
-        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {["bedroom", "living", "kitchen", "bath"].map((name) => (
-            <img key={name} src={`/photos/pinterest/${name}.jpg`} alt="" className="aspect-[3/4] w-full rounded-card object-cover" loading="lazy" />
-          ))}
-        </div>
-      </div>
-    );
-  }
+    return () => { cancelled = true; };
+  }, [el]);
 
   return (
+    <div ref={setEl} className="mt-8 pinterest-hide-profile">
+      <style>{`
+        .pinterest-hide-profile span[class*="_hd"],
+        .pinterest-hide-profile span[class*="_header"],
+        .pinterest-hide-profile [data-pin-log="embed_header"],
+        .pinterest-hide-profile > span > span:first-child > a,
+        .pinterest-hide-profile > a + span > span:first-child {
+          display: none !important;
+        }
+        .pinterest-hide-profile span[class*="_bd"],
+        .pinterest-hide-profile > span > span:last-child {
+          margin-top: 0 !important;
+        }
+        .pinterest-card {
+          overflow: hidden;
+          border-radius: 1.25rem;
+          border: 1px solid var(--color-line, #e5e2dc);
+          background: var(--color-cream, #f7f4ef);
+          min-height: 200px;
+        }
+        .pinterest-card > span,
+        .pinterest-card > a + span {
+          display: block !important;
+          width: 100% !important;
+        }
+      `}</style>
+
+      <div className="pinterest-card">
+        <a
+          data-pin-do="embedBoard"
+          data-pin-board-width="900"
+          data-pin-scale-height="360"
+          data-pin-scale-width="100"
+          href={board}
+          className="block"
+        />
+      </div>
+
+      <h2 className="mt-10 font-display text-2xl font-bold sm:text-3xl">{lang === "ru" ? "Интерьер дома" : lang === "sr" ? "Enterijer kuće" : "Home interior"}</h2>
+      <div className="mt-4 pinterest-card">
+        <a
+          data-pin-do="embedBoard"
+          data-pin-board-width="900"
+          data-pin-scale-height="280"
+          data-pin-scale-width="100"
+          href={homeBoard}
+          className="block"
+        />
+      </div>
+    </div>
+  );
+}
     <div className="mt-8 pinterest-hide-profile">
       <style>{`
         .pinterest-hide-profile span[class*="_hd"],
