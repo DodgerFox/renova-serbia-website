@@ -5,9 +5,11 @@ import { PHONE_DISPLAY, PHONE_E164, type Lang } from "@/data/site";
 const homeOf = { ru: "/", en: "/en", sr: "/sr" } as const;
 
 // Public Pinterest boards with interior inspiration. Replace with your own boards.
-const boards = [
-  { url: "https://www.pinterest.com/fancy_house/modern-apartment-interior-design-and-decorating-id/", title: { ru: "Современные квартиры", en: "Modern apartments", sr: "Moderni stanovi" } },
-  { url: "https://www.pinterest.com/siimplystyledhomes/apartment-decorating-ideas/", title: { ru: "Идеи для квартир", en: "Apartment ideas", sr: "Ideje za stanove" } },
+const pins = [
+  "https://www.pinterest.com/pin/46302702416515809/",
+  "https://www.pinterest.com/pin/856317316679351413/",
+  "https://www.pinterest.com/pin/166140673749236835/",
+  "https://www.pinterest.com/pin/4600145633935467072/",
 ];
 
 const stages = {
@@ -67,7 +69,7 @@ const copy = {
   },
 };
 
-function PinterestBoards({ lang }: { lang: Lang }) {
+function PinterestPins() {
   useEffect(() => {
     const existing = document.querySelector('script[src*="pinit.js"]');
     if (existing) return;
@@ -79,19 +81,9 @@ function PinterestBoards({ lang }: { lang: Lang }) {
   }, []);
 
   return (
-    <div className="mt-8 grid gap-6">
-      {boards.map((board) => (
-        <div key={board.url}>
-          <h3 className="font-display text-xl font-bold">{board.title[lang]}</h3>
-          <a
-            data-pin-do="embedBoard"
-            data-pin-board-width="900"
-            data-pin-scale-height="320"
-            data-pin-scale-width="100"
-            href={board.url}
-            className="mt-3 block"
-          />
-        </div>
+    <div className="mt-8 grid gap-4 sm:grid-cols-2">
+      {pins.map((url) => (
+        <a key={url} data-pin-do="embedPin" href={url} />
       ))}
     </div>
   );
@@ -161,7 +153,7 @@ export function PinterestLanding({ lang }: { lang: Lang }) {
         <p className="mt-4 text-lg text-muted">{c.lead}</p>
 
         <h2 className="mt-12 font-display text-3xl font-bold">{c.boards}</h2>
-        <PinterestBoards lang={lang} />
+        <PinterestPins />
 
         <h2 className="mt-12 font-display text-3xl font-bold">{c.stages}</h2>
         <ol className="mt-6 grid gap-4">
