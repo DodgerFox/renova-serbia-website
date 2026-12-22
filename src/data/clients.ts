@@ -1,4 +1,4 @@
-export { clientsCopy, clientsPath, estimatePath, lightPath } from "@/data/clients-paths";
+export { clientsCopy, clientsPath, estimatePath, lightPath, pinterestPath } from "@/data/clients-paths";
 
 export const lightCopy = {
   ru: {

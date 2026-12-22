@@ -8,6 +8,7 @@ import {
   estimatePath,
   lightCopy,
   lightPath,
+  pinterestPath,
 } from "@/data/clients";
 import { sendLead } from "@/lib/lead";
 import { PHONE_DISPLAY, PHONE_E164, type Lang } from "@/data/site";
@@ -86,6 +87,7 @@ export function ClientsIndex({ lang }: { lang: Lang }) {
   const cards = [
     { href: lightPath(lang), title: lightCopy[lang].h1, text: lightCopy[lang].lead },
     { href: estimatePath(lang), title: estimateCopy[lang].h1, text: estimateCopy[lang].lead },
+    { href: pinterestPath(lang), title: lang === "ru" ? "Ремонт как в Pinterest" : lang === "sr" ? "Renoviranje kao na Pinterestu" : "Renovation like on Pinterest", text: lang === "ru" ? "Соберём референсы и сделаем квартиру как на картинке." : lang === "sr" ? "Skupljamo reference i pravimo stan kao na slici." : "We collect references and make the apartment look like the picture." },
   ];
   return (
     <Shell lang={lang}>

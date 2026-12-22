@@ -4,6 +4,7 @@ import type { Lang } from "@/data/site";
 export const clientsPath = (lang: Lang) => (lang === "ru" ? "/clients" : `/${lang}/clients`);
 export const lightPath = (lang: Lang) => `${clientsPath(lang)}/light`;
 export const estimatePath = (lang: Lang) => `${clientsPath(lang)}/estimate`;
+export const pinterestPath = (lang: Lang) => (lang === "ru" ? "/pinterest" : `/${lang}/pinterest`);
 
 type Copy = {
   nav: string;
