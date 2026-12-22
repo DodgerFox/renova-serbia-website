@@ -1,8 +1,38 @@
 import { useState, useEffect } from "react";
-import { Check, Phone } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Phone } from "lucide-react";
 import { PHONE_DISPLAY, PHONE_E164, type Lang } from "@/data/site";
 
 const homeOf = { ru: "/", en: "/en", sr: "/sr" } as const;
+
+const heroSlides = [
+  { src: "/photos/pinterest/living.jpg", alt: "Living room" },
+  { src: "/photos/pinterest/kitchen.jpg", alt: "Kitchen" },
+  { src: "/photos/pinterest/bath.jpg", alt: "Bathroom" },
+  { src: "/photos/pinterest/bedroom.jpg", alt: "Bedroom" },
+];
+
+function HeroSlider() {
+  const [index, setIndex] = useState(0);
+  const prev = () => setIndex((i) => (i === 0 ? heroSlides.length - 1 : i - 1));
+  const next = () => setIndex((i) => (i === heroSlides.length - 1 ? 0 : i + 1));
+
+  return (
+    <div className="relative mt-6 overflow-hidden rounded-card bg-ink">
+      <img src={heroSlides[index].src} alt={heroSlides[index].alt} className="aspect-[4/3] w-full object-cover sm:aspect-[16/9]" />
+      <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/50 to-transparent p-4">
+        <div className="flex gap-1.5">
+          {heroSlides.map((_, i) => (
+            <button key={i} type="button" onClick={() => setIndex(i)} className={`size-2 rounded-full ${i === index ? "bg-white" : "bg-white/40"}`} aria-label={`Slide ${i + 1}`} />
+          ))}
+        </div>
+        <div className="flex gap-2">
+          <button type="button" onClick={prev} className="grid size-10 place-items-center rounded-full bg-white/90 text-ink" aria-label="Prev"><ArrowLeft className="size-5" /></button>
+          <button type="button" onClick={next} className="grid size-10 place-items-center rounded-full bg-white/90 text-ink" aria-label="Next"><ArrowRight className="size-5" /></button>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 // Public Pinterest boards with interior inspiration. Replace with your own boards.
 const pins = [
@@ -218,6 +248,12 @@ export function PinterestLanding({ lang }: { lang: Lang }) {
         </h1>
         <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">{c.lead}</p>
 
+        <HeroSlider />
+
+        <a href="#request" className="mt-6 flex h-12 items-center justify-center rounded-full bg-copper font-semibold text-cream">
+          {c.cta}
+        </a>
+
         <ul className="mt-6 flex flex-wrap gap-2">
           {(lang === "ru" ? ["Белград и Нови-Сад", "50/50 по этапам", "Замер бесплатно"] : lang === "sr" ? ["Beograd i Novi Sad", "50/50 po fazama", "Merenje besplatno"] : ["Belgrade and Novi Sad", "50/50 by stage", "Measure free"]).map((item) => (
             <li key={item} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-cream px-3 py-1.5 text-sm">
@@ -246,6 +282,11 @@ export function PinterestLanding({ lang }: { lang: Lang }) {
             </li>
           ))}
         </ol>
+
+        <section className="mt-10 rounded-card bg-ink p-6 text-cream">
+          <h2 className="font-display text-2xl font-bold">{lang === "ru" ? "Воплотим мечту под ключ" : lang === "sr" ? "Ostvarujemo san ključ u ruke" : "We'll make the dream turnkey"}</h2>
+          <p className="mt-3 leading-relaxed text-sand">{lang === "ru" ? "От референса до ключей. Берём на себя демонтаж, электрику, сантехнику, штукатурку, плитку, покраску и финальную сборку. Вам остаётся выбрать картинку и принять работу." : lang === "sr" ? "Od reference do ključeva. Preuzimamo demontažu, elektriku, vodovod, malter, pločice, krečenje i finalno stilizovanje. Vama ostaje da izaberete sliku i primite rad." : "From reference to keys. We handle demolition, electrics, plumbing, plaster, tile, paint and final styling. You pick the picture and accept the work."}</p>
+        </section>
 
         <section className="mt-10 rounded-card border border-copper/30 bg-copper/5 p-6">
           <h2 className="font-display text-2xl font-bold">{lang === "ru" ? "Думаете, это дорого?" : lang === "sr" ? "Mislite da je skupo?" : "Think it's expensive?"}</h2>
