@@ -84,7 +84,20 @@ function PinterestPins() {
   }, []);
 
   return (
-    <div className="mt-8 grid gap-8">
+    <div className="mt-8 grid gap-8 pinterest-hide-profile">
+      <style>{`
+        .pinterest-hide-profile span[class*="_hd"],
+        .pinterest-hide-profile span[class*="_header"],
+        .pinterest-hide-profile [data-pin-log="embed_header"],
+        .pinterest-hide-profile > span > span:first-child > a,
+        .pinterest-hide-profile > a + span > span:first-child {
+          display: none !important;
+        }
+        .pinterest-hide-profile span[class*="_bd"],
+        .pinterest-hide-profile > span > span:last-child {
+          margin-top: 0 !important;
+        }
+      `}</style>
       <a
         data-pin-do="embedBoard"
         data-pin-board-width="900"
