@@ -108,19 +108,40 @@ const copy = {
 };
 
 function PinterestPins({ lang }: { lang: Lang }) {
-  const grid = (prefix: string) => (
-    <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-      {Array.from({ length: 8 }).map((_, i) => (
-        <img key={i} src={`/pins/${prefix}-${i}.jpg`} alt="" className="aspect-[3/4] w-full rounded-card object-cover" loading="lazy" />
-      ))}
-    </div>
-  );
+  const [open, setOpen] = useState<string | null>(null);
+  const all = [...Array.from({ length: 8 }, (_, i) => `/pins/apt-${i}.jpg`), ...Array.from({ length: 8 }, (_, i) => `/pins/home-${i}.jpg`)];
+
+  function masonry(prefix: string) {
+    const urls = Array.from({ length: 8 }, (_, i) => `/pins/${prefix}-${i}.jpg`);
+    return (
+      <div className="mt-4 columns-2 gap-3 sm:columns-3 lg:columns-4">
+        {urls.map((url) => (
+          <button key={url} type="button" onClick={() => setOpen(url)} className="mb-3 block w-full break-inside-avoid overflow-hidden rounded-card">
+            <img src={url} alt="" className="w-full" loading="lazy" />
+          </button>
+        ))}
+      </div>
+    );
+  }
+
+  const current = open ? all.indexOf(open) : -1;
+  const prev = () => current > 0 && setOpen(all[current - 1]);
+  const next = () => current < all.length - 1 && setOpen(all[current + 1]);
 
   return (
     <div className="mt-8">
-      {grid("apt")}
+      {masonry("apt")}
       <h2 className="mt-10 font-display text-2xl font-bold sm:text-3xl">{lang === "ru" ? "Интерьер дома" : lang === "sr" ? "Enterijer kuće" : "Home interior"}</h2>
-      {grid("home")}
+      {masonry("home")}
+
+      {open ? (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90" onClick={() => setOpen(null)}>
+          <button type="button" onClick={(e) => { e.stopPropagation(); prev(); }} className="absolute left-4 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white/20 text-white" aria-label="Prev"><ArrowLeft className="size-6" /></button>
+          <img src={open} alt="" className="max-h-[90vh] max-w-[90vw] rounded-card" onClick={(e) => e.stopPropagation()} />
+          <button type="button" onClick={(e) => { e.stopPropagation(); next(); }} className="absolute right-4 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white/20 text-white" aria-label="Next"><ArrowRight className="size-6" /></button>
+          <button type="button" onClick={() => setOpen(null)} className="absolute right-4 top-4 grid size-10 place-items-center rounded-full bg-white/20 text-white" aria-label="Close">✕</button>
+        </div>
+      ) : null}
     </div>
   );
 }
