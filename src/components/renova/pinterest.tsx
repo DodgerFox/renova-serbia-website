@@ -264,9 +264,20 @@ function Form({ lang }: { lang: Lang }) {
 export function PinterestLanding({ lang }: { lang: Lang }) {
   const c = copy[lang];
   const list = stages[lang];
+  const path = lang === "ru" ? "/pinterest" : `/${lang}/pinterest`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: lang === "ru" ? "Ремонт квартиры как в Pinterest" : lang === "sr" ? "Renoviranje stana kao na Pinterestu" : "Apartment renovation like on Pinterest",
+    provider: { "@type": "LocalBusiness", name: "NOVA", telephone: "+381637550611", areaServed: ["Belgrade", "Novi Sad"] },
+    areaServed: { "@type": "Country", name: "Serbia" },
+    url: `https://renovaserbia.team${path}`,
+    description: c.lead,
+  };
 
   return (
     <div className="min-h-screen bg-paper text-ink">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <header className="sticky top-0 z-40 border-b border-line/80 bg-paper/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-5">
           <a href={homeOf[lang]} className="flex items-center gap-2">
