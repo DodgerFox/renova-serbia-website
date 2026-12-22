@@ -12,6 +12,8 @@ const pins = [
   "https://www.pinterest.com/pin/4600145633935467072/",
 ];
 
+const board = "https://www.pinterest.com/limmeco/%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%8C%D0%B5%D1%80-%D0%BA%D0%B2%D0%B0%D1%80%D1%82%D0%B8%D1%80%D1%8B/";
+
 const stages = {
   ru: [
     { title: "Сбор референсов", text: "Смотрим Pinterest вместе. Отбираем 10–15 картинок, которые нравятся. Фиксируем, что именно цепляет: цвет, свет, мебель, фактура." },
@@ -81,10 +83,20 @@ function PinterestPins() {
   }, []);
 
   return (
-    <div className="mt-8 grid gap-4 sm:grid-cols-2">
-      {pins.map((url) => (
-        <a key={url} data-pin-do="embedPin" href={url} />
-      ))}
+    <div className="mt-8">
+      <a
+        data-pin-do="embedBoard"
+        data-pin-board-width="900"
+        data-pin-scale-height="400"
+        data-pin-scale-width="100"
+        href={board}
+        className="block"
+      />
+      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+        {pins.map((url) => (
+          <a key={url} data-pin-do="embedPin" href={url} />
+        ))}
+      </div>
     </div>
   );
 }
