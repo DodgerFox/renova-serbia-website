@@ -108,15 +108,41 @@ const copy = {
 };
 
 function PinterestPins({ lang }: { lang: Lang }) {
+  const [fallback, setFallback] = useState(false);
+
   useEffect(() => {
     const existing = document.querySelector('script[src*="pinit.js"]');
-    if (existing) return;
-    const script = document.createElement("script");
-    script.src = "https://assets.pinterest.com/js/pinit.js";
-    script.async = true;
-    script.defer = true;
-    document.body.appendChild(script);
+    if (!existing) {
+      const script = document.createElement("script");
+      script.src = "https://assets.pinterest.com/js/pinit.js";
+      script.async = true;
+      script.defer = true;
+      document.body.appendChild(script);
+    }
+    const timer = setTimeout(() => {
+      const rendered = document.querySelector(".pinterest-card iframe, .pinterest-card span[data-pin-log]");
+      if (!rendered) setFallback(true);
+    }, 3500);
+    return () => clearTimeout(timer);
   }, []);
+
+  if (fallback) {
+    return (
+      <div className="mt-8">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {["living", "kitchen", "bath", "bedroom"].map((name) => (
+            <img key={name} src={`/photos/pinterest/${name}.jpg`} alt="" className="aspect-[3/4] w-full rounded-card object-cover" loading="lazy" />
+          ))}
+        </div>
+        <h2 className="mt-10 font-display text-2xl font-bold sm:text-3xl">{lang === "ru" ? "Интерьер дома" : lang === "sr" ? "Enterijer kuće" : "Home interior"}</h2>
+        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {["bedroom", "living", "kitchen", "bath"].map((name) => (
+            <img key={name} src={`/photos/pinterest/${name}.jpg`} alt="" className="aspect-[3/4] w-full rounded-card object-cover" loading="lazy" />
+          ))}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="mt-8 pinterest-hide-profile">
