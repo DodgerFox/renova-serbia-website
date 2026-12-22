@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Check, ChevronDown, ChevronLeft, ChevronRight, ClipboardList, HardHat, KeyRound, Mail, Menu, MessageCircle, Phone, Ruler, Send, Star, X } from "lucide-react";
+import { ArrowUpRight, BookOpen, Briefcase, Building2, Calculator, Check, ChevronDown, ChevronLeft, ChevronRight, ClipboardList, Hammer, HardHat, HelpCircle, Image as ImageIcon, KeyRound, ListChecks, Mail, Menu, MessageCircle, Phone, Ruler, Send, Star, User, X } from "lucide-react";
 import { articlesPath, getArticlePath, categories, journalCopy, type ArticleCardView } from "@/data/journal";
 import { clientsCopy, clientsPath, pinterestPath } from "@/data/clients-paths";
 import { commercialMore, commercialNav, commercialPath } from "@/data/commercial-paths";
@@ -33,6 +33,7 @@ import {
 import { photoCreditLabel } from "@/data/photo-credits";
 
 const navHref = ["#services", "#process", "#estimate", "#work", "#jobs", "#faq", "#request"];
+const navIcons = [Hammer, ListChecks, Calculator, ImageIcon, Briefcase, HelpCircle, Send];
 const langs: Lang[] = ["ru", "en", "sr"];
 const langTo = { ru: "/", en: "/en", sr: "/sr" } as const;
 
@@ -119,23 +120,30 @@ export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView
         </div>
         {open ? (
           <nav id="site-menu" className="border-t border-line px-5 py-3 xl:hidden">
-            {copy.nav.map((label, i) => (
-              <a
-                key={navHref[i]}
-                href={navHref[i]}
-                className="block py-3 text-base"
-                onClick={() => setOpen(false)}
-              >
-                {label}
-              </a>
-            ))}
-            <a href={commercialPath(lang)} className="block py-3 text-base" onClick={() => setOpen(false)}>
+            {copy.nav.map((label, i) => {
+              const Icon = navIcons[i];
+              return (
+                <a
+                  key={navHref[i]}
+                  href={navHref[i]}
+                  className="flex items-center gap-3 py-3 text-base"
+                  onClick={() => setOpen(false)}
+                >
+                  <Icon className="size-5 text-copper-text" />
+                  {label}
+                </a>
+              );
+            })}
+            <a href={commercialPath(lang)} className="flex items-center gap-3 py-3 text-base" onClick={() => setOpen(false)}>
+              <Building2 className="size-5 text-copper-text" />
               {commercialNav[lang]}
             </a>
-            <a href={clientsPath(lang)} className="block py-3 text-base" onClick={() => setOpen(false)}>
+            <a href={clientsPath(lang)} className="flex items-center gap-3 py-3 text-base" onClick={() => setOpen(false)}>
+              <User className="size-5 text-copper-text" />
               {clientsCopy[lang].nav}
             </a>
-            <a href={articlesPath(lang)} className="block py-3 text-base" onClick={() => setOpen(false)}>
+            <a href={articlesPath(lang)} className="flex items-center gap-3 py-3 text-base" onClick={() => setOpen(false)}>
+              <BookOpen className="size-5 text-copper-text" />
               {journalCopy[lang].nav}
             </a>
           </nav>
