@@ -30,7 +30,7 @@ function HeroSlider() {
 
   return (
     <div className="relative mt-6 overflow-hidden rounded-card bg-ink" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-      <img src={heroSlides[index].src} alt={heroSlides[index].alt} className="aspect-[4/3] w-full object-cover sm:aspect-[16/9]" />
+      <img src={heroSlides[index].src} alt={heroSlides[index].alt} width={1792} height={1008} className="aspect-[4/3] w-full object-cover sm:aspect-[16/9]" />
       <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/50 to-transparent p-4">
         <div className="flex gap-1.5">
           {heroSlides.map((_, i) => (
@@ -107,6 +107,32 @@ const copy = {
   },
 };
 
+const pinSize: Record<string, [number, number]> = {
+  "/pins/apt-0.jpg": [236, 354],
+  "/pins/apt-1.jpg": [236, 353],
+  "/pins/apt-2.jpg": [236, 354],
+  "/pins/apt-3.jpg": [236, 354],
+  "/pins/apt-4.jpg": [236, 354],
+  "/pins/apt-5.jpg": [236, 354],
+  "/pins/apt-6.jpg": [236, 354],
+  "/pins/apt-7.jpg": [236, 354],
+  "/pins/home-0.jpg": [236, 354],
+  "/pins/home-1.jpg": [236, 354],
+  "/pins/home-2.jpg": [236, 354],
+  "/pins/home-3.jpg": [236, 343],
+  "/pins/home-4.jpg": [236, 325],
+  "/pins/home-5.jpg": [236, 420],
+  "/pins/home-6.jpg": [236, 353],
+  "/pins/home-7.jpg": [235, 355],
+};
+
+function pinAlt(lang: Lang, url: string) {
+  const home = url.includes("/home-");
+  if (lang === "ru") return home ? "Интерьерный референс дома" : "Интерьерный референс квартиры";
+  if (lang === "sr") return home ? "Referenca enterijera kuće" : "Referenca enterijera stana";
+  return home ? "Home interior reference" : "Apartment interior reference";
+}
+
 function PinterestPins({ lang }: { lang: Lang }) {
   const [open, setOpen] = useState<string | null>(null);
   const all = [...Array.from({ length: 8 }, (_, i) => `/pins/apt-${i}.jpg`), ...Array.from({ length: 8 }, (_, i) => `/pins/home-${i}.jpg`)];
@@ -117,7 +143,7 @@ function PinterestPins({ lang }: { lang: Lang }) {
       <div className="mt-4 columns-2 gap-4 sm:columns-3 lg:columns-4">
         {urls.map((url) => (
           <button key={url} type="button" onClick={() => setOpen(url)} className="mb-4 block w-full break-inside-avoid overflow-hidden rounded-2xl transition hover:opacity-90">
-            <img src={url} alt="" className="w-full" loading="lazy" />
+            <img src={url} alt={pinAlt(lang, url)} width={pinSize[url][0]} height={pinSize[url][1]} className="w-full" loading="lazy" />
           </button>
         ))}
       </div>
@@ -138,7 +164,7 @@ function PinterestPins({ lang }: { lang: Lang }) {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/95" onClick={() => setOpen(null)}>
           <button type="button" onClick={() => setOpen(null)} className="absolute left-4 top-4 grid size-11 place-items-center rounded-full bg-white text-ink" aria-label="Close">✕</button>
           <button type="button" onClick={(e) => { e.stopPropagation(); prev(); }} className="absolute left-4 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20" aria-label="Prev"><ArrowLeft className="size-6" /></button>
-          <img src={open} alt="" className="max-h-[85vh] max-w-[85vw] rounded-2xl" onClick={(e) => e.stopPropagation()} />
+          <img src={open} alt={pinAlt(lang, open)} width={pinSize[open][0]} height={pinSize[open][1]} className="max-h-[85vh] max-w-[85vw] rounded-2xl" onClick={(e) => e.stopPropagation()} />
           <button type="button" onClick={(e) => { e.stopPropagation(); next(); }} className="absolute right-4 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20" aria-label="Next"><ArrowRight className="size-6" /></button>
         </div>
       ) : null}
@@ -270,7 +296,7 @@ export function PinterestLanding({ lang }: { lang: Lang }) {
         <p className="text-sm font-semibold uppercase tracking-widest text-copper">{c.kicker}</p>
         <h1 className="mt-3 flex flex-wrap items-center gap-3 font-display text-4xl font-bold leading-tight sm:text-5xl">
           {lang === "ru" ? "Ремонт как в" : lang === "sr" ? "Renoviranje kao na" : "Renovation like on"}
-          <img src="/pinterest-logo.svg" alt="Pinterest" className="h-8 sm:h-10" />
+          <img src="/pinterest-logo.svg" alt="Pinterest" width={826} height={209} className="h-8 w-auto sm:h-10" />
         </h1>
         <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">{c.lead}</p>
 

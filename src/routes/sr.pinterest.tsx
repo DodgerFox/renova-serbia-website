@@ -8,7 +8,7 @@ export const Route = createFileRoute("/sr/pinterest")({
   head: () => ({
     meta: [
       { title: "Renoviranje stana kao na Pinterestu — Beograd i Novi Sad | NOVA" },
-      { name: "description", content: "Skupljamo reference sa Pinteresta, pretvaramo ih u stvarne materijale i pravimo stan koji izgleda kao na slici. Ključ u ruke, Beograd i Novi Sad. Merenje besplatno, plaćanje 50/50." },
+      { name: "description", content: "Skupljamo reference sa Pinteresta, pretvaramo ih u stvarne materijale i pravimo stan kao na slici. Ključ u ruke, Beograd i Novi Sad." },
       { name: "keywords", content: "renoviranje kao na Pinterestu, renoviranje stana Beograd, enterijer ključ u ruke, Novi Sad, reference Pinterest, NOVA" },
       { name: "robots", content: "index, follow, max-image-preview:large" },
       { property: "og:title", content: "Renoviranje kao na Pinterestu — NOVA" },

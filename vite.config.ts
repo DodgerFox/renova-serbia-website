@@ -178,6 +178,12 @@ export default defineConfig(({ command, isPreview }) => ({
               "/photos/**": {
                 headers: { "cache-control": "public, max-age=604800, stale-while-revalidate=86400" },
               },
+              "/pins/**": {
+                headers: { "cache-control": "public, max-age=604800, stale-while-revalidate=86400" },
+              },
+              "/pinterest-logo.svg": {
+                headers: { "cache-control": "public, max-age=604800, stale-while-revalidate=86400" },
+              },
               // Icons and the share image: not hashed, so a day of cache (plus a
               // week of background revalidation) instead of revalidating on every visit.
               ...Object.fromEntries(

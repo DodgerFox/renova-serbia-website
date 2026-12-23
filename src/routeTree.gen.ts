@@ -12,6 +12,8 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as EnRouteImport } from './routes/en'
+import { Route as PinterestRouteImport } from './routes/pinterest'
+import { Route as ReferralRouteImport } from './routes/referral'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SrRouteImport } from './routes/sr'
@@ -25,9 +27,13 @@ import { Route as ClientsLightRouteImport } from './routes/clients.light'
 import { Route as CommercialIndexRouteImport } from './routes/commercial.index'
 import { Route as CommercialKindRouteImport } from './routes/commercial.$kind'
 import { Route as EnIndexRouteImport } from './routes/en.index'
+import { Route as EnPinterestRouteImport } from './routes/en.pinterest'
+import { Route as EnReferralRouteImport } from './routes/en.referral'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesIdRouteImport } from './routes/services.$id'
 import { Route as SrIndexRouteImport } from './routes/sr.index'
+import { Route as SrPinterestRouteImport } from './routes/sr.pinterest'
+import { Route as SrReferralRouteImport } from './routes/sr.referral'
 import { Route as AdminProjectsIdRouteImport } from './routes/admin.projects.$id'
 import { Route as ApiAdminLoginRouteImport } from './routes/api.admin.login'
 import { Route as ApiAdminLogoutRouteImport } from './routes/api.admin.logout'
@@ -67,6 +73,16 @@ const AdminRoute = AdminRouteImport.update({
 const EnRoute = EnRouteImport.update({
   id: '/en',
   path: '/en',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PinterestRoute = PinterestRouteImport.update({
+  id: '/pinterest',
+  path: '/pinterest',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReferralRoute = ReferralRouteImport.update({
+  id: '/referral',
+  path: '/referral',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
@@ -134,6 +150,16 @@ const EnIndexRoute = EnIndexRouteImport.update({
   path: '/',
   getParentRoute: () => EnRoute,
 } as any)
+const EnPinterestRoute = EnPinterestRouteImport.update({
+  id: '/pinterest',
+  path: '/pinterest',
+  getParentRoute: () => EnRoute,
+} as any)
+const EnReferralRoute = EnReferralRouteImport.update({
+  id: '/referral',
+  path: '/referral',
+  getParentRoute: () => EnRoute,
+} as any)
 const ServicesIndexRoute = ServicesIndexRouteImport.update({
   id: '/services/',
   path: '/services/',
@@ -147,6 +173,16 @@ const ServicesIdRoute = ServicesIdRouteImport.update({
 const SrIndexRoute = SrIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => SrRoute,
+} as any)
+const SrPinterestRoute = SrPinterestRouteImport.update({
+  id: '/pinterest',
+  path: '/pinterest',
+  getParentRoute: () => SrRoute,
+} as any)
+const SrReferralRoute = SrReferralRouteImport.update({
+  id: '/referral',
+  path: '/referral',
   getParentRoute: () => SrRoute,
 } as any)
 const AdminProjectsIdRoute = AdminProjectsIdRouteImport.update({
@@ -279,6 +315,8 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
   '/en': typeof EnRouteWithChildren
+  '/pinterest': typeof PinterestRoute
+  '/referral': typeof ReferralRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sr': typeof SrRouteWithChildren
@@ -288,7 +326,11 @@ export interface FileRoutesByFullPath {
   '/clients/estimate': typeof ClientsEstimateRoute
   '/clients/light': typeof ClientsLightRoute
   '/commercial/$kind': typeof CommercialKindRoute
+  '/en/pinterest': typeof EnPinterestRoute
+  '/en/referral': typeof EnReferralRoute
   '/services/$id': typeof ServicesIdRoute
+  '/sr/pinterest': typeof SrPinterestRoute
+  '/sr/referral': typeof SrReferralRoute
   '/articles/': typeof ArticlesIndexRoute
   '/clients/': typeof ClientsIndexRoute
   '/commercial/': typeof CommercialIndexRoute
@@ -324,6 +366,8 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
+  '/pinterest': typeof PinterestRoute
+  '/referral': typeof ReferralRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/admin/map': typeof AdminMapRoute
@@ -332,7 +376,11 @@ export interface FileRoutesByTo {
   '/clients/estimate': typeof ClientsEstimateRoute
   '/clients/light': typeof ClientsLightRoute
   '/commercial/$kind': typeof CommercialKindRoute
+  '/en/pinterest': typeof EnPinterestRoute
+  '/en/referral': typeof EnReferralRoute
   '/services/$id': typeof ServicesIdRoute
+  '/sr/pinterest': typeof SrPinterestRoute
+  '/sr/referral': typeof SrReferralRoute
   '/articles': typeof ArticlesIndexRoute
   '/clients': typeof ClientsIndexRoute
   '/commercial': typeof CommercialIndexRoute
@@ -370,6 +418,8 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
   '/en': typeof EnRouteWithChildren
+  '/pinterest': typeof PinterestRoute
+  '/referral': typeof ReferralRoute
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sr': typeof SrRouteWithChildren
@@ -379,7 +429,11 @@ export interface FileRoutesById {
   '/clients/estimate': typeof ClientsEstimateRoute
   '/clients/light': typeof ClientsLightRoute
   '/commercial/$kind': typeof CommercialKindRoute
+  '/en/pinterest': typeof EnPinterestRoute
+  '/en/referral': typeof EnReferralRoute
   '/services/$id': typeof ServicesIdRoute
+  '/sr/pinterest': typeof SrPinterestRoute
+  '/sr/referral': typeof SrReferralRoute
   '/articles/': typeof ArticlesIndexRoute
   '/clients/': typeof ClientsIndexRoute
   '/commercial/': typeof CommercialIndexRoute
@@ -418,6 +472,8 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/en'
+    | '/pinterest'
+    | '/referral'
     | '/robots.txt'
     | '/sitemap.xml'
     | '/sr'
@@ -427,7 +483,11 @@ export interface FileRouteTypes {
     | '/clients/estimate'
     | '/clients/light'
     | '/commercial/$kind'
+    | '/en/pinterest'
+    | '/en/referral'
     | '/services/$id'
+    | '/sr/pinterest'
+    | '/sr/referral'
     | '/articles/'
     | '/clients/'
     | '/commercial/'
@@ -463,6 +523,8 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/admin'
+    | '/pinterest'
+    | '/referral'
     | '/robots.txt'
     | '/sitemap.xml'
     | '/admin/map'
@@ -471,7 +533,11 @@ export interface FileRouteTypes {
     | '/clients/estimate'
     | '/clients/light'
     | '/commercial/$kind'
+    | '/en/pinterest'
+    | '/en/referral'
     | '/services/$id'
+    | '/sr/pinterest'
+    | '/sr/referral'
     | '/articles'
     | '/clients'
     | '/commercial'
@@ -508,6 +574,8 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/en'
+    | '/pinterest'
+    | '/referral'
     | '/robots.txt'
     | '/sitemap.xml'
     | '/sr'
@@ -517,7 +585,11 @@ export interface FileRouteTypes {
     | '/clients/estimate'
     | '/clients/light'
     | '/commercial/$kind'
+    | '/en/pinterest'
+    | '/en/referral'
     | '/services/$id'
+    | '/sr/pinterest'
+    | '/sr/referral'
     | '/articles/'
     | '/clients/'
     | '/commercial/'
@@ -555,6 +627,8 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRouteWithChildren
   EnRoute: typeof EnRouteWithChildren
+  PinterestRoute: typeof PinterestRoute
+  ReferralRoute: typeof ReferralRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SrRoute: typeof SrRouteWithChildren
@@ -594,6 +668,20 @@ declare module '@tanstack/react-router' {
       path: '/en'
       fullPath: '/en'
       preLoaderRoute: typeof EnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pinterest': {
+      id: '/pinterest'
+      path: '/pinterest'
+      fullPath: '/pinterest'
+      preLoaderRoute: typeof PinterestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/referral': {
+      id: '/referral'
+      path: '/referral'
+      fullPath: '/referral'
+      preLoaderRoute: typeof ReferralRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/robots.txt': {
@@ -687,6 +775,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EnIndexRouteImport
       parentRoute: typeof EnRoute
     }
+    '/en/pinterest': {
+      id: '/en/pinterest'
+      path: '/pinterest'
+      fullPath: '/en/pinterest'
+      preLoaderRoute: typeof EnPinterestRouteImport
+      parentRoute: typeof EnRoute
+    }
+    '/en/referral': {
+      id: '/en/referral'
+      path: '/referral'
+      fullPath: '/en/referral'
+      preLoaderRoute: typeof EnReferralRouteImport
+      parentRoute: typeof EnRoute
+    }
     '/services/': {
       id: '/services/'
       path: '/services'
@@ -706,6 +808,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/sr/'
       preLoaderRoute: typeof SrIndexRouteImport
+      parentRoute: typeof SrRoute
+    }
+    '/sr/pinterest': {
+      id: '/sr/pinterest'
+      path: '/pinterest'
+      fullPath: '/sr/pinterest'
+      preLoaderRoute: typeof SrPinterestRouteImport
+      parentRoute: typeof SrRoute
+    }
+    '/sr/referral': {
+      id: '/sr/referral'
+      path: '/referral'
+      fullPath: '/sr/referral'
+      preLoaderRoute: typeof SrReferralRouteImport
       parentRoute: typeof SrRoute
     }
     '/admin/projects/$id': {
@@ -911,6 +1027,8 @@ const AdminRouteChildren: AdminRouteChildren = {
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
 interface EnRouteChildren {
+  EnPinterestRoute: typeof EnPinterestRoute
+  EnReferralRoute: typeof EnReferralRoute
   EnIndexRoute: typeof EnIndexRoute
   EnArticlesSlugRoute: typeof EnArticlesSlugRoute
   EnClientsEstimateRoute: typeof EnClientsEstimateRoute
@@ -925,6 +1043,8 @@ interface EnRouteChildren {
 }
 
 const EnRouteChildren: EnRouteChildren = {
+  EnPinterestRoute: EnPinterestRoute,
+  EnReferralRoute: EnReferralRoute,
   EnIndexRoute: EnIndexRoute,
   EnArticlesSlugRoute: EnArticlesSlugRoute,
   EnClientsEstimateRoute: EnClientsEstimateRoute,
@@ -941,6 +1061,8 @@ const EnRouteChildren: EnRouteChildren = {
 const EnRouteWithChildren = EnRoute._addFileChildren(EnRouteChildren)
 
 interface SrRouteChildren {
+  SrPinterestRoute: typeof SrPinterestRoute
+  SrReferralRoute: typeof SrReferralRoute
   SrIndexRoute: typeof SrIndexRoute
   SrArticlesSlugRoute: typeof SrArticlesSlugRoute
   SrClientsEstimateRoute: typeof SrClientsEstimateRoute
@@ -955,6 +1077,8 @@ interface SrRouteChildren {
 }
 
 const SrRouteChildren: SrRouteChildren = {
+  SrPinterestRoute: SrPinterestRoute,
+  SrReferralRoute: SrReferralRoute,
   SrIndexRoute: SrIndexRoute,
   SrArticlesSlugRoute: SrArticlesSlugRoute,
   SrClientsEstimateRoute: SrClientsEstimateRoute,
@@ -974,6 +1098,8 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
   EnRoute: EnRouteWithChildren,
+  PinterestRoute: PinterestRoute,
+  ReferralRoute: ReferralRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SrRoute: SrRouteWithChildren,

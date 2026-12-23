@@ -267,7 +267,7 @@ export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView
               <figure key={review.name} className="rounded-card border border-line bg-cream p-5">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <img src={review.photo} alt="" className="size-10 rounded-full object-cover" />
+                    <img src={review.photo} alt="" width={40} height={40} className="size-10 rounded-full object-cover" />
                     <figcaption className="font-display text-lg font-bold">{review.name}</figcaption>
                   </div>
                   <span className="flex items-center gap-0.5 text-copper-text" aria-label="5">
@@ -293,7 +293,7 @@ export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView
               { src: "/photos/before-after-2.jpg", alt: lang === "ru" ? "Прихожая до и после ремонта" : lang === "sr" ? "Hodnik pre i posle renoviranja" : "Hallway before and after renovation" },
             ].map((item) => (
               <figure key={item.src} className="overflow-hidden rounded-card border border-line">
-                <img src={item.src} alt={item.alt} className="w-full" loading="lazy" />
+                <img src={item.src} alt={item.alt} width={item.src.includes("before-after-1") ? 1492 : 1494} height={2000} className="h-auto w-full" loading="lazy" />
               </figure>
             ))}
           </div>
@@ -303,7 +303,7 @@ export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 className="flex flex-wrap items-center gap-3 font-display text-4xl font-bold">
               {lang === "ru" ? "Интерьеры как в" : lang === "sr" ? "Enterijeri kao na" : "Interiors like on"}
-              <img src="/pinterest-logo.svg" alt="Pinterest" className="h-7" />
+              <img src="/pinterest-logo.svg" alt="Pinterest" width={826} height={209} className="h-7 w-auto" />
             </h2>
             <a href={pinterestPath(lang)} className="inline-flex items-center gap-2 text-sm font-semibold text-copper-text">
               {lang === "ru" ? "Смотреть" : lang === "sr" ? "Pogledaj" : "See"}
@@ -313,7 +313,7 @@ export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView
           <p className="mt-3 max-w-lg text-muted">{lang === "ru" ? "Соберём референсы и сделаем квартиру как на картинке." : lang === "sr" ? "Skupljamo reference i pravimo stan kao na slici." : "We collect references and make the apartment look like the picture."}</p>
           <a href={pinterestPath(lang)} className="mt-8 grid grid-cols-2 gap-2 overflow-hidden rounded-card sm:grid-cols-4">
             {["/photos/pinterest/living.jpg", "/photos/pinterest/kitchen.jpg", "/photos/pinterest/bath.jpg", "/photos/pinterest/bedroom.jpg"].map((src) => (
-              <img key={src} src={src} alt="" className="aspect-square object-cover" loading="lazy" />
+              <img key={src} src={src} alt="" width={1792} height={1008} className="aspect-square w-full object-cover" loading="lazy" />
             ))}
           </a>
         </section>

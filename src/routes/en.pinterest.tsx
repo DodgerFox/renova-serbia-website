@@ -7,8 +7,8 @@ export const Route = createFileRoute("/en/pinterest")({
   component: () => <PinterestLanding lang="en" />,
   head: () => ({
     meta: [
-      { title: "Apartment renovation like on Pinterest — Belgrade and Novi Sad | NOVA" },
-      { name: "description", content: "We collect Pinterest references, turn them into real materials, and make the apartment look like the picture. Turnkey, Belgrade and Novi Sad. Measure free, 50/50 payment." },
+      { title: "Apartment renovation like on Pinterest, Belgrade | NOVA" },
+      { name: "description", content: "We collect Pinterest references, turn them into real materials, and make the apartment look like the picture. Turnkey in Belgrade and Novi Sad." },
       { name: "keywords", content: "Pinterest renovation, apartment renovation Belgrade, turnkey interior, Novi Sad renovation, Pinterest references, NOVA" },
       { name: "robots", content: "index, follow, max-image-preview:large" },
       { property: "og:title", content: "Renovation like on Pinterest — NOVA" },
