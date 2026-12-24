@@ -1881,7 +1881,7 @@ export const services: Record<ServiceId, Record<Lang, ServiceCopy>> = {
       notePh: "Например: старый дом, кривые стены и перепад пола между комнатами",
       serviceName: "Штукатурка и стяжка пола в Белграде",
       serviceType: "Штукатурные работы и стяжка пола",
-      articles: ["styazhka-pola-v-kvartire","teplyj-pol-v-kvartire","kakoj-pol-vybrat-v-kvartiru"],
+      articles: ["styazhka-pola-v-kvartire","teplyj-pol-v-kvartire","kakoj-pol-vybrat-v-kvartiru","cena-styazhki-i-vyravnivaniya-sten"],
     },
     en: {
       meta: "Plastering and floor screed in Belgrade: price per m²",
@@ -1941,7 +1941,7 @@ export const services: Record<ServiceId, Record<Lang, ServiceCopy>> = {
       notePh: "E.g. old building, crooked walls and a floor level difference between rooms",
       serviceName: "Plastering and floor screed in Belgrade",
       serviceType: "Plastering and floor screed",
-      articles: ["styazhka-pola-v-kvartire","teplyj-pol-v-kvartire","kakoj-pol-vybrat-v-kvartiru"],
+      articles: ["styazhka-pola-v-kvartire","teplyj-pol-v-kvartire","kakoj-pol-vybrat-v-kvartiru","cena-styazhki-i-vyravnivaniya-sten"],
     },
     sr: {
       meta: "Malterisanje i košuljica Beograd: cena po m²",
@@ -2001,7 +2001,7 @@ export const services: Record<ServiceId, Record<Lang, ServiceCopy>> = {
       notePh: "Npr. stara zgrada, krivi zidovi i razlika u nivou poda između soba",
       serviceName: "Malterisanje i košuljica u Beogradu",
       serviceType: "Malterisanje i košuljica",
-      articles: ["styazhka-pola-v-kvartire","teplyj-pol-v-kvartire","kakoj-pol-vybrat-v-kvartiru"],
+      articles: ["styazhka-pola-v-kvartire","teplyj-pol-v-kvartire","kakoj-pol-vybrat-v-kvartiru","cena-styazhki-i-vyravnivaniya-sten"],
     },
   },
   "demolition-belgrade": {
@@ -2063,7 +2063,7 @@ export const services: Record<ServiceId, Record<Lang, ServiceCopy>> = {
       notePh: "Например: снять старую плитку и стяжку, убрать перегородку между кухней и комнатой",
       serviceName: "Демонтаж перед ремонтом в Белграде",
       serviceType: "Демонтажные работы",
-      articles: ["snos-sten-nesushchaya-stena-beograd","nuzhno-li-razreshenie-na-remont-v-serbii","remont-starogo-fonda-beograd"],
+      articles: ["snos-sten-nesushchaya-stena-beograd","nuzhno-li-razreshenie-na-remont-v-serbii","remont-starogo-fonda-beograd","vyvoz-musora-i-kontejner-pri-remonte"],
     },
     en: {
       meta: "Strip-out and demolition in Belgrade: price per m²",
@@ -2123,7 +2123,7 @@ export const services: Record<ServiceId, Record<Lang, ServiceCopy>> = {
       notePh: "E.g. remove old tile and screed, take down the partition between kitchen and room",
       serviceName: "Strip-out and demolition in Belgrade",
       serviceType: "Strip-out and demolition",
-      articles: ["snos-sten-nesushchaya-stena-beograd","nuzhno-li-razreshenie-na-remont-v-serbii","remont-starogo-fonda-beograd"],
+      articles: ["snos-sten-nesushchaya-stena-beograd","nuzhno-li-razreshenie-na-remont-v-serbii","remont-starogo-fonda-beograd","vyvoz-musora-i-kontejner-pri-remonte"],
     },
     sr: {
       meta: "Rušenje i demontaža Beograd: cena po m²",
@@ -2183,7 +2183,7 @@ export const services: Record<ServiceId, Record<Lang, ServiceCopy>> = {
       notePh: "Npr. skinuti stare pločice i košuljicu, srušiti pregradu između kuhinje i sobe",
       serviceName: "Rušenje i demontaža pre renoviranja u Beogradu",
       serviceType: "Rušenje i demontaža",
-      articles: ["snos-sten-nesushchaya-stena-beograd","nuzhno-li-razreshenie-na-remont-v-serbii","remont-starogo-fonda-beograd"],
+      articles: ["snos-sten-nesushchaya-stena-beograd","nuzhno-li-razreshenie-na-remont-v-serbii","remont-starogo-fonda-beograd","vyvoz-musora-i-kontejner-pri-remonte"],
     },
   },
   "bathroom-novi-sad": {

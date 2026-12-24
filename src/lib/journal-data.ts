@@ -73,6 +73,10 @@ const relatedPins: Record<string, string> = {
   // guide to the boiler guide (engineering guides that otherwise get no related-card links).
   "cena-ukladki-laminata-i-parketa": "kakoj-pol-vybrat-v-kvartiru",
   "zashchita-ot-protechek-v-kvartire": "bojler-v-kvartire",
+  // The window replacement guide and the PVC window price article link to each other
+  // (different categories, no window service page).
+  "zamena-okon-v-kvartire": "cena-zameny-okon-pvc-v-belgrade",
+  "cena-zameny-okon-pvc-v-belgrade": "zamena-okon-v-kvartire",
 };
 
 function pickRelated<T extends { slug: string; category: string; updated: string }>(current: T, all: T[], limit = 4) {

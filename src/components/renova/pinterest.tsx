@@ -11,6 +11,12 @@ const heroSlides = [
   { src: "/photos/pinterest/bedroom.jpg", alt: "Bedroom" },
 ];
 
+// React 19 turns this srcset/sizes + fetchPriority into a matching <link rel=preload imagesrcset imagesizes fetchpriority=high>.
+export const heroLcpSrcSet =
+  "/photos/pinterest/living-480.webp 480w, /photos/pinterest/living-768.webp 768w, /photos/pinterest/living-960.webp 960w, /photos/pinterest/living-1280.webp 1280w, /photos/pinterest/living.jpg 1792w";
+/** main is max-w-3xl (768 px) with px-5 (20 px each side). */
+export const heroLcpSizes = "(min-width: 768px) 728px, calc(100vw - 40px)";
+
 function HeroSlider() {
   const [index, setIndex] = useState(0);
   const [startX, setStartX] = useState<number | null>(null);
@@ -30,7 +36,17 @@ function HeroSlider() {
 
   return (
     <div className="relative mt-6 overflow-hidden rounded-card bg-ink" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-      <img src={heroSlides[index].src} alt={heroSlides[index].alt} width={1792} height={1008} className="aspect-[4/3] w-full object-cover sm:aspect-[16/9]" />
+      <img
+        src={heroSlides[index].src}
+        // The first slide (living room) is the LCP image: phones get a 480–960w WebP instead of the 1792 px JPEG.
+        srcSet={index === 0 ? heroLcpSrcSet : undefined}
+        sizes={index === 0 ? heroLcpSizes : undefined}
+        fetchPriority={index === 0 ? "high" : undefined}
+        alt={heroSlides[index].alt}
+        width={1792}
+        height={1008}
+        className="aspect-[4/3] w-full object-cover sm:aspect-[16/9]"
+      />
       <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/50 to-transparent p-4">
         <div className="flex gap-1.5">
           {heroSlides.map((_, i) => (

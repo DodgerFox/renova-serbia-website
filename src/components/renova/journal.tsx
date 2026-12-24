@@ -255,7 +255,7 @@ const tradeGuides: [ServiceId, readonly string[]][] = [
   ["plumbing-belgrade", ["santehnik", "trub", "installyaciya", "protech", "smesitel", "polotencesushitel", "bojler"]],
   ["drywall-belgrade", ["gipsokarton", "potol", "peregorodk", "shumoizolyaciya"]],
   ["plastering-screed-belgrade", ["shtukaturk", "styazhk",  "pol-"]],
-  ["demolition-belgrade", ["demontazh", "snos-sten"]],
+  ["demolition-belgrade", ["demontazh", "snos-sten", "vyvoz-musora"]],
 ];
 
 function serviceFor(slug: string, category: CategoryId): ServiceId | null {

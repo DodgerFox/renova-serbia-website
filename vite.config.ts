@@ -178,6 +178,9 @@ export default defineConfig(({ command, isPreview }) => ({
               "/photos/**": {
                 headers: { "cache-control": "public, max-age=604800, stale-while-revalidate=86400" },
               },
+              "/reviews/**": {
+                headers: { "cache-control": "public, max-age=604800, stale-while-revalidate=86400" },
+              },
               "/pins/**": {
                 headers: { "cache-control": "public, max-age=604800, stale-while-revalidate=86400" },
               },

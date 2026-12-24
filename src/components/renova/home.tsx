@@ -43,6 +43,12 @@ function photoSrcSet(src: string) {
   return `${base}-640.webp 640w, ${base}-768.webp 768w, ${base}-960.webp 960w, ${src} 1280w`;
 }
 
+/** Review avatars are 40×40; /reviews/<name>-80.webp and -120.webp are downscales of the 640–768 px JPEG originals. */
+function reviewAvatarSrcSet(src: string) {
+  const base = src.replace(/\.jpg$/, "");
+  return `${base}-80.webp 80w, ${base}-120.webp 120w`;
+}
+
 export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView[] }) {
   const [open, setOpen] = useState(false);
   const [quoteOpen, setQuoteOpen] = useState(false);
@@ -267,10 +273,19 @@ export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView
               <figure key={review.name} className="rounded-card border border-line bg-cream p-5">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <img src={review.photo} alt="" width={40} height={40} className="size-10 rounded-full object-cover" />
+                    <img
+                      src={review.photo.replace(/\.jpg$/, "-80.webp")}
+                      srcSet={reviewAvatarSrcSet(review.photo)}
+                      alt=""
+                      width={40}
+                      height={40}
+                      loading="lazy"
+                      decoding="async"
+                      className="size-10 rounded-full object-cover"
+                    />
                     <figcaption className="font-display text-lg font-bold">{review.name}</figcaption>
                   </div>
-                  <span className="flex items-center gap-0.5 text-copper-text" aria-label="5">
+                  <span className="flex items-center gap-0.5 text-copper-text" role="img" aria-label={lang === "ru" ? "Оценка 5 из 5" : lang === "sr" ? "Ocena 5 od 5" : "Rated 5 out of 5"}>
                     {Array.from({ length: 5 }).map((_, i) => (
                       <Star key={i} className="size-4 fill-current" />
                     ))}
@@ -311,7 +326,11 @@ export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView
             </a>
           </div>
           <p className="mt-3 max-w-lg text-muted">{lang === "ru" ? "Соберём референсы и сделаем квартиру как на картинке." : lang === "sr" ? "Skupljamo reference i pravimo stan kao na slici." : "We collect references and make the apartment look like the picture."}</p>
-          <a href={pinterestPath(lang)} className="mt-8 grid grid-cols-2 gap-2 overflow-hidden rounded-card sm:grid-cols-4">
+          <a
+            href={pinterestPath(lang)}
+            aria-label={lang === "ru" ? "Интерьеры как в Pinterest: открыть подборку" : lang === "sr" ? "Enterijeri kao na Pinterestu: otvori izbor" : "Interiors like on Pinterest: open the collection"}
+            className="mt-8 grid grid-cols-2 gap-2 overflow-hidden rounded-card sm:grid-cols-4"
+          >
             {["/photos/pinterest/living.jpg", "/photos/pinterest/kitchen.jpg", "/photos/pinterest/bath.jpg", "/photos/pinterest/bedroom.jpg"].map((src) => (
               <img key={src} src={src} alt="" width={1792} height={1008} className="aspect-square w-full object-cover" loading="lazy" />
             ))}
