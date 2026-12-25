@@ -12,8 +12,12 @@ const heroSlides = [
 ];
 
 // React 19 turns this srcset/sizes + fetchPriority into a matching <link rel=preload imagesrcset imagesizes fetchpriority=high>.
-export const heroLcpSrcSet =
-  "/photos/pinterest/living-480.webp 480w, /photos/pinterest/living-768.webp 768w, /photos/pinterest/living-960.webp 960w, /photos/pinterest/living-1280.webp 1280w, /photos/pinterest/living.jpg 1792w";
+// Every slide has 480–1600w WebP variants. 1600w covers the 728 px slide at DPR 2 (1456 px), so retina tablets/desktops no longer fall back to the JPEG.
+const slideSrcSet = (src: string) => {
+  const base = src.replace(/\.jpg$/, "");
+  return `${base}-480.webp 480w, ${base}-768.webp 768w, ${base}-960.webp 960w, ${base}-1280.webp 1280w, ${base}-1600.webp 1600w, ${src} 1792w`;
+};
+export const heroLcpSrcSet = slideSrcSet(heroSlides[0].src);
 /** main is max-w-3xl (768 px) with px-5 (20 px each side). */
 export const heroLcpSizes = "(min-width: 768px) 728px, calc(100vw - 40px)";
 
@@ -38,9 +42,9 @@ function HeroSlider() {
     <div className="relative mt-6 overflow-hidden rounded-card bg-ink" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
       <img
         src={heroSlides[index].src}
-        // The first slide (living room) is the LCP image: phones get a 480–960w WebP instead of the 1792 px JPEG.
-        srcSet={index === 0 ? heroLcpSrcSet : undefined}
-        sizes={index === 0 ? heroLcpSizes : undefined}
+        // Slides get a 480–1600w WebP instead of the 1792 px JPEG; only the first slide (LCP) is high priority.
+        srcSet={slideSrcSet(heroSlides[index].src)}
+        sizes={heroLcpSizes}
         fetchPriority={index === 0 ? "high" : undefined}
         alt={heroSlides[index].alt}
         width={1792}

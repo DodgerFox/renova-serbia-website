@@ -49,6 +49,28 @@ function reviewAvatarSrcSet(src: string) {
   return `${base}-80.webp 80w, ${base}-120.webp 120w`;
 }
 
+/**
+ * "До и после" photos: 400/700/1100w WebP plus a full-size WebP; the JPG stays as src fallback.
+ * Section is max-w-6xl with px-5, one column below sm and two columns (gap-4) from sm.
+ */
+function beforeAfterSrcSet(src: string) {
+  const base = src.replace(/\.jpg$/, "");
+  const full = src.includes("before-after-1") ? 1492 : 1494;
+  return `${base}-400.webp 400w, ${base}-700.webp 700w, ${base}-1100.webp 1100w, ${base}-${full}.webp ${full}w`;
+}
+const beforeAfterSizes = "(min-width: 1152px) 548px, (min-width: 640px) calc((100vw - 56px) / 2), calc(100vw - 40px)";
+
+/**
+ * Home Pinterest collage tiles are square (object-cover) crops of the 1792×1008 photos,
+ * shown at ~164 px (2 columns below sm) to 272 px (4 columns from sm). Square WebP crops
+ * avoid downloading the sides that object-cover hides; the JPG stays as src fallback.
+ */
+function collageSrcSet(src: string) {
+  const base = src.replace(/\.jpg$/, "");
+  return `${base}-sq-192.webp 192w, ${base}-sq-384.webp 384w, ${base}-sq-576.webp 576w, ${base}-sq-816.webp 816w`;
+}
+const collageSizes = "(min-width: 1152px) 272px, (min-width: 640px) calc((100vw - 64px) / 4), calc((100vw - 48px) / 2)";
+
 export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView[] }) {
   const [open, setOpen] = useState(false);
   const [quoteOpen, setQuoteOpen] = useState(false);
@@ -308,7 +330,16 @@ export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView
               { src: "/photos/before-after-2.jpg", alt: lang === "ru" ? "Прихожая до и после ремонта" : lang === "sr" ? "Hodnik pre i posle renoviranja" : "Hallway before and after renovation" },
             ].map((item) => (
               <figure key={item.src} className="overflow-hidden rounded-card border border-line">
-                <img src={item.src} alt={item.alt} width={item.src.includes("before-after-1") ? 1492 : 1494} height={2000} className="h-auto w-full" loading="lazy" />
+                <img
+                  src={item.src}
+                  srcSet={beforeAfterSrcSet(item.src)}
+                  sizes={beforeAfterSizes}
+                  alt={item.alt}
+                  width={item.src.includes("before-after-1") ? 1492 : 1494}
+                  height={2000}
+                  className="h-auto w-full"
+                  loading="lazy"
+                />
               </figure>
             ))}
           </div>
@@ -332,7 +363,7 @@ export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView
             className="mt-8 grid grid-cols-2 gap-2 overflow-hidden rounded-card sm:grid-cols-4"
           >
             {["/photos/pinterest/living.jpg", "/photos/pinterest/kitchen.jpg", "/photos/pinterest/bath.jpg", "/photos/pinterest/bedroom.jpg"].map((src) => (
-              <img key={src} src={src} alt="" width={1792} height={1008} className="aspect-square w-full object-cover" loading="lazy" />
+              <img key={src} src={src} srcSet={collageSrcSet(src)} sizes={collageSizes} alt="" width={1792} height={1008} className="aspect-square w-full object-cover" loading="lazy" />
             ))}
           </a>
         </section>
