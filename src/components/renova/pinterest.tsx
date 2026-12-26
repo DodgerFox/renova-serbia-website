@@ -52,9 +52,12 @@ function HeroSlider() {
         className="aspect-[4/3] w-full object-cover sm:aspect-[16/9]"
       />
       <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/50 to-transparent p-4">
-        <div className="flex gap-1.5">
+        <div className="-my-2 -ml-2 flex gap-0">
           {heroSlides.map((_, i) => (
-            <button key={i} type="button" onClick={() => setIndex(i)} className={`size-2 rounded-full ${i === index ? "bg-white" : "bg-white/40"}`} aria-label={`Slide ${i + 1}`} />
+            // 24×24 hit area (Lighthouse target-size) around the same 8 px dot; negative margins keep the first dot in place. The 24 px hit areas sit edge to edge: overlapping them makes Lighthouse count them as obscured, so the dot centres move from 14 px to 24 px apart.
+            <button key={i} type="button" onClick={() => setIndex(i)} className="grid size-6 place-items-center rounded-full" aria-label={`Slide ${i + 1}`}>
+              <span className={`size-2 rounded-full ${i === index ? "bg-white" : "bg-white/40"}`} />
+            </button>
           ))}
         </div>
         <div className="flex gap-2">
@@ -128,22 +131,22 @@ const copy = {
 };
 
 const pinSize: Record<string, [number, number]> = {
-  "/pins/apt-0.jpg": [236, 354],
-  "/pins/apt-1.jpg": [236, 353],
-  "/pins/apt-2.jpg": [236, 354],
-  "/pins/apt-3.jpg": [236, 354],
-  "/pins/apt-4.jpg": [236, 354],
-  "/pins/apt-5.jpg": [236, 354],
-  "/pins/apt-6.jpg": [236, 354],
-  "/pins/apt-7.jpg": [236, 354],
-  "/pins/home-0.jpg": [236, 354],
-  "/pins/home-1.jpg": [236, 354],
-  "/pins/home-2.jpg": [236, 354],
-  "/pins/home-3.jpg": [236, 343],
-  "/pins/home-4.jpg": [236, 325],
-  "/pins/home-5.jpg": [236, 420],
-  "/pins/home-6.jpg": [236, 353],
-  "/pins/home-7.jpg": [235, 355],
+  "/pins/apt-0.webp": [236, 354],
+  "/pins/apt-1.webp": [236, 353],
+  "/pins/apt-2.webp": [236, 354],
+  "/pins/apt-3.webp": [236, 354],
+  "/pins/apt-4.webp": [236, 354],
+  "/pins/apt-5.webp": [236, 354],
+  "/pins/apt-6.webp": [236, 354],
+  "/pins/apt-7.webp": [236, 354],
+  "/pins/home-0.webp": [236, 354],
+  "/pins/home-1.webp": [236, 354],
+  "/pins/home-2.webp": [236, 354],
+  "/pins/home-3.webp": [236, 343],
+  "/pins/home-4.webp": [236, 325],
+  "/pins/home-5.webp": [236, 420],
+  "/pins/home-6.webp": [236, 353],
+  "/pins/home-7.webp": [235, 355],
 };
 
 function pinAlt(lang: Lang, url: string) {
@@ -155,10 +158,10 @@ function pinAlt(lang: Lang, url: string) {
 
 function PinterestPins({ lang }: { lang: Lang }) {
   const [open, setOpen] = useState<string | null>(null);
-  const all = [...Array.from({ length: 8 }, (_, i) => `/pins/apt-${i}.jpg`), ...Array.from({ length: 8 }, (_, i) => `/pins/home-${i}.jpg`)];
+  const all = [...Array.from({ length: 8 }, (_, i) => `/pins/apt-${i}.webp`), ...Array.from({ length: 8 }, (_, i) => `/pins/home-${i}.webp`)];
 
   function masonry(prefix: string) {
-    const urls = Array.from({ length: 8 }, (_, i) => `/pins/${prefix}-${i}.jpg`);
+    const urls = Array.from({ length: 8 }, (_, i) => `/pins/${prefix}-${i}.webp`);
     return (
       <div className="mt-4 columns-2 gap-4 sm:columns-3 lg:columns-4">
         {urls.map((url) => (
