@@ -232,13 +232,28 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
   const assigned = project ? masters.filter((m) => project.master_ids?.includes(m.id)) : [];
   const masterProjects = master ? projects.filter((p) => p.master_ids?.includes(master.id)) : [];
   const projectEvents = project ? events.filter((e) => e.title.includes(project.title)) : [];
+  const [showActions, setShowActions] = useState(false);
+  const mapsUrl = project?.lat && project?.lng ? `https://www.google.com/maps/dir/?api=1&destination=${project.lat},${project.lng}` : null;
 
   return (
     <div className="rounded-2xl bg-[#1a1a1a] border border-stone-800/50 p-4">
       <button type="button" onClick={onClose} className="text-xs text-stone-500 hover:text-white mb-3">← Назад</button>
       {project && (
         <>
-          <div className="text-lg font-semibold mb-1">{project.title}</div>
+          <div className="flex items-start justify-between mb-1">
+            <div className="text-lg font-semibold">{project.title}</div>
+            <div className="flex gap-1">
+              {mapsUrl && <a href={mapsUrl} target="_blank" rel="noopener" className="size-7 rounded-full bg-stone-700 hover:bg-stone-600 grid place-items-center text-xs" title="Маршрут">↗</a>}
+              <button type="button" onClick={() => setShowActions(!showActions)} className="size-7 rounded-full bg-stone-700 hover:bg-stone-600 grid place-items-center text-xs">⋮</button>
+            </div>
+          </div>
+          {showActions && (
+            <div className="mb-3 p-2 rounded-lg bg-stone-800/50 space-y-1">
+              <button type="button" className="w-full text-left text-sm px-2 py-1.5 rounded hover:bg-stone-700">+ Добавить работу</button>
+              <button type="button" className="w-full text-left text-sm px-2 py-1.5 rounded hover:bg-stone-700">+ Добавить событие</button>
+              <button type="button" className="w-full text-left text-sm px-2 py-1.5 rounded hover:bg-stone-700">+ Назначить мастера</button>
+            </div>
+          )}
           <div className="text-sm text-stone-400 mb-3">{project.city ?? "—"} · {project.address ?? ""}</div>
           <div className="text-xs text-stone-500 mb-2">{project.start_date ?? "—"} → {project.end_date ?? "—"}</div>
           {project.estimate && <div className="text-sm mb-3">{project.estimate}</div>}
