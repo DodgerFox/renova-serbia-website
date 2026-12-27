@@ -1,5 +1,5 @@
 import { createFileRoute, redirect, Link, Outlet, useRouterState } from "@tanstack/react-router";
-import { getAdminSession, listProjectsFn, getProjectFormData } from "@/lib/admin/admin.functions";
+import { getAdminSession, listProjectsFn, getProjectFormData, saveWorkItemFn, savePaymentFn, listServicesFn } from "@/lib/admin/admin.functions";
 import { useEffect, useRef, useState } from "react";
 
 export const Route = createFileRoute("/admin/projects")({
@@ -233,7 +233,13 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
   const masterProjects = master ? projects.filter((p) => p.master_ids?.includes(master.id)) : [];
   const projectEvents = project ? events.filter((e) => e.title.includes(project.title)) : [];
   const [showActions, setShowActions] = useState(false);
+  const [action, setAction] = useState<"work" | "event" | "master" | null>(null);
+  const [services, setServices] = useState<{ id: string; name: string }[]>([]);
   const mapsUrl = project?.lat && project?.lng ? `https://www.google.com/maps/dir/?api=1&destination=${project.lat},${project.lng}` : null;
+
+  async function loadServices() {
+    if (services.length === 0) setServices(await listServicesFn());
+  }
 
   return (
     <div className="rounded-2xl bg-[#1a1a1a] border border-stone-800/50 p-4">
@@ -247,12 +253,37 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
               <button type="button" onClick={() => setShowActions(!showActions)} className="size-7 rounded-full bg-stone-700 hover:bg-stone-600 grid place-items-center text-xs">⋮</button>
             </div>
           </div>
-          {showActions && (
+          {showActions && !action && (
             <div className="mb-3 p-2 rounded-lg bg-stone-800/50 space-y-1">
-              <button type="button" className="w-full text-left text-sm px-2 py-1.5 rounded hover:bg-stone-700">+ Добавить работу</button>
-              <button type="button" className="w-full text-left text-sm px-2 py-1.5 rounded hover:bg-stone-700">+ Добавить событие</button>
-              <button type="button" className="w-full text-left text-sm px-2 py-1.5 rounded hover:bg-stone-700">+ Назначить мастера</button>
+              <button type="button" onClick={() => { setAction("work"); loadServices(); }} className="w-full text-left text-sm px-2 py-1.5 rounded hover:bg-stone-700">+ Добавить работу</button>
+              <button type="button" onClick={() => setAction("event")} className="w-full text-left text-sm px-2 py-1.5 rounded hover:bg-stone-700">+ Добавить событие</button>
+              <button type="button" onClick={() => setAction("master")} className="w-full text-left text-sm px-2 py-1.5 rounded hover:bg-stone-700">+ Назначить мастера</button>
             </div>
+          )}
+          {action === "work" && project && (
+            <form className="mb-3 p-2 rounded-lg bg-stone-800/50 space-y-2" onSubmit={async (e) => { e.preventDefault(); const fd = new FormData(e.currentTarget); await saveWorkItemFn({ data: { project_id: project.id, service_id: fd.get("service"), master_id: fd.get("master"), rate: Number(fd.get("rate")), client_amount: Number(fd.get("amount")), start_date: fd.get("start"), deadline: fd.get("end") } }); setAction(null); }}>
+              <select name="service" className="w-full rounded bg-stone-900 px-2 py-1 text-sm"><option value="">Услуга</option>{services.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}</select>
+              <select name="master" className="w-full rounded bg-stone-900 px-2 py-1 text-sm"><option value="">Мастер</option>{masters.map(m => <option key={m.id} value={m.id}>{m.name}</option>)}</select>
+              <div className="grid grid-cols-2 gap-2"><input name="start" type="date" className="rounded bg-stone-900 px-2 py-1 text-sm" /><input name="end" type="date" className="rounded bg-stone-900 px-2 py-1 text-sm" /></div>
+              <div className="grid grid-cols-2 gap-2"><input name="rate" type="number" placeholder="Ставка €" className="rounded bg-stone-900 px-2 py-1 text-sm" /><input name="amount" type="number" placeholder="Сумма €" className="rounded bg-stone-900 px-2 py-1 text-sm" /></div>
+              <div className="flex gap-2"><button type="submit" className="flex-1 rounded bg-white text-stone-950 py-1 text-sm">Сохранить</button><button type="button" onClick={() => setAction(null)} className="px-3 text-sm text-stone-400">Отмена</button></div>
+            </form>
+          )}
+          {action === "event" && project && (
+            <form className="mb-3 p-2 rounded-lg bg-stone-800/50 space-y-2" onSubmit={async (e) => { e.preventDefault(); const fd = new FormData(e.currentTarget); await savePaymentFn({ data: { work_item_id: "pending", type: fd.get("type"), amount: Number(fd.get("amount")), date: fd.get("date"), note: `${project.title}: ${fd.get("note")}` } }); setAction(null); }}>
+              <select name="type" className="w-full rounded bg-stone-900 px-2 py-1 text-sm"><option value="payout">Выплата мастеру</option><option value="payment">Получка</option><option value="start">Старт</option></select>
+              <select name="master" className="w-full rounded bg-stone-900 px-2 py-1 text-sm"><option value="">Мастер</option>{masters.map(m => <option key={m.id} value={m.id}>{m.name}</option>)}</select>
+              <input name="date" type="date" className="w-full rounded bg-stone-900 px-2 py-1 text-sm" />
+              <input name="amount" type="number" placeholder="Сумма €" className="w-full rounded bg-stone-900 px-2 py-1 text-sm" />
+              <input name="note" placeholder="Заметка" className="w-full rounded bg-stone-900 px-2 py-1 text-sm" />
+              <div className="flex gap-2"><button type="submit" className="flex-1 rounded bg-white text-stone-950 py-1 text-sm">Сохранить</button><button type="button" onClick={() => setAction(null)} className="px-3 text-sm text-stone-400">Отмена</button></div>
+            </form>
+          )}
+          {action === "master" && project && (
+            <form className="mb-3 p-2 rounded-lg bg-stone-800/50 space-y-2" onSubmit={async (e) => { e.preventDefault(); const fd = new FormData(e.currentTarget); const masterId = fd.get("master") as string; if (masterId && !project.master_ids?.includes(masterId)) { /* TODO: update project master_ids */ } setAction(null); }}>
+              <select name="master" className="w-full rounded bg-stone-900 px-2 py-1 text-sm"><option value="">Выбрать мастера</option>{masters.filter(m => !project.master_ids?.includes(m.id)).map(m => <option key={m.id} value={m.id}>{m.name}</option>)}</select>
+              <div className="flex gap-2"><button type="submit" className="flex-1 rounded bg-white text-stone-950 py-1 text-sm">Назначить</button><button type="button" onClick={() => setAction(null)} className="px-3 text-sm text-stone-400">Отмена</button></div>
+            </form>
           )}
           <div className="text-sm text-stone-400 mb-3">{project.city ?? "—"} · {project.address ?? ""}</div>
           <div className="text-xs text-stone-500 mb-2">{project.start_date ?? "—"} → {project.end_date ?? "—"}</div>
