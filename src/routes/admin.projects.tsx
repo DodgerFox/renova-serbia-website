@@ -76,7 +76,7 @@ function ProjectsList() {
           const popup = new maplibregl.Popup({ offset: 10, className: "dark-popup" }).setHTML(`<div style="color:#1a1a1a;font-weight:500;font-size:13px">${p.title}</div>`);
           const marker = new maplibregl.Marker({ element: el }).setLngLat([lng, lat]).setPopup(popup).addTo(map);
           el.style.cursor = "pointer";
-          el.onclick = () => { map?.jumpTo({ center: [lng!, lat!], zoom: 17 }); marker.togglePopup(); };
+          el.onclick = () => { map?.resize(); map?.setCenter([lng!, lat!]); map?.setZoom(17); marker.togglePopup(); };
         }
       }
     })();
@@ -145,7 +145,11 @@ function ProjectsList() {
                         if (data[0]) { lat = Number(data[0].lat); lng = Number(data[0].lon); } 
                       } 
                       console.log("flying to:", lat, lng);
-                      if (lat && lng) map.jumpTo({ center: [lng, lat], zoom: 17 }); 
+                      if (lat && lng) { 
+                        map.resize();
+                        map.setCenter([lng, lat]); 
+                        map.setZoom(17); 
+                      } 
                     }} className="flex items-center gap-3 py-2 hover:bg-stone-800/30 rounded-lg px-1 -mx-1 w-full text-left">
                       <span className={`size-2 rounded-full shrink-0 ${dot}`} />
                       <div className="min-w-0 flex-1">
