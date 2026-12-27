@@ -39,16 +39,22 @@ function ProjectForm() {
       const L = await import("leaflet");
       await import("leaflet/dist/leaflet.css");
       const start: [number, number] = form.lat && form.lng ? [Number(form.lat), Number(form.lng)] : [44.8, 20.5];
-      map = L.map(mapRef.current!).setView(start, 13);
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© OpenStreetMap" }).addTo(map);
+      map = L.map(mapRef.current!, { attributionControl: false }).setView(start, 13);
+      L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png").addTo(map);
+      const icon = L.divIcon({
+        className: "",
+        html: `<div style="width:24px;height:24px;background:#f97316;border:3px solid #fff;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,.5)"></div>`,
+        iconSize: [24, 24],
+        iconAnchor: [12, 12],
+      });
       if (form.lat && form.lng) {
-        markerRef.current = L.marker(start).addTo(map);
+        markerRef.current = L.marker(start, { icon }).addTo(map);
       }
       map.on("click", async (e: import("leaflet").LeafletMouseEvent) => {
         const { lat, lng } = e.latlng;
         setForm((f) => ({ ...f, lat: lat.toFixed(6), lng: lng.toFixed(6) }));
         if (markerRef.current) markerRef.current.setLatLng([lat, lng]);
-        else markerRef.current = L.marker([lat, lng]).addTo(map!);
+        else markerRef.current = L.marker([lat, lng], { icon }).addTo(map!);
         try {
           const res = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json`);
           const data = await res.json();
@@ -88,8 +94,9 @@ function ProjectForm() {
 
   return (
     <div className="min-h-screen bg-stone-950 text-stone-100">
-      <header className="border-b border-stone-800 px-4 py-3">
+      <header className="border-b border-stone-800 px-4 py-3 flex items-center justify-between">
         <h1 className="text-lg font-semibold">{project ? "Объект" : "Новый объект"}</h1>
+        <button type="button" onClick={() => navigate({ to: "/admin/projects" })} className="text-sm px-3 py-1.5 rounded-lg bg-stone-800">Закрыть</button>
       </header>
       <form onSubmit={onSubmit} className="p-4 max-w-2xl mx-auto space-y-3">
         <input
@@ -167,26 +174,33 @@ function ProjectForm() {
         />
         <div>
           <div className="text-sm text-stone-400 mb-2">Мастера</div>
-          <div className="flex flex-wrap gap-2">
-            {masters.map((m: { id: string; name: string; status: string | null; avatar: string | null; category: string | null; specs: string[] }) => (
-              <button
-                key={m.id}
-                type="button"
-                onClick={() => toggleMaster(m.id)}
-                className={`text-sm px-2.5 py-1 rounded-full border flex items-center gap-1.5 ${
-                  form.master_ids.includes(m.id)
-                    ? "bg-white text-stone-950 border-white"
-                    : "border-stone-700 text-stone-300"
-                }`}
-              >
-                {m.avatar ? <img src={m.avatar} alt="" className="size-5 rounded-full object-cover" /> : null}
-                {m.name}
-                {m.category ? ` · ${m.category}` : ""}
-                {m.specs.length ? ` · ${m.specs.slice(0, 2).join(", ")}` : ""}
-              </button>
-            ))}
+          <div className="overflow-x-auto rounded-lg border border-stone-700">
+            <table className="w-full text-sm">
+              <thead className="bg-stone-900 text-stone-400">
+                <tr>
+                  <th className="px-3 py-2 text-left w-8"></th>
+                  <th className="px-3 py-2 text-left">Имя</th>
+                  <th className="px-3 py-2 text-left">Категория</th>
+                  <th className="px-3 py-2 text-left">Навыки</th>
+                  <th className="px-3 py-2 text-left">Статус</th>
+                </tr>
+              </thead>
+              <tbody>
+                {masters.map((m: { id: string; name: string; status: string | null; avatar: string | null; category: string | null; specs: string[] }) => (
+                  <tr key={m.id} onClick={() => toggleMaster(m.id)} className={`border-t border-stone-800 cursor-pointer ${form.master_ids.includes(m.id) ? "bg-stone-800" : "hover:bg-stone-900"}`}>
+                    <td className="px-3 py-2">
+                      {m.avatar ? <img src={m.avatar} alt="" className="size-8 rounded-full object-cover" /> : <div className="size-8 rounded-full bg-stone-700" />}
+                    </td>
+                    <td className="px-3 py-2 font-medium">{m.name}</td>
+                    <td className="px-3 py-2 text-stone-400">{m.category ?? "—"}</td>
+                    <td className="px-3 py-2 text-stone-400">{m.specs.slice(0, 3).join(", ") || "—"}</td>
+                    <td className="px-3 py-2 text-stone-400">{m.status ?? "—"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
             {masters.length === 0 && (
-              <span className="text-sm text-stone-500">База мастеров недоступна (нужен NOTION_TOKEN)</span>
+              <p className="p-3 text-sm text-stone-500">База мастеров недоступна (нужен NOTION_TOKEN)</p>
             )}
           </div>
         </div>
