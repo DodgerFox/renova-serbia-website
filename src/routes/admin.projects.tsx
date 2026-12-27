@@ -61,10 +61,21 @@ function ProjectsList() {
         iconSize: [12, 12],
         iconAnchor: [6, 6],
       });
-      filteredProjects.forEach((p: { lat: number | null; lng: number | null; title: string }) => {
-        if (p.lat == null || p.lng == null || !map) return;
-        L.marker([p.lat, p.lng], { icon }).addTo(map).bindPopup(p.title);
-      });
+      for (const p of filteredProjects as { lat: number | null; lng: number | null; title: string; city: string | null }[]) {
+        if (!map) continue;
+        let lat = p.lat, lng = p.lng;
+        if (lat == null || lng == null) {
+          const addr = p.city || p.title;
+          try {
+            const res = await fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(addr + ", Serbia")}&format=json&limit=1`);
+            const data = await res.json();
+            if (data[0]) { lat = Number(data[0].lat); lng = Number(data[0].lon); }
+          } catch {}
+        }
+        if (lat != null && lng != null) {
+          L.marker([lat, lng], { icon }).addTo(map).bindPopup(p.title);
+        }
+      }
     })();
     return () => { map?.remove(); };
   }, [filteredProjects]);
