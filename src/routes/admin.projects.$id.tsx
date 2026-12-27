@@ -188,7 +188,7 @@ function ProjectForm() {
                 </tr>
               </thead>
               <tbody>
-                {masters.map((m: { id: string; name: string; status: string | null; avatar: string | null; category: string | null; specs: string[]; phone: string | null }) => {
+                {masters.map((m: { id: string; name: string; status: string | null; avatar: string | null; category: string | null; specs: string[]; phone: string | null; telegram: string | null }) => {
                   const statusColor = m.status === "Доступен" ? "text-emerald-400" : m.status === "Занят" ? "text-amber-400" : "text-stone-400";
                   const icon = m.specs[0]?.toLowerCase().includes("электр") ? "⚡" : m.specs[0]?.toLowerCase().includes("сантех") ? "🔧" : m.specs[0]?.toLowerCase().includes("плит") ? "🧱" : m.specs[0]?.toLowerCase().includes("маляр") ? "🎨" : "👷";
                   return (
@@ -201,7 +201,7 @@ function ProjectForm() {
                       <td className="px-3 py-2 text-stone-400">{m.specs.slice(0, 3).join(", ") || "—"}</td>
                       <td className={`px-3 py-2 ${statusColor}`}>{m.status ?? "—"}</td>
                       <td className="px-3 py-2">
-                        {m.phone ? <a href={`tel:${m.phone}`} onClick={(e) => e.stopPropagation()} className="text-copper-text hover:underline">{m.phone}</a> : "—"}
+                        {m.telegram ? <a href={`https://t.me/${m.telegram.replace("@", "")}`} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="text-copper-text hover:underline">{m.telegram}</a> : m.phone ? <a href={`tel:${m.phone}`} onClick={(e) => e.stopPropagation()} className="text-stone-400 hover:underline">{m.phone}</a> : "—"}
                       </td>
                     </tr>
                   );

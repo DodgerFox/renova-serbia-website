@@ -26,6 +26,7 @@ export type Master = {
   status: string | null;
   avatar: string | null;
   category: string | null;
+  telegram: string | null;
 };
 
 export async function listProjects(): Promise<Project[]> {
@@ -110,6 +111,7 @@ export async function fetchMasters(): Promise<Master[]> {
       status: props["Статус"]?.select?.name ?? null,
       avatar,
       category: props["Категория"]?.select?.name ?? null,
+      telegram: props["Telegram"]?.rich_text?.[0]?.plain_text ?? null,
     };
   });
 }
