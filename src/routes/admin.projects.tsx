@@ -54,7 +54,7 @@ function ProjectsList() {
       await import("leaflet/dist/leaflet.css");
       map = L.map(mapRef.current!, { attributionControl: false }).setView([44.8, 20.5], 11);
       mapInstance.current = map;
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", { subdomains: "abcd" }).addTo(map);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map);
       const icon = L.divIcon({
         className: "",
         html: `<div style="width:12px;height:12px;background:#22c55e;border:2px solid #fff;border-radius:50%;box-shadow:0 0 6px #22c55e"></div>`,
@@ -103,7 +103,7 @@ function ProjectsList() {
         <Link to="/admin/projects/new" className="text-xs px-3 py-1.5 rounded-full bg-white text-stone-950 font-medium">+ Объект</Link>
       </header>
       <div className="flex flex-1 min-h-0">
-        <div ref={mapRef} className="w-[55%]" />
+        <div ref={mapRef} className="w-[55%]" style={{ filter: "brightness(0.35) saturate(0.1) contrast(1.3) hue-rotate(180deg)" }} />
         <div className="w-[45%] flex flex-col min-h-0 bg-[#111] border-l border-stone-800/50 overflow-y-auto p-3 space-y-3">
           <div className="flex items-center gap-2 shrink-0">
             <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="text-xs rounded-full bg-stone-800 border-0 px-3 py-1 text-stone-300">
