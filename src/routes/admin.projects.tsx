@@ -27,7 +27,7 @@ function ProjectsList() {
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [showAdd, setShowAdd] = useState(false);
-  const [selected, setSelected] = useState<{ type: "project" | "master"; id: string } | null>(null);
+  const [expanded, setExpanded] = useState<"projects" | "masters" | "events" | null>(null);
   const mapRef = useRef<HTMLDivElement>(null);
   const mapInstance = useRef<import("leaflet").Map | null>(null);
 
@@ -109,7 +109,8 @@ function ProjectsList() {
             <DetailCard selected={selected} projects={projects} masters={masters} onClose={() => setSelected(null)} />
           ) : (
             <>
-              <Widget title="Объекты" count={filteredProjects.length} onAdd={() => setShowAdd(true)}>
+              {(expanded === null || expanded === "projects") && (
+              <Widget title="Объекты" count={filteredProjects.length} onAdd={() => setShowAdd(true)} expanded={expanded === "projects"} onToggle={() => setExpanded(expanded === "projects" ? null : "projects")}>
                 {filteredProjects.slice(0, 5).map((p: { id: string; title: string; city: string | null; status: string; start_date: string | null; lat: number | null; lng: number | null; master_ids: string[] }) => {
                   const dot = p.status === "active" ? "bg-emerald-400" : p.status === "paused" ? "bg-amber-400" : p.status === "done" ? "bg-stone-600" : "bg-blue-400";
                   const assigned = masters.filter((m: { id: string }) => p.master_ids?.includes(m.id));
@@ -129,8 +130,10 @@ function ProjectsList() {
                 })}
                 {filteredProjects.length === 0 && <div className="text-xs text-stone-500 py-2">Нет объектов</div>}
               </Widget>
+              )}
 
-              <Widget title="Мастера" count={filteredMasters.length} onAdd={() => setShowAdd(true)}>
+              {(expanded === null || expanded === "masters") && (
+              <Widget title="Мастера" count={filteredMasters.length} onAdd={() => setShowAdd(true)} expanded={expanded === "masters"} onToggle={() => setExpanded(expanded === "masters" ? null : "masters")}>
                 {filteredMasters.slice(0, 5).map((m: { id: string; name: string; status: string | null; telegram: string | null; specs: string[]; avatar: string | null; city: string | null }) => (
                   <button key={m.id} type="button" onClick={() => setSelected({ type: "master", id: m.id })} className="flex items-center gap-3 py-2 hover:bg-stone-800/30 rounded-lg px-1 -mx-1 w-full text-left">
                     {m.avatar ? <img src={m.avatar} alt="" className="size-9 rounded-lg object-cover shrink-0" /> : <span className="size-9 rounded-lg bg-stone-800 grid place-items-center text-sm shrink-0">{m.name[0]}</span>}
@@ -144,8 +147,10 @@ function ProjectsList() {
                 ))}
                 {filteredMasters.length === 0 && <div className="text-xs text-stone-500 py-2">Нет мастеров</div>}
               </Widget>
+              )}
 
-              <Widget title="События" count={events.length} onAdd={() => setShowAdd(true)}>
+              {(expanded === null || expanded === "events") && (
+              <Widget title="События" count={events.length} onAdd={() => setShowAdd(true)} expanded={expanded === "events"} onToggle={() => setExpanded(expanded === "events" ? null : "events")}>
                 {events.slice(0, 5).map((e, i) => (
                   <div key={i} className="flex items-center gap-3 py-2">
                     <span className="size-2 rounded-full bg-blue-400 shrink-0" />
@@ -157,6 +162,7 @@ function ProjectsList() {
                 ))}
                 {events.length === 0 && <div className="text-xs text-stone-500 py-2">Нет событий</div>}
               </Widget>
+              )}
             </>
           )}
         </div>
@@ -165,17 +171,18 @@ function ProjectsList() {
     </div>
   );
 }
-function Widget({ title, count, onAdd, children }: { title: string; count: number; onAdd?: () => void; children: React.ReactNode }) {
+function Widget({ title, count, onAdd, expanded, onToggle, children }: { title: string; count: number; onAdd?: () => void; expanded?: boolean; onToggle?: () => void; children: React.ReactNode }) {
   return (
-    <div className="rounded-2xl bg-[#1a1a1a] border border-stone-800/50 p-3">
-      <div className="flex items-center justify-between mb-2">
-        <span className="text-sm font-medium">{title}</span>
+    <div className={`rounded-2xl bg-[#1a1a1a] border border-stone-800/50 p-3 ${expanded ? "flex-1 flex flex-col min-h-0" : ""}`}>
+      <div className="flex items-center justify-between mb-2 shrink-0">
+        <button type="button" onClick={onToggle} className="text-sm font-medium hover:text-white">{title}</button>
         <div className="flex items-center gap-2">
           <span className="text-xs text-stone-500">{count}</span>
           {onAdd && <button type="button" onClick={onAdd} className="size-5 rounded-full bg-stone-700 hover:bg-stone-600 grid place-items-center text-xs">+</button>}
+          {onToggle && <button type="button" onClick={onToggle} className="size-5 rounded-full bg-stone-700 hover:bg-stone-600 grid place-items-center text-xs">{expanded ? "−" : "↗"}</button>}
         </div>
       </div>
-      {children}
+      <div className={expanded ? "flex-1 overflow-y-auto" : ""}>{children}</div>
     </div>
   );
 }
