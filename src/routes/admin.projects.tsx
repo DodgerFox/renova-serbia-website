@@ -27,6 +27,7 @@ function ProjectsList() {
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [selected, setSelected] = useState<{ type: "project" | "master"; id: string } | null>(null);
+  const mapRef = useRef<HTMLDivElement>(null);
   const mapInstance = useRef<import("leaflet").Map | null>(null);
 
   const q = query.toLowerCase();
