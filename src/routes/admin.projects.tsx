@@ -26,7 +26,8 @@ function ProjectsList() {
   const [tab, setTab] = useState<"projects" | "masters">("projects");
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
-  const mapRef = useRef<HTMLDivElement>(null);
+  const [selected, setSelected] = useState<{ type: "project" | "master"; id: string } | null>(null);
+  const mapInstance = useRef<import("leaflet").Map | null>(null);
 
   const q = query.toLowerCase();
   const filteredProjects = projects.filter((p: { title: string; city: string | null; status: string }) =>
@@ -49,6 +50,7 @@ function ProjectsList() {
       const L = await import("leaflet");
       await import("leaflet/dist/leaflet.css");
       map = L.map(mapRef.current!, { attributionControl: false }).setView([44.8, 20.5], 11);
+      mapInstance.current = map;
       L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map);
       const icon = L.divIcon({
         className: "",
@@ -92,48 +94,59 @@ function ProjectsList() {
             </select>
           </div>
 
-          <Widget title="Объекты" count={filteredProjects.length}>
-            {filteredProjects.slice(0, 5).map((p: { id: string; title: string; city: string | null; status: string; start_date: string | null }) => {
-              const dot = p.status === "active" ? "bg-emerald-400" : p.status === "paused" ? "bg-amber-400" : p.status === "done" ? "bg-stone-600" : "bg-blue-400";
-              return (
-                <Link key={p.id} to="/admin/projects/$id" params={{ id: p.id }} className="flex items-center gap-3 py-2 hover:bg-stone-800/30 rounded-lg px-1 -mx-1">
-                  <span className={`size-2 rounded-full shrink-0 ${dot}`} />
-                  <div className="min-w-0 flex-1">
-                    <div className="text-sm font-medium truncate">{p.title}</div>
-                    <div className="text-xs text-stone-500">{p.city ?? "—"}{p.start_date ? ` · ${p.start_date}` : ""}</div>
+          {selected ? (
+            <DetailCard selected={selected} projects={projects} masters={masters} onClose={() => setSelected(null)} />
+          ) : (
+            <>
+              <Widget title="Объекты" count={filteredProjects.length}>
+                {filteredProjects.slice(0, 5).map((p: { id: string; title: string; city: string | null; status: string; start_date: string | null; lat: number | null; lng: number | null; master_ids: string[] }) => {
+                  const dot = p.status === "active" ? "bg-emerald-400" : p.status === "paused" ? "bg-amber-400" : p.status === "done" ? "bg-stone-600" : "bg-blue-400";
+                  const assigned = masters.filter((m: { id: string }) => p.master_ids?.includes(m.id));
+                  return (
+                    <button key={p.id} type="button" onClick={() => { setSelected({ type: "project", id: p.id }); if (p.lat && p.lng) mapInstance.current?.flyTo([p.lat, p.lng], 14); }} className="flex items-center gap-3 py-2 hover:bg-stone-800/30 rounded-lg px-1 -mx-1 w-full text-left">
+                      <span className={`size-2 rounded-full shrink-0 ${dot}`} />
+                      <div className="min-w-0 flex-1">
+                        <div className="text-sm font-medium truncate">{p.title}</div>
+                        <div className="text-xs text-stone-500">{p.city ?? "—"}{p.start_date ? ` · ${p.start_date}` : ""}</div>
+                      </div>
+                      <div className="flex -space-x-1.5 shrink-0">
+                        {assigned.slice(0, 3).map((m: { id: string; name: string; avatar: string | null }) => m.avatar ? <img key={m.id} src={m.avatar} alt="" className="size-5 rounded-full border border-[#1a1a1a] object-cover" /> : <span key={m.id} className="size-5 rounded-full bg-stone-700 border border-[#1a1a1a] grid place-items-center text-[9px]">{m.name[0]}</span>)}
+                        {assigned.length > 3 && <span className="size-5 rounded-full bg-stone-600 border border-[#1a1a1a] grid place-items-center text-[9px]">+{assigned.length - 3}</span>}
+                      </div>
+                    </button>
+                  );
+                })}
+                {filteredProjects.length === 0 && <div className="text-xs text-stone-500 py-2">Нет объектов</div>}
+              </Widget>
+
+              <Widget title="Мастера" count={filteredMasters.length}>
+                {filteredMasters.slice(0, 5).map((m: { id: string; name: string; status: string | null; telegram: string | null; specs: string[]; avatar: string | null }) => (
+                  <button key={m.id} type="button" onClick={() => setSelected({ type: "master", id: m.id })} className="flex items-center gap-3 py-2 hover:bg-stone-800/30 rounded-lg px-1 -mx-1 w-full text-left">
+                    {m.avatar ? <img src={m.avatar} alt="" className="size-9 rounded-lg object-cover shrink-0" /> : <span className="size-9 rounded-lg bg-stone-800 grid place-items-center text-sm shrink-0">{m.name[0]}</span>}
+                    <div className="min-w-0 flex-1">
+                      <div className="text-sm font-medium truncate">{m.name}</div>
+                      <div className="text-xs text-stone-500">{m.specs[0] ?? "—"}{m.telegram ? ` · ${m.telegram}` : ""}</div>
+                    </div>
+                    <span className={`size-2 rounded-full shrink-0 ${m.status === "Доступен" ? "bg-emerald-400" : "bg-amber-400"}`} />
+                  </button>
+                ))}
+                {filteredMasters.length === 0 && <div className="text-xs text-stone-500 py-2">Нет мастеров</div>}
+              </Widget>
+
+              <Widget title="События" count={events.length}>
+                {events.slice(0, 5).map((e, i) => (
+                  <div key={i} className="flex items-center gap-3 py-2">
+                    <span className="size-2 rounded-full bg-blue-400 shrink-0" />
+                    <div className="min-w-0 flex-1">
+                      <div className="text-sm truncate">{e.title}</div>
+                      <div className="text-xs text-stone-500">{e.date}</div>
+                    </div>
                   </div>
-                </Link>
-              );
-            })}
-            {filteredProjects.length === 0 && <div className="text-xs text-stone-500 py-2">Нет объектов</div>}
-          </Widget>
-
-          <Widget title="Мастера" count={filteredMasters.length}>
-            {filteredMasters.slice(0, 5).map((m: { id: string; name: string; status: string | null; telegram: string | null; specs: string[]; avatar: string | null }) => (
-              <div key={m.id} className="flex items-center gap-3 py-2">
-                {m.avatar ? <img src={m.avatar} alt="" className="size-9 rounded-lg object-cover shrink-0" /> : <span className="size-9 rounded-lg bg-stone-800 grid place-items-center text-sm shrink-0">{m.name[0]}</span>}
-                <div className="min-w-0 flex-1">
-                  <div className="text-sm font-medium truncate">{m.name}</div>
-                  <div className="text-xs text-stone-500">{m.specs[0] ?? "—"}{m.telegram ? ` · ${m.telegram}` : ""}</div>
-                </div>
-                <span className={`size-2 rounded-full shrink-0 ${m.status === "Доступен" ? "bg-emerald-400" : "bg-amber-400"}`} />
-              </div>
-            ))}
-            {filteredMasters.length === 0 && <div className="text-xs text-stone-500 py-2">Нет мастеров</div>}
-          </Widget>
-
-          <Widget title="События" count={events.length}>
-            {events.slice(0, 5).map((e, i) => (
-              <div key={i} className="flex items-center gap-3 py-2">
-                <span className="size-2 rounded-full bg-blue-400 shrink-0" />
-                <div className="min-w-0 flex-1">
-                  <div className="text-sm truncate">{e.title}</div>
-                  <div className="text-xs text-stone-500">{e.date}</div>
-                </div>
-              </div>
-            ))}
-            {events.length === 0 && <div className="text-xs text-stone-500 py-2">Нет событий</div>}
-          </Widget>
+                ))}
+                {events.length === 0 && <div className="text-xs text-stone-500 py-2">Нет событий</div>}
+              </Widget>
+            </>
+          )}
         </div>
       </div>
     </div>
@@ -147,6 +160,58 @@ function Widget({ title, count, children }: { title: string; count: number; chil
         <span className="text-xs text-stone-500">{count}</span>
       </div>
       {children}
+    </div>
+  );
+}
+
+function DetailCard({ selected, projects, masters, onClose }: {
+  selected: { type: "project" | "master"; id: string };
+  projects: { id: string; title: string; city: string | null; status: string; address: string | null; estimate: string | null; start_date: string | null; end_date: string | null; master_ids: string[] }[];
+  masters: { id: string; name: string; status: string | null; telegram: string | null; specs: string[]; avatar: string | null; phone: string | null }[];
+  onClose: () => void;
+}) {
+  const project = selected.type === "project" ? projects.find((p) => p.id === selected.id) : null;
+  const master = selected.type === "master" ? masters.find((m) => m.id === selected.id) : null;
+  const assigned = project ? masters.filter((m) => project.master_ids?.includes(m.id)) : [];
+  const masterProjects = master ? projects.filter((p) => p.master_ids?.includes(master.id)) : [];
+
+  return (
+    <div className="rounded-2xl bg-[#1a1a1a] border border-stone-800/50 p-4">
+      <button type="button" onClick={onClose} className="text-xs text-stone-500 hover:text-white mb-3">← Назад</button>
+      {project && (
+        <>
+          <div className="text-lg font-semibold mb-1">{project.title}</div>
+          <div className="text-sm text-stone-400 mb-3">{project.city ?? "—"} · {project.address ?? ""}</div>
+          <div className="text-xs text-stone-500 mb-2">{project.start_date ?? "—"} → {project.end_date ?? "—"}</div>
+          {project.estimate && <div className="text-sm mb-3">{project.estimate}</div>}
+          <div className="text-xs text-stone-500 mb-2">Мастера ({assigned.length})</div>
+          <div className="space-y-2">
+            {assigned.map((m) => (
+              <div key={m.id} className="flex items-center gap-2">
+                {m.avatar ? <img src={m.avatar} alt="" className="size-7 rounded-full object-cover" /> : <span className="size-7 rounded-full bg-stone-700 grid place-items-center text-xs">{m.name[0]}</span>}
+                <span className="text-sm">{m.name}</span>
+                {m.telegram && <a href={`https://t.me/${m.telegram.replace("@", "")}`} className="text-xs text-blue-400 ml-auto">{m.telegram}</a>}
+              </div>
+            ))}
+          </div>
+          <Link to="/admin/projects/$id" params={{ id: project.id }} className="mt-4 block text-center text-sm rounded-lg bg-white text-stone-950 py-2">Открыть</Link>
+        </>
+      )}
+      {master && (
+        <>
+          <div className="flex items-center gap-3 mb-3">
+            {master.avatar ? <img src={master.avatar} alt="" className="size-12 rounded-xl object-cover" /> : <span className="size-12 rounded-xl bg-stone-700 grid place-items-center text-lg">{master.name[0]}</span>}
+            <div>
+              <div className="font-semibold">{master.name}</div>
+              <div className="text-xs text-stone-500">{master.specs.join(", ") || "—"}</div>
+            </div>
+          </div>
+          {master.telegram && <a href={`https://t.me/${master.telegram.replace("@", "")}`} className="text-sm text-blue-400 block mb-2">{master.telegram}</a>}
+          {master.phone && <a href={`tel:${master.phone}`} className="text-sm text-stone-400 block mb-3">{master.phone}</a>}
+          <div className="text-xs text-stone-500 mb-2">Объекты ({masterProjects.length})</div>
+          {masterProjects.map((p) => <div key={p.id} className="text-sm py-1">{p.title} · {p.city}</div>)}
+        </>
+      )}
     </div>
   );
 }
