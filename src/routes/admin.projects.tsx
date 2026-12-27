@@ -68,14 +68,18 @@ function ProjectsList() {
             {tab === "projects" ? (
               <ul className="space-y-2">
                 {projects.length === 0 && <li className="text-stone-400">Объектов пока нет.</li>}
-                {projects.map((p: { id: string; title: string; city: string | null; status: string; start_date: string | null }) => (
-                  <li key={p.id}>
-                    <Link to="/admin/projects/$id" params={{ id: p.id }} className="block rounded-lg border border-stone-800 p-3 hover:bg-stone-900">
-                      <div className="font-medium">{p.title}</div>
-                      <div className="text-sm text-stone-400">{p.city ?? "—"} · {p.status}{p.start_date ? ` · ${p.start_date}` : ""}</div>
-                    </Link>
-                  </li>
-                ))}
+                {projects.map((p: { id: string; title: string; city: string | null; status: string; start_date: string | null }) => {
+                  const statusLabel = p.status === "active" ? "В работе" : p.status === "paused" ? "На паузе" : p.status === "done" ? "Завершён" : "Планируется";
+                  const statusColor = p.status === "active" ? "text-emerald-400" : p.status === "paused" ? "text-amber-400" : p.status === "done" ? "text-stone-500" : "text-blue-400";
+                  return (
+                    <li key={p.id}>
+                      <Link to="/admin/projects/$id" params={{ id: p.id }} className="block rounded-lg border border-stone-800 p-3 hover:bg-stone-900">
+                        <div className="font-medium">{p.title}</div>
+                        <div className="text-sm text-stone-400">{p.city ?? "—"} · <span className={statusColor}>{statusLabel}</span>{p.status === "planned" && p.start_date ? ` · ${p.start_date}` : ""}</div>
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             ) : (
               <ul className="space-y-2">

@@ -126,8 +126,9 @@ function ProjectForm() {
             onChange={(e) => setForm({ ...form, status: e.target.value })}
             className="rounded-lg bg-stone-900 border border-stone-700 px-3 py-2"
           >
-            <option value="planned">Запланирован</option>
+            <option value="planned">Планируется</option>
             <option value="active">В работе</option>
+            <option value="paused">На паузе</option>
             <option value="done">Завершён</option>
           </select>
         </div>
