@@ -116,7 +116,7 @@ function ProjectsList() {
                   const dot = p.status === "active" ? "bg-emerald-400" : p.status === "paused" ? "bg-amber-400" : p.status === "done" ? "bg-stone-600" : "bg-blue-400";
                   const assigned = masters.filter((m: { id: string }) => p.master_ids?.includes(m.id));
                   return (
-                    <button key={p.id} type="button" onClick={() => { setSelected({ type: "project", id: p.id }); if (p.lat && p.lng) mapInstance.current?.flyTo([p.lat, p.lng], 14); }} className="flex items-center gap-3 py-2 hover:bg-stone-800/30 rounded-lg px-1 -mx-1 w-full text-left">
+                    <button key={p.id} type="button" onClick={() => { setSelected({ type: "project", id: p.id }); if (p.lat && p.lng && mapInstance.current) { mapInstance.current.flyTo([p.lat, p.lng], 15, { duration: 1 }); } }} className="flex items-center gap-3 py-2 hover:bg-stone-800/30 rounded-lg px-1 -mx-1 w-full text-left">
                       <span className={`size-2 rounded-full shrink-0 ${dot}`} />
                       <div className="min-w-0 flex-1">
                         <div className="text-sm font-medium truncate">{p.title}</div>
