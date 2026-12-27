@@ -30,7 +30,7 @@ function ProjectsList() {
   const [selected, setSelected] = useState<{ type: "project" | "master"; id: string } | null>(null);
   const [expanded, setExpanded] = useState<"projects" | "masters" | "events" | null>(null);
   const mapRef = useRef<HTMLDivElement>(null);
-  const mapInstance = useRef<import("leaflet").Map | null>(null);
+  const mapInstance = useRef<import("maplibre-gl").Map | null>(null);
 
   const q = query.toLowerCase();
   const filteredProjects = projects.filter((p: { title: string; city: string | null; status: string }) =>
@@ -48,32 +48,33 @@ function ProjectsList() {
 
   useEffect(() => {
     if (!mapRef.current) return;
-    let map: import("leaflet").Map | null = null;
+    let map: import("maplibre-gl").Map | null = null;
     (async () => {
-      const L = await import("leaflet");
-      await import("leaflet/dist/leaflet.css");
-      map = L.map(mapRef.current!, { attributionControl: false }).setView([44.8, 20.5], 11);
-      mapInstance.current = map;
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map);
-      const icon = L.divIcon({
-        className: "",
-        html: `<div style="width:12px;height:12px;background:#22c55e;border:2px solid #fff;border-radius:50%;box-shadow:0 0 6px #22c55e"></div>`,
-        iconSize: [12, 12],
-        iconAnchor: [6, 6],
+      const maplibregl = await import("maplibre-gl");
+      await import("maplibre-gl/dist/maplibre-gl.css");
+      maplibregl.setWorkerUrl("https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl-csp-worker.js");
+      map = new maplibregl.Map({
+        container: mapRef.current!,
+        style: "https://styles.maptoolkit.org/dark.json",
+        center: [20.5, 44.8],
+        zoom: 10,
+        attributionControl: false,
       });
+      mapInstance.current = map;
       for (const p of filteredProjects as { lat: number | null; lng: number | null; title: string; city: string | null }[]) {
         if (!map) continue;
         let lat = p.lat, lng = p.lng;
         if (lat == null || lng == null) {
-          const addr = p.city || p.title;
           try {
-            const res = await fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(addr + ", Serbia")}&format=json&limit=1`);
+            const res = await fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent((p.city || p.title) + ", Serbia")}&format=json&limit=1`);
             const data = await res.json();
             if (data[0]) { lat = Number(data[0].lat); lng = Number(data[0].lon); }
           } catch {}
         }
         if (lat != null && lng != null) {
-          L.marker([lat, lng], { icon }).addTo(map).bindPopup(p.title);
+          const el = document.createElement("div");
+          el.style.cssText = "width:12px;height:12px;background:#22c55e;border:2px solid #fff;border-radius:50%;box-shadow:0 0 6px #22c55e";
+          new maplibregl.Marker({ element: el }).setLngLat([lng, lat]).setPopup(new maplibregl.Popup().setText(p.title)).addTo(map);
         }
       }
     })();
@@ -104,7 +105,7 @@ function ProjectsList() {
         <Link to="/admin/projects/new" className="text-xs px-3 py-1.5 rounded-full bg-white text-stone-950 font-medium">+ Объект</Link>
       </header>
       <div className="flex flex-1 min-h-0">
-        <div ref={mapRef} className="w-[55%]" style={{ filter: "brightness(0.5) saturate(0.2) contrast(1.1)" }} />
+        <div ref={mapRef} className="w-[55%]" />
         <div className="w-[45%] flex flex-col min-h-0 bg-[#111] border-l border-stone-800/50 overflow-y-auto p-3 space-y-3">
           <div className="flex items-center gap-2 shrink-0">
             <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="text-xs rounded-full bg-stone-800 border-0 px-3 py-1 text-stone-300">
@@ -127,7 +128,7 @@ function ProjectsList() {
                   const dot = p.status === "active" ? "bg-emerald-400" : p.status === "paused" ? "bg-amber-400" : p.status === "done" ? "bg-stone-600" : "bg-blue-400";
                   const assigned = masters.filter((m: { id: string }) => p.master_ids?.includes(m.id));
                   return (
-                    <button key={p.id} type="button" onClick={async () => { setSelected({ type: "project", id: p.id }); let lat = p.lat, lng = p.lng; if (!lat || !lng) { const addr = p.city || p.title; const res = await fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(addr)}&format=json&limit=1`); const data = await res.json(); if (data[0]) { lat = Number(data[0].lat); lng = Number(data[0].lon); } } if (lat && lng && mapInstance.current) mapInstance.current.flyTo([lat, lng], 15, { duration: 1 }); }} className="flex items-center gap-3 py-2 hover:bg-stone-800/30 rounded-lg px-1 -mx-1 w-full text-left">
+                    <button key={p.id} type="button" onClick={async () => { setSelected({ type: "project", id: p.id }); let lat = p.lat, lng = p.lng; if (!lat || !lng) { const res = await fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent((p.city || p.title) + ", Serbia")}&format=json&limit=1`); const data = await res.json(); if (data[0]) { lat = Number(data[0].lat); lng = Number(data[0].lon); } } if (lat && lng && mapInstance.current) mapInstance.current.flyTo({ center: [lng, lat], zoom: 15 }); }} className="flex items-center gap-3 py-2 hover:bg-stone-800/30 rounded-lg px-1 -mx-1 w-full text-left">
                       <span className={`size-2 rounded-full shrink-0 ${dot}`} />
                       <div className="min-w-0 flex-1">
                         <div className="text-sm font-medium truncate">{p.title}</div>
