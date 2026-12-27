@@ -27,6 +27,7 @@ function ProjectsList() {
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [showAdd, setShowAdd] = useState(false);
+  const [selected, setSelected] = useState<{ type: "project" | "master"; id: string } | null>(null);
   const [mapCenter, setMapCenter] = useState<[number, number]>([20.5, 44.8]);
   const [mapZoom, setMapZoom] = useState(10);
   const [expanded, setExpanded] = useState<"projects" | "masters" | "events" | null>(null);
