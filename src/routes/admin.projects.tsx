@@ -107,7 +107,7 @@ function ProjectsList() {
           </div>
 
           {selected ? (
-            <DetailCard selected={selected} projects={projects} masters={masters} onClose={() => setSelected(null)} />
+            <DetailCard selected={selected} projects={projects} masters={masters} events={events} onClose={() => setSelected(null)} />
           ) : (
             <>
               {(expanded === null || expanded === "projects") && (
@@ -116,7 +116,7 @@ function ProjectsList() {
                   const dot = p.status === "active" ? "bg-emerald-400" : p.status === "paused" ? "bg-amber-400" : p.status === "done" ? "bg-stone-600" : "bg-blue-400";
                   const assigned = masters.filter((m: { id: string }) => p.master_ids?.includes(m.id));
                   return (
-                    <button key={p.id} type="button" onClick={() => { setSelected({ type: "project", id: p.id }); if (p.lat && p.lng && mapInstance.current) { mapInstance.current.flyTo([p.lat, p.lng], 15, { duration: 1 }); } }} className="flex items-center gap-3 py-2 hover:bg-stone-800/30 rounded-lg px-1 -mx-1 w-full text-left">
+                    <button key={p.id} type="button" onClick={async () => { setSelected({ type: "project", id: p.id }); let lat = p.lat, lng = p.lng; if (!lat || !lng) { const addr = p.city || p.title; const res = await fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(addr)}&format=json&limit=1`); const data = await res.json(); if (data[0]) { lat = Number(data[0].lat); lng = Number(data[0].lon); } } if (lat && lng && mapInstance.current) mapInstance.current.flyTo([lat, lng], 15, { duration: 1 }); }} className="flex items-center gap-3 py-2 hover:bg-stone-800/30 rounded-lg px-1 -mx-1 w-full text-left">
                       <span className={`size-2 rounded-full shrink-0 ${dot}`} />
                       <div className="min-w-0 flex-1">
                         <div className="text-sm font-medium truncate">{p.title}</div>
@@ -188,16 +188,18 @@ function Widget({ title, count, onAdd, expanded, onToggle, children }: { title: 
   );
 }
 
-function DetailCard({ selected, projects, masters, onClose }: {
+function DetailCard({ selected, projects, masters, events, onClose }: {
   selected: { type: "project" | "master"; id: string };
-  projects: { id: string; title: string; city: string | null; status: string; address: string | null; estimate: string | null; start_date: string | null; end_date: string | null; master_ids: string[] }[];
+  projects: { id: string; title: string; city: string | null; status: string; address: string | null; estimate: string | null; start_date: string | null; end_date: string | null; master_ids: string[]; lat: number | null; lng: number | null }[];
   masters: { id: string; name: string; status: string | null; telegram: string | null; specs: string[]; avatar: string | null; phone: string | null }[];
+  events: { type: string; title: string; date: string; projectId?: string }[];
   onClose: () => void;
 }) {
   const project = selected.type === "project" ? projects.find((p) => p.id === selected.id) : null;
   const master = selected.type === "master" ? masters.find((m) => m.id === selected.id) : null;
   const assigned = project ? masters.filter((m) => project.master_ids?.includes(m.id)) : [];
   const masterProjects = master ? projects.filter((p) => p.master_ids?.includes(master.id)) : [];
+  const projectEvents = project ? events.filter((e) => e.title.includes(project.title)) : [];
 
   return (
     <div className="rounded-2xl bg-[#1a1a1a] border border-stone-800/50 p-4">
@@ -209,7 +211,7 @@ function DetailCard({ selected, projects, masters, onClose }: {
           <div className="text-xs text-stone-500 mb-2">{project.start_date ?? "—"} → {project.end_date ?? "—"}</div>
           {project.estimate && <div className="text-sm mb-3">{project.estimate}</div>}
           <div className="text-xs text-stone-500 mb-2">Мастера ({assigned.length})</div>
-          <div className="space-y-2">
+          <div className="space-y-2 mb-4">
             {assigned.map((m) => (
               <div key={m.id} className="flex items-center gap-2">
                 {m.avatar ? <img src={m.avatar} alt="" className="size-7 rounded-full object-cover" /> : <span className="size-7 rounded-full bg-stone-700 grid place-items-center text-xs">{m.name[0]}</span>}
@@ -218,7 +220,18 @@ function DetailCard({ selected, projects, masters, onClose }: {
               </div>
             ))}
           </div>
-          <Link to="/admin/projects/$id" params={{ id: project.id }} className="mt-4 block text-center text-sm rounded-lg bg-white text-stone-950 py-2">Открыть</Link>
+          <div className="text-xs text-stone-500 mb-2">События ({projectEvents.length})</div>
+          <div className="space-y-1 mb-4">
+            {projectEvents.map((e, i) => (
+              <div key={i} className="flex items-center gap-2 text-sm">
+                <span className="size-2 rounded-full bg-blue-400" />
+                <span className="flex-1 truncate">{e.title}</span>
+                <span className="text-xs text-stone-500">{e.date}</span>
+              </div>
+            ))}
+            {projectEvents.length === 0 && <div className="text-xs text-stone-500">Нет событий</div>}
+          </div>
+          <Link to="/admin/projects/$id" params={{ id: project.id }} className="block text-center text-sm rounded-lg bg-white text-stone-950 py-2">Открыть</Link>
         </>
       )}
       {master && (
