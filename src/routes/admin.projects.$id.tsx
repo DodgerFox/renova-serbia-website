@@ -40,7 +40,7 @@ function ProjectForm() {
       await import("leaflet/dist/leaflet.css");
       const start: [number, number] = form.lat && form.lng ? [Number(form.lat), Number(form.lng)] : [44.8, 20.5];
       map = L.map(mapRef.current!, { attributionControl: false }).setView(start, 13);
-      L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png").addTo(map);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map);
       const icon = L.divIcon({
         className: "",
         html: `<div style="width:24px;height:24px;background:#f97316;border:3px solid #fff;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,.5)"></div>`,
@@ -56,9 +56,10 @@ function ProjectForm() {
         if (markerRef.current) markerRef.current.setLatLng([lat, lng]);
         else markerRef.current = L.marker([lat, lng], { icon }).addTo(map!);
         try {
-          const res = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json`);
+          const res = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json&addressdetails=1`);
           const data = await res.json();
-          if (data.display_name) setForm((f) => ({ ...f, address: data.display_name }));
+          const city = data.address?.city ?? data.address?.town ?? data.address?.village ?? data.address?.municipality ?? "";
+          setForm((f) => ({ ...f, address: data.display_name ?? f.address, city: city || f.city }));
         } catch {}
       });
     })();
@@ -183,20 +184,28 @@ function ProjectForm() {
                   <th className="px-3 py-2 text-left">Категория</th>
                   <th className="px-3 py-2 text-left">Навыки</th>
                   <th className="px-3 py-2 text-left">Статус</th>
+                  <th className="px-3 py-2 text-left">Контакт</th>
                 </tr>
               </thead>
               <tbody>
-                {masters.map((m: { id: string; name: string; status: string | null; avatar: string | null; category: string | null; specs: string[] }) => (
-                  <tr key={m.id} onClick={() => toggleMaster(m.id)} className={`border-t border-stone-800 cursor-pointer ${form.master_ids.includes(m.id) ? "bg-stone-800" : "hover:bg-stone-900"}`}>
-                    <td className="px-3 py-2">
-                      {m.avatar ? <img src={m.avatar} alt="" className="size-8 rounded-full object-cover" /> : <div className="size-8 rounded-full bg-stone-700" />}
-                    </td>
-                    <td className="px-3 py-2 font-medium">{m.name}</td>
-                    <td className="px-3 py-2 text-stone-400">{m.category ?? "—"}</td>
-                    <td className="px-3 py-2 text-stone-400">{m.specs.slice(0, 3).join(", ") || "—"}</td>
-                    <td className="px-3 py-2 text-stone-400">{m.status ?? "—"}</td>
-                  </tr>
-                ))}
+                {masters.map((m: { id: string; name: string; status: string | null; avatar: string | null; category: string | null; specs: string[]; phone: string | null }) => {
+                  const statusColor = m.status === "Доступен" ? "text-emerald-400" : m.status === "Занят" ? "text-amber-400" : "text-stone-400";
+                  const icon = m.specs[0]?.toLowerCase().includes("электр") ? "⚡" : m.specs[0]?.toLowerCase().includes("сантех") ? "🔧" : m.specs[0]?.toLowerCase().includes("плит") ? "🧱" : m.specs[0]?.toLowerCase().includes("маляр") ? "🎨" : "👷";
+                  return (
+                    <tr key={m.id} onClick={() => toggleMaster(m.id)} className={`border-t border-stone-800 cursor-pointer ${form.master_ids.includes(m.id) ? "bg-stone-800" : "hover:bg-stone-900"}`}>
+                      <td className="px-3 py-2">
+                        {m.avatar ? <img src={m.avatar} alt="" className="size-8 rounded-full object-cover" /> : <div className="size-8 rounded-full bg-stone-700 grid place-items-center text-lg">{icon}</div>}
+                      </td>
+                      <td className="px-3 py-2 font-medium">{m.name}</td>
+                      <td className="px-3 py-2 text-stone-400">{m.category ?? "—"}</td>
+                      <td className="px-3 py-2 text-stone-400">{m.specs.slice(0, 3).join(", ") || "—"}</td>
+                      <td className={`px-3 py-2 ${statusColor}`}>{m.status ?? "—"}</td>
+                      <td className="px-3 py-2">
+                        {m.phone ? <a href={`tel:${m.phone}`} onClick={(e) => e.stopPropagation()} className="text-copper-text hover:underline">{m.phone}</a> : "—"}
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
             {masters.length === 0 && (
