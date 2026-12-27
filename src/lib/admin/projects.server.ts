@@ -81,7 +81,7 @@ export async function deleteProject(id: string): Promise<void> {
 
 export async function fetchMasters(): Promise<Master[]> {
   const token = process.env.NOTION_TOKEN;
-  const ds = process.env.NOTION_MASTERS_DS ?? "41f875c3-1cff-817e-ac2b-000bf6c87f30";
+  const ds = process.env.NOTION_MASTERS_DS ?? "41f875c3-1cff-81d0-8816-e5bf767faba3";
   if (!token) return [];
   const res = await fetch(`https://api.notion.com/v1/databases/${ds}/query`, {
     method: "POST",
