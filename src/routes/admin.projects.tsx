@@ -310,3 +310,4 @@ function AddModal({ projects, masters, onClose }: {
     </div>
   );
 }
+
