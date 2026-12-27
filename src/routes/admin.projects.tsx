@@ -73,7 +73,8 @@ function ProjectsList() {
         if (lat != null && lng != null) {
           const el = document.createElement("div");
           el.style.cssText = "width:12px;height:12px;background:#22c55e;border:2px solid #fff;border-radius:50%;box-shadow:0 0 6px #22c55e";
-          new maplibregl.Marker({ element: el }).setLngLat([lng, lat]).setPopup(new maplibregl.Popup().setText(p.title)).addTo(map);
+          const popup = new maplibregl.Popup({ offset: 10, className: "dark-popup" }).setHTML(`<div style="color:#1a1a1a;font-weight:500;font-size:13px">${p.title}</div>`);
+          new maplibregl.Marker({ element: el }).setLngLat([lng, lat]).setPopup(popup).addTo(map);
         }
       }
     })();
@@ -127,7 +128,7 @@ function ProjectsList() {
                   const dot = p.status === "active" ? "bg-emerald-400" : p.status === "paused" ? "bg-amber-400" : p.status === "done" ? "bg-stone-600" : "bg-blue-400";
                   const assigned = masters.filter((m: { id: string }) => p.master_ids?.includes(m.id));
                   return (
-                    <button key={p.id} type="button" onClick={async () => { setSelected({ type: "project", id: p.id }); const map = mapInstance.current; if (!map) return; let lat = p.lat, lng = p.lng; if (!lat || !lng) { const query = [p.address, p.city, "Serbia"].filter(Boolean).join(", "); const res = await fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(query)}&format=json&limit=1`); const data = await res.json(); if (data[0]) { lat = Number(data[0].lat); lng = Number(data[0].lon); } } if (lat && lng) map.flyTo({ center: [lng, lat], zoom: 16, duration: 1500 }); }} className="flex items-center gap-3 py-2 hover:bg-stone-800/30 rounded-lg px-1 -mx-1 w-full text-left">
+                    <button key={p.id} type="button" onClick={async () => { setSelected({ type: "project", id: p.id }); const map = mapInstance.current; if (!map) return; let lat = p.lat, lng = p.lng; if (!lat || !lng) { const query = [p.address, p.city, "Serbia"].filter(Boolean).join(", "); const res = await fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(query)}&format=json&limit=1`); const data = await res.json(); if (data[0]) { lat = Number(data[0].lat); lng = Number(data[0].lon); } } if (lat && lng) { map.flyTo({ center: [lng, lat], zoom: 17, duration: 2000 }); } }} className="flex items-center gap-3 py-2 hover:bg-stone-800/30 rounded-lg px-1 -mx-1 w-full text-left">
                       <span className={`size-2 rounded-full shrink-0 ${dot}`} />
                       <div className="min-w-0 flex-1">
                         <div className="text-sm font-medium truncate">{p.title}</div>
