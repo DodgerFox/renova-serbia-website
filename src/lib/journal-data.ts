@@ -82,7 +82,7 @@ const relatedPins: Record<string, string> = {
 function pickRelated<T extends { slug: string; category: string; updated: string }>(current: T, all: T[], limit = 4) {
   const own = slugWords(current.slug);
   const pinned = relatedPins[current.slug];
-  return all
+  const related = all
     .filter((item) => item.slug !== current.slug)
     .map((item) => {
       let score = item.category === current.category ? 2 : 0;
@@ -93,9 +93,29 @@ function pickRelated<T extends { slug: string; category: string; updated: string
     .sort((a, b) => b.score - a.score || b.item.updated.localeCompare(a.item.updated) || a.item.slug.localeCompare(b.item.slug))
     .slice(0, limit)
     .map(({ item }) => item);
+  // The newest-first tie-break means older guides in a large category never appear in anyone's
+  // related cards. Add up to two same-category neighbours (next older, next newer, by updated date)
+  // that are not already listed, so every article gets related-card links without dropping any.
+  const chosen = new Set([current.slug, ...related.map((item) => item.slug)]);
+  const peers = all
+    .filter((item) => item.category === current.category)
+    .sort((a, b) => b.updated.localeCompare(a.updated) || a.slug.localeCompare(b.slug));
+  const index = peers.findIndex((item) => item.slug === current.slug);
+  let added = 0;
+  for (let k = 1; index >= 0 && k < peers.length && added < 2; k++) {
+    for (const step of [k, -k]) {
+      const item = peers[(index + step + peers.length) % peers.length];
+      if (added < 2 && !chosen.has(item.slug)) {
+        related.push(item);
+        chosen.add(item.slug);
+        added++;
+      }
+    }
+  }
+  return related;
 }
 
-/** One article plus up to four related ones; article: null when the slug is unknown or belongs to another language (then redirect is set). */
+/** One article plus up to four related ones and up to two same-category neighbours; article: null when the slug is unknown or belongs to another language (then redirect is set). */
 export const getJournalArticle = createServerFn({ method: "GET" })
   .validator(readArticleInput)
   .handler(async ({ data }) => {
