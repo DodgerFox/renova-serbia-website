@@ -53,12 +53,12 @@ function ProjectsList() {
       await import("leaflet/dist/leaflet.css");
       map = L.map(mapRef.current!, { attributionControl: false }).setView([44.8, 20.5], 11);
       mapInstance.current = map;
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map);
+      L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", { subdomains: "abcd" }).addTo(map);
       const icon = L.divIcon({
         className: "",
-        html: `<div style="width:14px;height:14px;background:#22c55e;border:2px solid #fff;border-radius:50%;box-shadow:0 0 8px #22c55e"></div>`,
-        iconSize: [14, 14],
-        iconAnchor: [7, 7],
+        html: `<div style="width:12px;height:12px;background:#22c55e;border:2px solid #fff;border-radius:50%;box-shadow:0 0 6px #22c55e"></div>`,
+        iconSize: [12, 12],
+        iconAnchor: [6, 6],
       });
       filteredProjects.forEach((p: { lat: number | null; lng: number | null; title: string }) => {
         if (p.lat == null || p.lng == null || !map) return;
