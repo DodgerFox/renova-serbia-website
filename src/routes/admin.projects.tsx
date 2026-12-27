@@ -27,7 +27,8 @@ function ProjectsList() {
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [showAdd, setShowAdd] = useState(false);
-  const [selected, setSelected] = useState<{ type: "project" | "master"; id: string } | null>(null);
+  const [mapCenter, setMapCenter] = useState<[number, number]>([20.5, 44.8]);
+  const [mapZoom, setMapZoom] = useState(10);
   const [expanded, setExpanded] = useState<"projects" | "masters" | "events" | null>(null);
   const mapRef = useRef<HTMLDivElement>(null);
   const mapInstance = useRef<import("maplibre-gl").Map | null>(null);
@@ -55,8 +56,8 @@ function ProjectsList() {
       map = new maplibregl.Map({
         container: mapRef.current!,
         style: "https://tiles.openfreemap.org/styles/dark",
-        center: [20.5, 44.8],
-        zoom: 10,
+        center: mapCenter,
+        zoom: mapZoom,
         attributionControl: false,
       });
       mapInstance.current = map;
@@ -81,7 +82,7 @@ function ProjectsList() {
       }
     })();
     return () => { map?.remove(); };
-  }, [filteredProjects]);
+  }, [filteredProjects, mapCenter, mapZoom]);
 
   return (
     <div className="h-screen bg-[#0d0d0d] text-stone-100 flex flex-col">
@@ -145,11 +146,7 @@ function ProjectsList() {
                         if (data[0]) { lat = Number(data[0].lat); lng = Number(data[0].lon); } 
                       } 
                       console.log("flying to:", lat, lng);
-                      if (lat && lng) { 
-                        map.resize();
-                        map.setCenter([lng, lat]); 
-                        map.setZoom(17); 
-                      } 
+                      if (lat && lng) setMapCenter([lng, lat]); setMapZoom(17); 
                     }} className="flex items-center gap-3 py-2 hover:bg-stone-800/30 rounded-lg px-1 -mx-1 w-full text-left">
                       <span className={`size-2 rounded-full shrink-0 ${dot}`} />
                       <div className="min-w-0 flex-1">
