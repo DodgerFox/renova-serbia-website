@@ -168,19 +168,21 @@ function ProjectForm() {
         <div>
           <div className="text-sm text-stone-400 mb-2">Мастера</div>
           <div className="flex flex-wrap gap-2">
-            {masters.map((m: { id: string; name: string; status: string | null }) => (
+            {masters.map((m: { id: string; name: string; status: string | null; avatar: string | null; category: string | null; specs: string[] }) => (
               <button
                 key={m.id}
                 type="button"
                 onClick={() => toggleMaster(m.id)}
-                className={`text-sm px-2.5 py-1 rounded-full border ${
+                className={`text-sm px-2.5 py-1 rounded-full border flex items-center gap-1.5 ${
                   form.master_ids.includes(m.id)
                     ? "bg-white text-stone-950 border-white"
                     : "border-stone-700 text-stone-300"
                 }`}
               >
+                {m.avatar ? <img src={m.avatar} alt="" className="size-5 rounded-full object-cover" /> : null}
                 {m.name}
-                {m.status ? ` · ${m.status}` : ""}
+                {m.category ? ` · ${m.category}` : ""}
+                {m.specs.length ? ` · ${m.specs.slice(0, 2).join(", ")}` : ""}
               </button>
             ))}
             {masters.length === 0 && (

@@ -24,6 +24,8 @@ export type Master = {
   city: string | null;
   specs: string[];
   status: string | null;
+  avatar: string | null;
+  category: string | null;
 };
 
 export async function listProjects(): Promise<Project[]> {
@@ -95,8 +97,10 @@ export async function fetchMasters(): Promise<Master[]> {
   if (!res.ok) return [];
   const data = (await res.json()) as { results: Array<{ id: string; properties: Record<string, unknown> }> };
   return data.results.map((page) => {
-    const props = page.properties as Record<string, { title?: Array<{ plain_text: string }>; phone_number?: string; rich_text?: Array<{ plain_text: string }>; multi_select?: Array<{ name: string }>; select?: { name: string } }>;
+    const props = page.properties as Record<string, { title?: Array<{ plain_text: string }>; phone_number?: string; rich_text?: Array<{ plain_text: string }>; multi_select?: Array<{ name: string }>; select?: { name: string }; files?: Array<{ file?: { url: string }; external?: { url: string } }> }>;
     const title = props.Name?.title?.[0]?.plain_text ?? "Без имени";
+    const avatarFile = props["Аватар"]?.files?.[0];
+    const avatar = avatarFile?.file?.url ?? avatarFile?.external?.url ?? null;
     return {
       id: page.id,
       name: title,
@@ -104,6 +108,8 @@ export async function fetchMasters(): Promise<Master[]> {
       city: props["Район/Город"]?.rich_text?.[0]?.plain_text ?? null,
       specs: props["Специализация"]?.multi_select?.map((s) => s.name) ?? [],
       status: props["Статус"]?.select?.name ?? null,
+      avatar,
+      category: props["Категория"]?.select?.name ?? null,
     };
   });
 }
