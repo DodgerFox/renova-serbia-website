@@ -26,7 +26,7 @@ function ProjectsList() {
   const [tab, setTab] = useState<"projects" | "masters">("projects");
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
-  const [selected, setSelected] = useState<{ type: "project" | "master"; id: string } | null>(null);
+  const [showAdd, setShowAdd] = useState(false);
   const mapRef = useRef<HTMLDivElement>(null);
   const mapInstance = useRef<import("leaflet").Map | null>(null);
 
@@ -71,6 +71,14 @@ function ProjectsList() {
     <div className="h-screen bg-[#0d0d0d] text-stone-100 flex flex-col">
       <header className="border-b border-stone-800/50 px-4 py-2.5 flex items-center gap-4 shrink-0">
         <span className="font-semibold text-sm">NOVA</span>
+        <nav className="flex items-center gap-1 text-xs">
+          <Link to="/admin/projects" className="px-3 py-1.5 rounded-full bg-stone-800 text-white">Обзор</Link>
+          <button type="button" className="px-3 py-1.5 rounded-full text-stone-400 hover:bg-stone-800">Карта</button>
+          <button type="button" className="px-3 py-1.5 rounded-full text-stone-400 hover:bg-stone-800">Объекты</button>
+          <button type="button" className="px-3 py-1.5 rounded-full text-stone-400 hover:bg-stone-800">Мастера</button>
+          <button type="button" className="px-3 py-1.5 rounded-full text-stone-400 hover:bg-stone-800">События</button>
+          <Link to="/admin/services" className="px-3 py-1.5 rounded-full text-stone-400 hover:bg-stone-800">Услуги</Link>
+        </nav>
         <div className="flex-1 relative">
           <input
             value={query}
@@ -93,6 +101,7 @@ function ProjectsList() {
               <option value="paused">На паузе</option>
               <option value="done">Завершён</option>
             </select>
+            <button type="button" onClick={() => setShowAdd(true)} className="ml-auto size-7 rounded-full bg-stone-800 hover:bg-stone-700 grid place-items-center text-lg">+</button>
           </div>
 
           {selected ? (
@@ -150,6 +159,7 @@ function ProjectsList() {
           )}
         </div>
       </div>
+      {showAdd && <AddModal projects={projects} masters={masters} onClose={() => setShowAdd(false)} />}
     </div>
   );
 }
@@ -213,6 +223,76 @@ function DetailCard({ selected, projects, masters, onClose }: {
           {masterProjects.map((p) => <div key={p.id} className="text-sm py-1">{p.title} · {p.city}</div>)}
         </>
       )}
+    </div>
+  );
+}
+
+function AddModal({ projects, masters, onClose }: {
+  projects: { id: string; title: string }[];
+  masters: { id: string; name: string }[];
+  onClose: () => void;
+}) {
+  const [type, setType] = useState<"event" | "work">("event");
+  const [eventType, setEventType] = useState<"payout" | "payment" | "start">("payout");
+
+  return (
+    <div className="fixed inset-0 bg-black/60 grid place-items-center z-50" onClick={onClose}>
+      <div className="bg-[#1a1a1a] rounded-2xl p-5 w-full max-w-md border border-stone-800" onClick={(e) => e.stopPropagation()}>
+        <div className="flex items-center justify-between mb-4">
+          <span className="font-semibold">Добавить</span>
+          <button type="button" onClick={onClose} className="text-stone-500 hover:text-white">✕</button>
+        </div>
+        <div className="flex gap-2 mb-4">
+          <button type="button" onClick={() => setType("event")} className={`px-3 py-1 rounded-full text-xs ${type === "event" ? "bg-white text-stone-950" : "bg-stone-800"}`}>Событие</button>
+          <button type="button" onClick={() => setType("work")} className={`px-3 py-1 rounded-full text-xs ${type === "work" ? "bg-white text-stone-950" : "bg-stone-800"}`}>Работа</button>
+        </div>
+        {type === "event" ? (
+          <div className="space-y-3">
+            <select value={eventType} onChange={(e) => setEventType(e.target.value as typeof eventType)} className="w-full rounded-lg bg-stone-900 border border-stone-700 px-3 py-2 text-sm">
+              <option value="payout">Выплата мастеру</option>
+              <option value="payment">Получка от заказчика</option>
+              <option value="start">Старт объекта</option>
+            </select>
+            <select className="w-full rounded-lg bg-stone-900 border border-stone-700 px-3 py-2 text-sm">
+              <option value="">Объект</option>
+              {projects.map((p) => <option key={p.id} value={p.id}>{p.title}</option>)}
+            </select>
+            {eventType === "payout" && (
+              <select className="w-full rounded-lg bg-stone-900 border border-stone-700 px-3 py-2 text-sm">
+                <option value="">Мастер</option>
+                {masters.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+              </select>
+            )}
+            <input type="date" className="w-full rounded-lg bg-stone-900 border border-stone-700 px-3 py-2 text-sm" />
+            {eventType !== "start" && <input type="number" placeholder="Сумма €" className="w-full rounded-lg bg-stone-900 border border-stone-700 px-3 py-2 text-sm" />}
+            <button type="button" className="w-full rounded-lg bg-white text-stone-950 py-2 text-sm font-medium">Сохранить</button>
+          </div>
+        ) : (
+          <div className="space-y-3">
+            <select className="w-full rounded-lg bg-stone-900 border border-stone-700 px-3 py-2 text-sm">
+              <option value="">Объект</option>
+              {projects.map((p) => <option key={p.id} value={p.id}>{p.title}</option>)}
+            </select>
+            <select className="w-full rounded-lg bg-stone-900 border border-stone-700 px-3 py-2 text-sm">
+              <option value="">Мастер</option>
+              {masters.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+            </select>
+            <div className="grid grid-cols-2 gap-2">
+              <input type="date" placeholder="Старт" className="rounded-lg bg-stone-900 border border-stone-700 px-3 py-2 text-sm" />
+              <input type="date" placeholder="Дедлайн" className="rounded-lg bg-stone-900 border border-stone-700 px-3 py-2 text-sm" />
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              <input type="number" placeholder="Сумма от заказчика €" className="rounded-lg bg-stone-900 border border-stone-700 px-3 py-2 text-sm" />
+              <input type="number" placeholder="Ставка мастеру €" className="rounded-lg bg-stone-900 border border-stone-700 px-3 py-2 text-sm" />
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              <input type="number" placeholder="Предоплата €" className="rounded-lg bg-stone-900 border border-stone-700 px-3 py-2 text-sm" />
+              <input type="number" placeholder="Постоплата €" className="rounded-lg bg-stone-900 border border-stone-700 px-3 py-2 text-sm" />
+            </div>
+            <button type="button" className="w-full rounded-lg bg-white text-stone-950 py-2 text-sm font-medium">Сохранить</button>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
