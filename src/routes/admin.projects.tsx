@@ -37,6 +37,11 @@ function ProjectsList() {
     m.name.toLowerCase().includes(q) || m.specs.some((s) => s.toLowerCase().includes(q)) || (m.telegram ?? "").toLowerCase().includes(q)
   );
 
+  const events = projects
+    .filter((p: { start_date: string | null; status: string }) => p.start_date && p.status === "planned")
+    .map((p: { title: string; start_date: string }) => ({ type: "start" as const, title: `Старт: ${p.title}`, date: p.start_date }))
+    .sort((a: { date: string }, b: { date: string }) => a.date.localeCompare(b.date));
+
   useEffect(() => {
     if (!mapRef.current) return;
     let map: import("leaflet").Map | null = null;
@@ -76,57 +81,72 @@ function ProjectsList() {
       </header>
       <div className="flex flex-1 min-h-0">
         <div ref={mapRef} className="w-[55%]" />
-        <div className="w-[45%] flex flex-col min-h-0 bg-[#111] border-l border-stone-800/50">
-          <div className="flex items-center gap-2 p-3 border-b border-stone-800/50 shrink-0">
-            <button type="button" onClick={() => setTab("projects")} className={`px-3 py-1 rounded-full text-xs ${tab === "projects" ? "bg-white text-stone-950 font-medium" : "bg-stone-800 text-stone-400"}`}>Объекты</button>
-            <button type="button" onClick={() => setTab("masters")} className={`px-3 py-1 rounded-full text-xs ${tab === "masters" ? "bg-white text-stone-950 font-medium" : "bg-stone-800 text-stone-400"}`}>Мастера</button>
-            {tab === "projects" && (
-              <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="ml-auto text-xs rounded-full bg-stone-800 border-0 px-2 py-1 text-stone-300">
-                <option value="all">Все</option>
-                <option value="planned">Планируется</option>
-                <option value="active">В работе</option>
-                <option value="paused">На паузе</option>
-                <option value="done">Завершён</option>
-              </select>
-            )}
+        <div className="w-[45%] flex flex-col min-h-0 bg-[#111] border-l border-stone-800/50 overflow-y-auto p-3 space-y-3">
+          <div className="flex items-center gap-2 shrink-0">
+            <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="text-xs rounded-full bg-stone-800 border-0 px-3 py-1 text-stone-300">
+              <option value="all">Все статусы</option>
+              <option value="planned">Планируется</option>
+              <option value="active">В работе</option>
+              <option value="paused">На паузе</option>
+              <option value="done">Завершён</option>
+            </select>
           </div>
-          <div className="flex-1 overflow-y-auto p-2">
-            {tab === "projects" ? (
-              <ul className="space-y-1">
-                {filteredProjects.length === 0 && <li className="text-stone-500 text-sm p-2">Ничего не найдено</li>}
-                {filteredProjects.map((p: { id: string; title: string; city: string | null; status: string; start_date: string | null }) => {
-                  const statusLabel = p.status === "active" ? "В работе" : p.status === "paused" ? "На паузе" : p.status === "done" ? "Завершён" : "Планируется";
-                  const dot = p.status === "active" ? "bg-emerald-400" : p.status === "paused" ? "bg-amber-400" : p.status === "done" ? "bg-stone-600" : "bg-blue-400";
-                  return (
-                    <li key={p.id}>
-                      <Link to="/admin/projects/$id" params={{ id: p.id }} className="flex items-center gap-3 rounded-xl p-2.5 hover:bg-stone-800/50">
-                        <span className={`size-2 rounded-full ${dot}`} />
-                        <div className="min-w-0">
-                          <div className="text-sm font-medium truncate">{p.title}</div>
-                          <div className="text-xs text-stone-500">{p.city ?? "—"} · {statusLabel}{p.status === "planned" && p.start_date ? ` · ${p.start_date}` : ""}</div>
-                        </div>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            ) : (
-              <ul className="space-y-1">
-                {filteredMasters.length === 0 && <li className="text-stone-500 text-sm p-2">Ничего не найдено</li>}
-                {filteredMasters.map((m: { id: string; name: string; status: string | null; telegram: string | null; specs: string[] }) => (
-                  <li key={m.id} className="flex items-center gap-3 rounded-xl p-2.5 hover:bg-stone-800/50">
-                    <span className="size-8 rounded-full bg-stone-800 grid place-items-center text-xs">{m.name[0]}</span>
-                    <div className="min-w-0">
-                      <div className="text-sm font-medium truncate">{m.name}</div>
-                      <div className="text-xs text-stone-500">{m.specs.slice(0, 2).join(", ") || "—"}{m.telegram ? ` · ${m.telegram}` : ""}</div>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
+
+          <Widget title="Объекты" count={filteredProjects.length}>
+            {filteredProjects.slice(0, 5).map((p: { id: string; title: string; city: string | null; status: string; start_date: string | null }) => {
+              const dot = p.status === "active" ? "bg-emerald-400" : p.status === "paused" ? "bg-amber-400" : p.status === "done" ? "bg-stone-600" : "bg-blue-400";
+              return (
+                <Link key={p.id} to="/admin/projects/$id" params={{ id: p.id }} className="flex items-center gap-3 py-2 hover:bg-stone-800/30 rounded-lg px-1 -mx-1">
+                  <span className={`size-2 rounded-full shrink-0 ${dot}`} />
+                  <div className="min-w-0 flex-1">
+                    <div className="text-sm font-medium truncate">{p.title}</div>
+                    <div className="text-xs text-stone-500">{p.city ?? "—"}{p.start_date ? ` · ${p.start_date}` : ""}</div>
+                  </div>
+                </Link>
+              );
+            })}
+            {filteredProjects.length === 0 && <div className="text-xs text-stone-500 py-2">Нет объектов</div>}
+          </Widget>
+
+          <Widget title="Мастера" count={filteredMasters.length}>
+            {filteredMasters.slice(0, 5).map((m: { id: string; name: string; status: string | null; telegram: string | null; specs: string[]; avatar: string | null }) => (
+              <div key={m.id} className="flex items-center gap-3 py-2">
+                {m.avatar ? <img src={m.avatar} alt="" className="size-9 rounded-lg object-cover shrink-0" /> : <span className="size-9 rounded-lg bg-stone-800 grid place-items-center text-sm shrink-0">{m.name[0]}</span>}
+                <div className="min-w-0 flex-1">
+                  <div className="text-sm font-medium truncate">{m.name}</div>
+                  <div className="text-xs text-stone-500">{m.specs[0] ?? "—"}{m.telegram ? ` · ${m.telegram}` : ""}</div>
+                </div>
+                <span className={`size-2 rounded-full shrink-0 ${m.status === "Доступен" ? "bg-emerald-400" : "bg-amber-400"}`} />
+              </div>
+            ))}
+            {filteredMasters.length === 0 && <div className="text-xs text-stone-500 py-2">Нет мастеров</div>}
+          </Widget>
+
+          <Widget title="События" count={events.length}>
+            {events.slice(0, 5).map((e, i) => (
+              <div key={i} className="flex items-center gap-3 py-2">
+                <span className="size-2 rounded-full bg-blue-400 shrink-0" />
+                <div className="min-w-0 flex-1">
+                  <div className="text-sm truncate">{e.title}</div>
+                  <div className="text-xs text-stone-500">{e.date}</div>
+                </div>
+              </div>
+            ))}
+            {events.length === 0 && <div className="text-xs text-stone-500 py-2">Нет событий</div>}
+          </Widget>
         </div>
       </div>
+    </div>
+  );
+}
+function Widget({ title, count, children }: { title: string; count: number; children: React.ReactNode }) {
+  return (
+    <div className="rounded-2xl bg-[#1a1a1a] border border-stone-800/50 p-3">
+      <div className="flex items-center justify-between mb-2">
+        <span className="text-sm font-medium">{title}</span>
+        <span className="text-xs text-stone-500">{count}</span>
+      </div>
+      {children}
     </div>
   );
 }
