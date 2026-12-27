@@ -24,6 +24,9 @@ function ProjectsList() {
       <header className="border-b border-stone-800 px-4 py-3 flex items-center justify-between">
         <h1 className="text-lg font-semibold">Объекты</h1>
         <div className="flex gap-2">
+          <Link to="/admin/services" className="text-sm px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700">
+            Услуги
+          </Link>
           <Link to="/admin/map" className="text-sm px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700">
             Карта
           </Link>
