@@ -1,6 +1,6 @@
 import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
 import { getAdminSession, getProjectFormData, saveProjectFn } from "@/lib/admin/admin.functions";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export const Route = createFileRoute("/admin/projects/$id")({
   beforeLoad: async () => {
@@ -29,6 +29,35 @@ function ProjectForm() {
   });
 
   const [error, setError] = useState<string | null>(null);
+  const mapRef = useRef<HTMLDivElement>(null);
+  const markerRef = useRef<import("leaflet").Marker | null>(null);
+
+  useEffect(() => {
+    if (!mapRef.current) return;
+    let map: import("leaflet").Map | null = null;
+    (async () => {
+      const L = await import("leaflet");
+      await import("leaflet/dist/leaflet.css");
+      const start: [number, number] = form.lat && form.lng ? [Number(form.lat), Number(form.lng)] : [44.8, 20.5];
+      map = L.map(mapRef.current!).setView(start, 13);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© OpenStreetMap" }).addTo(map);
+      if (form.lat && form.lng) {
+        markerRef.current = L.marker(start).addTo(map);
+      }
+      map.on("click", async (e: import("leaflet").LeafletMouseEvent) => {
+        const { lat, lng } = e.latlng;
+        setForm((f) => ({ ...f, lat: lat.toFixed(6), lng: lng.toFixed(6) }));
+        if (markerRef.current) markerRef.current.setLatLng([lat, lng]);
+        else markerRef.current = L.marker([lat, lng]).addTo(map!);
+        try {
+          const res = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json`);
+          const data = await res.json();
+          if (data.display_name) setForm((f) => ({ ...f, address: data.display_name }));
+        } catch {}
+      });
+    })();
+    return () => { map?.remove(); };
+  }, []);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -76,6 +105,7 @@ function ProjectForm() {
           placeholder="Адрес"
           className="w-full rounded-lg bg-stone-900 border border-stone-700 px-3 py-2"
         />
+        <div ref={mapRef} className="h-64 rounded-lg border border-stone-700" />
         <div className="grid grid-cols-2 gap-2">
           <input
             value={form.city}
