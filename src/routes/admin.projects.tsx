@@ -247,7 +247,7 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
   const [showActions, setShowActions] = useState(false);
   const [action, setAction] = useState<"work" | "event" | "master" | null>(null);
   const [editing, setEditing] = useState(false);
-  const [selectedWork, setSelectedWork] = useState<string | null>(null);
+  const [showCalendar, setShowCalendar] = useState(false);
   const [works, setWorks] = useState<{ id: string; master_id: string | null; client_amount: number | null; status: string; description: string | null; rate: number | null; start_date: string | null; deadline: string | null }[]>([]);
   const [services, setServices] = useState<{ id: string; name: string }[]>([]);
   const mapsUrl = project?.lat && project?.lng ? `https://www.google.com/maps/dir/?api=1&destination=${project.lat},${project.lng}` : null;
@@ -348,9 +348,14 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
                   <input type="date" defaultValue={w.start_date ?? ""} onBlur={(e) => saveWorkItemFn({ data: { id: w.id, project_id: project.id, start_date: e.target.value } })} className="bg-stone-900 rounded px-1 text-xs [color-scheme:dark]" />
                   <input type="date" defaultValue={w.deadline ?? ""} onBlur={(e) => saveWorkItemFn({ data: { id: w.id, project_id: project.id, deadline: e.target.value } })} className="bg-stone-900 rounded px-1 text-xs [color-scheme:dark]" />
                 </div>
-                <div className="flex gap-2 text-xs">
-                  <label className="flex items-center gap-1"><input type="checkbox" className="rounded" /> Предоплата 50%</label>
-                  <label className="flex items-center gap-1"><input type="checkbox" className="rounded" /> Постоплата</label>
+                <div className="flex gap-2">
+                  <select onChange={async (e) => { if (!e.target.value) return; const type = e.target.value; const amount = type === "payout" ? (w.rate ?? 0) : Math.round((w.client_amount ?? 0) / 2); await savePaymentFn({ data: { work_item_id: w.id, type, amount, date: new Date().toISOString().split("T")[0], note: `${project.title}: ${type}` } }); e.target.value = ""; }} className="flex-1 bg-stone-900 rounded px-2 py-1 text-xs">
+                    <option value="">Действие...</option>
+                    <option value="payment">Получка (предоплата)</option>
+                    <option value="postpay">Постоплата</option>
+                    <option value="partial">Промежуточная</option>
+                    <option value="payout">Выплата мастеру</option>
+                  </select>
                 </div>
                 <textarea defaultValue={w.description ?? ""} placeholder="Описание" onBlur={(e) => saveWorkItemFn({ data: { id: w.id, project_id: project.id, description: e.target.value } })} rows={2} className="w-full rounded bg-stone-900 px-2 py-1 text-sm resize-none" />
                 <WorkPhotos workId={w.id} />
@@ -382,14 +387,35 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
             ))}
           </Widget>
           <Widget title="События" count={projectEvents.length}>
-            {projectEvents.map((e, i) => (
-              <div key={i} className="flex items-center gap-2 py-1 text-sm">
-                <span className="size-2 rounded-full bg-blue-400" />
-                <span className="flex-1 truncate">{e.title}</span>
-                <span className="text-xs text-stone-500">{e.date}</span>
+            <button type="button" onClick={() => setShowCalendar(!showCalendar)} className="text-xs text-stone-400 hover:text-white mb-2">{showCalendar ? "Список" : "Календарь"}</button>
+            {showCalendar ? (
+              <div className="grid grid-cols-7 gap-1 text-xs">
+                {["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"].map((d) => <div key={d} className="text-center text-stone-500">{d}</div>)}
+                {Array.from({ length: 31 }, (_, i) => {
+                  const day = i + 1;
+                  const dateStr = `2026-12-${String(day).padStart(2, "0")}`;
+                  const hasEvent = projectEvents.some((e) => e.date === dateStr) || works.some((w) => w.start_date === dateStr || w.deadline === dateStr);
+                  return <div key={day} className={`text-center py-1 rounded ${hasEvent ? "bg-blue-500/30" : ""}`}>{day}</div>;
+                })}
               </div>
-            ))}
-            {projectEvents.length === 0 && <div className="text-xs text-stone-500 py-1">Нет событий</div>}
+            ) : (
+              <>
+                {projectEvents.map((e, i) => (
+                  <div key={i} className="flex items-center gap-2 py-1 text-sm">
+                    <span className="size-2 rounded-full bg-blue-400" />
+                    <span className="flex-1 truncate">{e.title}</span>
+                    <span className="text-xs text-stone-500">{e.date}</span>
+                  </div>
+                ))}
+                {works.filter((w) => w.start_date || w.deadline).map((w) => (
+                  <div key={w.id} className="flex items-center gap-2 py-1 text-sm text-stone-400">
+                    <span className="size-2 rounded-full bg-amber-400" />
+                    <span className="flex-1 truncate">{w.description || "Работа"}: {w.start_date} → {w.deadline}</span>
+                  </div>
+                ))}
+                {projectEvents.length === 0 && works.every((w) => !w.start_date) && <div className="text-xs text-stone-500 py-1">Нет событий</div>}
+              </>
+            )}
           </Widget>
         </>
       )}
