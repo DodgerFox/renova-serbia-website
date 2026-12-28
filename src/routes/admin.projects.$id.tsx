@@ -1,5 +1,5 @@
 import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
-import { getAdminSession, getProjectFormData, saveProjectFn } from "@/lib/admin/admin.functions";
+import { getAdminSession, getProjectFormData, saveProjectFn, listWorkItemsFn } from "@/lib/admin/admin.functions";
 import { useEffect, useRef, useState } from "react";
 
 export const Route = createFileRoute("/admin/projects/$id")({
@@ -29,6 +29,7 @@ function ProjectForm() {
   });
 
   const [error, setError] = useState<string | null>(null);
+  const [works, setWorks] = useState<{ id: string; service_id: string; master_id: string | null; rate: number | null; client_amount: number | null; start_date: string | null; deadline: string | null; status: string }[]>([]);
   const mapRef = useRef<HTMLDivElement>(null);
   const markerRef = useRef<import("leaflet").Marker | null>(null);
 
@@ -65,6 +66,10 @@ function ProjectForm() {
     })();
     return () => { map?.remove(); };
   }, []);
+
+  useEffect(() => {
+    if (project?.id) listWorkItemsFn({ data: project.id }).then(setWorks);
+  }, [project?.id]);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -219,6 +224,28 @@ function ProjectForm() {
           Сохранить
         </button>
       </form>
+
+      {works.length > 0 && (
+        <div className="mt-6">
+          <h3 className="text-sm font-medium text-stone-400 mb-2">Работы ({works.length})</h3>
+          <div className="space-y-2">
+            {works.map((w) => {
+              const statusColor = w.status === "done" ? "bg-emerald-400" : w.status === "active" ? "bg-blue-400" : "bg-stone-500";
+              const master = masters.find((m) => m.id === w.master_id);
+              return (
+                <div key={w.id} className="flex items-center gap-3 p-3 rounded-lg bg-stone-900/50">
+                  <span className={`size-2 rounded-full ${statusColor}`} />
+                  <div className="flex-1">
+                    <div className="text-sm">{master?.name ?? "—"}</div>
+                    <div className="text-xs text-stone-500">{w.start_date ?? "—"} → {w.deadline ?? "—"}</div>
+                  </div>
+                  <div className="text-sm text-stone-400">{w.client_amount ? `${w.client_amount} €` : "—"}</div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
