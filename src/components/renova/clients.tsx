@@ -9,6 +9,7 @@ import {
   lightCopy,
   lightPath,
   pinterestPath,
+  referralPath,
 } from "@/data/clients";
 import { sendLead } from "@/lib/lead";
 import { PHONE_DISPLAY, PHONE_E164, type Lang } from "@/data/site";
@@ -88,6 +89,7 @@ export function ClientsIndex({ lang }: { lang: Lang }) {
     { href: lightPath(lang), title: lightCopy[lang].h1, text: lightCopy[lang].lead },
     { href: estimatePath(lang), title: estimateCopy[lang].h1, text: estimateCopy[lang].lead },
     { href: pinterestPath(lang), title: lang === "ru" ? "Ремонт как в Pinterest" : lang === "sr" ? "Renoviranje kao na Pinterestu" : "Renovation like on Pinterest", text: lang === "ru" ? "Соберём референсы и сделаем квартиру как на картинке." : lang === "sr" ? "Skupljamo reference i pravimo stan kao na slici." : "We collect references and make the apartment look like the picture." },
+    { href: referralPath(lang), title: lang === "ru" ? "Приведи клиента — получи 5%" : lang === "sr" ? "Dovedi klijenta — dobij 5%" : "Bring a client — get 5%", text: lang === "ru" ? "Приведи человека на ремонт. Когда он оплатит работу, ты получишь 5% от стоимости ремонта." : lang === "sr" ? "Dovedi osobu kojoj treba renoviranje. Kada plati, dobijaš 5% od cene radova." : "Bring someone who needs renovation. When they pay, you get 5% of the job cost." },
   ];
   return (
     <Shell lang={lang}>

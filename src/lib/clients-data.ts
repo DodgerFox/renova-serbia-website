@@ -47,6 +47,12 @@ export const getClientsHead = createServerFn({ method: "GET" })
         faq: copy.faq.map(([q, a]) => [q, a]),
       };
     }
+    // The index lists the calculators, the Pinterest landing and the referral program; the old description (87–102 chars) named only the calculators.
+    const indexDescription: Record<Lang, string> = {
+      ru: "Калькулятор счёта за свет, смета ремонта к объявлению о продаже, ремонт как в Pinterest и реферальная программа: 5% за клиента. Белград и Нови-Сад.",
+      en: "Electricity bill calculator, renovation estimate for a sale listing, renovation like on Pinterest and a referral program: 5% per client. Belgrade, Novi Sad.",
+      sr: "Kalkulator računa za struju, predračun renoviranja za oglas, renoviranje kao na Pinterestu i referalni program: 5% za klijenta. Beograd i Novi Sad.",
+    };
     const copy = clientsCopy[data.lang];
-    return { origin, title: copy.title, description: copy.description, faq: [] };
+    return { origin, title: copy.title, description: indexDescription[data.lang], faq: [] };
   });
