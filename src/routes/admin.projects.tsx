@@ -1,5 +1,5 @@
 import { createFileRoute, redirect, Link, Outlet, useRouterState } from "@tanstack/react-router";
-import { getAdminSession, listProjectsFn, getProjectFormData, saveWorkItemFn, savePaymentFn, listServicesFn } from "@/lib/admin/admin.functions";
+import { getAdminSession, listProjectsFn, getProjectFormData, saveWorkItemFn, savePaymentFn, listServicesFn, listWorkItemsFn } from "@/lib/admin/admin.functions";
 import { useEffect, useRef, useState } from "react";
 
 export const Route = createFileRoute("/admin/projects")({
@@ -244,12 +244,18 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
   const projectEvents = project ? events.filter((e) => e.title.includes(project.title)) : [];
   const [showActions, setShowActions] = useState(false);
   const [action, setAction] = useState<"work" | "event" | "master" | null>(null);
+  const [editing, setEditing] = useState(false);
+  const [works, setWorks] = useState<{ id: string; master_id: string | null; client_amount: number | null; status: string; description: string | null }[]>([]);
   const [services, setServices] = useState<{ id: string; name: string }[]>([]);
   const mapsUrl = project?.lat && project?.lng ? `https://www.google.com/maps/dir/?api=1&destination=${project.lat},${project.lng}` : null;
 
   async function loadServices() {
     if (services.length === 0) setServices(await listServicesFn());
   }
+
+  useEffect(() => {
+    if (project?.id) listWorkItemsFn({ data: project.id }).then(setWorks);
+  }, [project?.id]);
 
   return (
     <div className="rounded-2xl bg-[#1a1a1a] border border-stone-800/50 p-4">
@@ -259,6 +265,7 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
           <div className="flex items-start justify-between mb-1">
             <div className="text-lg font-semibold">{project.title}</div>
             <div className="flex gap-1">
+              <button type="button" onClick={() => setEditing(!editing)} className="size-7 rounded-full bg-stone-700 hover:bg-stone-600 grid place-items-center text-xs" title="Редактировать">✎</button>
               {mapsUrl && <a href={mapsUrl} target="_blank" rel="noopener" className="size-7 rounded-full bg-stone-700 hover:bg-stone-600 grid place-items-center text-xs" title="Маршрут">↗</a>}
               <button type="button" onClick={() => setShowActions(!showActions)} className="size-7 rounded-full bg-stone-700 hover:bg-stone-600 grid place-items-center text-xs">⋮</button>
             </div>
@@ -300,6 +307,24 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
           <div className="text-xs text-stone-500 mb-2">{project.start_date ?? "—"} → {project.end_date ?? "—"}</div>
           <PhotoSlider projectId={project.id} initialPhotos={(project as { photos?: string }).photos} />
           {project.estimate && <div className="text-sm mb-3 whitespace-pre-line">{project.estimate}</div>}
+          {works.length > 0 && (
+            <div className="mb-4">
+              <div className="text-xs text-stone-500 mb-2">Работы ({works.length})</div>
+              <div className="space-y-1">
+                {works.map((w) => {
+                  const master = masters.find((m) => m.id === w.master_id);
+                  const statusColor = w.status === "done" ? "bg-emerald-400" : w.status === "active" ? "bg-blue-400" : "bg-stone-500";
+                  return (
+                    <div key={w.id} className="flex items-center gap-2 text-sm">
+                      <span className={`size-2 rounded-full ${statusColor}`} />
+                      <span className="flex-1 truncate">{w.description || master?.name || "—"}</span>
+                      <span className="text-xs text-stone-500">{w.client_amount ? `${w.client_amount}€` : ""}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
           <div className="text-xs text-stone-500 mb-2">Мастера ({assigned.length})</div>
           <div className="space-y-2 mb-4">
             {assigned.map((m) => (
