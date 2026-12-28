@@ -1,5 +1,5 @@
 import { createFileRoute, redirect, Link, Outlet, useRouterState } from "@tanstack/react-router";
-import { getAdminSession, listProjectsFn, getProjectFormData, saveWorkItemFn, savePaymentFn, listServicesFn, listWorkItemsFn } from "@/lib/admin/admin.functions";
+import { getAdminSession, listProjectsFn, getProjectFormData, saveWorkItemFn, savePaymentFn, listServicesFn, listWorkItemsFn, deleteWorkItemFn } from "@/lib/admin/admin.functions";
 import { useEffect, useRef, useState } from "react";
 
 export const Route = createFileRoute("/admin/projects")({
@@ -332,7 +332,10 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
               <div className="mb-3 p-3 rounded-lg bg-stone-800/50 space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-medium">{w.description || master?.name || "Работа"}</span>
-                  <button type="button" onClick={() => setSelectedWork(null)} className="text-xs text-stone-400">✕</button>
+                  <div className="flex gap-1">
+                    <button type="button" onClick={async () => { await deleteWorkItemFn({ data: w.id }); setWorks((ws) => ws.filter((x) => x.id !== w.id)); setSelectedWork(null); }} className="text-xs text-red-400 hover:text-red-300">Удалить</button>
+                    <button type="button" onClick={() => setSelectedWork(null)} className="text-xs text-stone-400">✕</button>
+                  </div>
                 </div>
                 <div className="grid grid-cols-2 gap-2 text-xs">
                   <div><span className="text-stone-500">Мастер:</span> {master?.name ?? "—"}</div>
@@ -343,6 +346,7 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
                   <div><span className="text-stone-500">Дедлайн:</span> {w.deadline ?? "—"}</div>
                 </div>
                 <textarea defaultValue={w.description ?? ""} placeholder="Описание" onBlur={(e) => saveWorkItemFn({ data: { id: w.id, project_id: project.id, description: e.target.value } })} rows={2} className="w-full rounded bg-stone-900 px-2 py-1 text-sm resize-none" />
+                <WorkPhotos workId={w.id} />
               </div>
             );
           })()}
@@ -385,6 +389,40 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
       {master && (
         <MasterCard master={master} projects={masterProjects} />
       )}
+    </div>
+  );
+}
+
+function WorkPhotos({ workId }: { workId: string }) {
+  const [photos, setPhotos] = useState<string[]>([]);
+
+  async function handleUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    const files = e.target.files;
+    if (!files?.length) return;
+    const newPhotos: string[] = [];
+    for (const file of Array.from(files)) {
+      const data = await new Promise<string>((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result as string);
+        reader.readAsDataURL(file);
+      });
+      newPhotos.push(data);
+    }
+    setPhotos((p) => [...p, ...newPhotos]);
+  }
+
+  return (
+    <div className="grid grid-cols-4 gap-1">
+      {photos.map((src, i) => (
+        <div key={i} className="relative aspect-square">
+          <img src={src} alt="" className="w-full h-full object-cover rounded" />
+          <button type="button" onClick={() => setPhotos((p) => p.filter((_, j) => j !== i))} className="absolute top-0.5 right-0.5 size-4 rounded-full bg-black/60 text-white text-[10px]">×</button>
+        </div>
+      ))}
+      <label className="aspect-square rounded border border-dashed border-stone-600 grid place-items-center cursor-pointer hover:border-stone-400">
+        <input type="file" accept="image/*" multiple onChange={handleUpload} className="hidden" />
+        <span className="text-xs text-stone-500">+</span>
+      </label>
     </div>
   );
 }
