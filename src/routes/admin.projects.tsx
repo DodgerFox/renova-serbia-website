@@ -261,11 +261,12 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
             </div>
           )}
           {action === "work" && project && (
-            <form className="mb-3 p-2 rounded-lg bg-stone-800/50 space-y-2" onSubmit={async (e) => { e.preventDefault(); const fd = new FormData(e.currentTarget); const masterPay = Number(fd.get("master_pay")) || 0; const income = Number(fd.get("income")) || 0; await saveWorkItemFn({ data: { project_id: project.id, service_id: fd.get("service"), master_id: fd.get("master"), rate: masterPay, client_amount: masterPay + income, start_date: fd.get("start"), deadline: fd.get("end") } }); setAction(null); }}>
+            <form className="mb-3 p-2 rounded-lg bg-stone-800/50 space-y-2" onSubmit={async (e) => { e.preventDefault(); const fd = new FormData(e.currentTarget); const masterPay = Number(fd.get("master_pay")) || 0; const income = Number(fd.get("income")) || 0; await saveWorkItemFn({ data: { project_id: project.id, service_id: fd.get("service"), master_id: fd.get("master"), rate: masterPay, client_amount: masterPay + income, start_date: fd.get("start"), deadline: fd.get("end"), description: fd.get("desc") } }); setAction(null); window.location.reload(); }}>
               <select name="service" className="w-full rounded bg-stone-900 px-2 py-1 text-sm"><option value="">Услуга</option>{services.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}</select>
               <select name="master" className="w-full rounded bg-stone-900 px-2 py-1 text-sm"><option value="">Мастер</option>{masters.map(m => <option key={m.id} value={m.id}>{m.name}</option>)}</select>
               <div className="grid grid-cols-2 gap-2"><input name="start" type="date" className="rounded bg-stone-900 px-2 py-1 text-sm text-white [color-scheme:dark]" /><input name="end" type="date" className="rounded bg-stone-900 px-2 py-1 text-sm text-white [color-scheme:dark]" /></div>
               <div className="grid grid-cols-2 gap-2"><input name="master_pay" type="number" placeholder="Мастеру €" className="rounded bg-stone-900 px-2 py-1 text-sm" /><input name="income" type="number" placeholder="Доход €" className="rounded bg-stone-900 px-2 py-1 text-sm" /></div>
+              <textarea name="desc" placeholder="Описание" rows={2} className="w-full rounded bg-stone-900 px-2 py-1 text-sm resize-none" />
               <div className="flex gap-2"><button type="submit" className="flex-1 rounded bg-white text-stone-950 py-1 text-sm">Сохранить</button><button type="button" onClick={() => setAction(null)} className="px-3 text-sm text-stone-400">Отмена</button></div>
             </form>
           )}

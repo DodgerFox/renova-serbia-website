@@ -86,17 +86,18 @@ export async function listWorkItems(projectId: string): Promise<WorkItem[]> {
     from work_items where project_id = ${projectId} order by created_at`;
 }
 
-export async function saveWorkItem(data: Partial<WorkItem> & { project_id: string }): Promise<WorkItem> {
+export async function saveWorkItem(data: Partial<WorkItem> & { project_id: string; description?: string; photos?: string }): Promise<WorkItem> {
   const sql = await getSql();
   const wid = data.id || id();
-  await sql`insert into work_items (id, project_id, room_id, service_id, master_id, rate_type, rate, quantity, client_amount, start_date, deadline, status)
+  await sql`insert into work_items (id, project_id, room_id, service_id, master_id, rate_type, rate, quantity, client_amount, start_date, deadline, status, description, photos)
     values (${wid}, ${data.project_id}, ${data.room_id ?? null}, ${data.service_id ?? null}, ${data.master_id ?? null},
       ${data.rate_type ?? "m2"}, ${data.rate ?? 0}, ${data.quantity ?? 1}, ${data.client_amount ?? null},
-      ${data.start_date ?? null}, ${data.deadline ?? null}, ${data.status ?? "planned"})
+      ${data.start_date ?? null}, ${data.deadline ?? null}, ${data.status ?? "planned"}, ${data.description ?? null}, ${data.photos ?? null})
     on conflict (id) do update set room_id = ${data.room_id ?? null}, service_id = ${data.service_id ?? null},
       master_id = ${data.master_id ?? null}, rate_type = ${data.rate_type ?? "m2"}, rate = ${data.rate ?? 0},
       quantity = ${data.quantity ?? 1}, client_amount = ${data.client_amount ?? null},
-      start_date = ${data.start_date ?? null}, deadline = ${data.deadline ?? null}, status = ${data.status ?? "planned"}`;
+      start_date = ${data.start_date ?? null}, deadline = ${data.deadline ?? null}, status = ${data.status ?? "planned"},
+      description = ${data.description ?? null}, photos = ${data.photos ?? null}`;
   const rows = await sql<WorkItem>`select * from work_items where id = ${wid}`;
   return rows[0];
 }
