@@ -287,7 +287,7 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
           )}
           <div className="text-sm text-stone-400 mb-3">{project.city ?? "—"} · {project.address ?? ""}</div>
           <div className="text-xs text-stone-500 mb-2">{project.start_date ?? "—"} → {project.end_date ?? "—"}</div>
-          {project.estimate && <div className="text-sm mb-3">{project.estimate}</div>}
+          {project.estimate && <div className="text-sm mb-3 whitespace-pre-line">{project.estimate}</div>}
           <div className="text-xs text-stone-500 mb-2">Мастера ({assigned.length})</div>
           <div className="space-y-2 mb-4">
             {assigned.map((m) => (
