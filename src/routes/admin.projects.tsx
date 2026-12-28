@@ -3,6 +3,7 @@ import { getAdminSession, listProjectsFn, getProjectFormData, saveWorkItemFn, sa
 import { useEffect, useRef, useState } from "react";
 
 export const Route = createFileRoute("/admin/projects")({
+  validateSearch: (search: Record<string, unknown>) => ({ selected: search.selected as string | undefined }),
   beforeLoad: async () => {
     const { authed } = await getAdminSession();
     if (!authed) throw redirect({ to: "/admin" });
@@ -23,11 +24,12 @@ function ProjectsLayout() {
 
 function ProjectsList() {
   const { projects, masters } = Route.useLoaderData();
+  const { selected: selectedId } = Route.useSearch();
   const [tab, setTab] = useState<"projects" | "masters">("projects");
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [showAdd, setShowAdd] = useState(false);
-  const [selected, setSelected] = useState<{ type: "project" | "master"; id: string } | null>(null);
+  const [selected, setSelected] = useState<{ type: "project" | "master"; id: string } | null>(selectedId ? { type: "project", id: selectedId } : null);
   const [mapCenter, setMapCenter] = useState<[number, number]>([20.5, 44.8]);
   const [mapZoom, setMapZoom] = useState(10);
   const [expanded, setExpanded] = useState<"projects" | "masters" | "events" | null>(null);
@@ -263,8 +265,12 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
       {project && (
         <>
           <div className="flex items-start justify-between mb-1">
-            <div className="text-lg font-semibold">{project.title}</div>
-            <div className="flex gap-1">
+            {editing ? (
+              <input defaultValue={project.title} onBlur={(e) => fetch("/api/admin/projects", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: project.id, title: e.target.value }) })} className="text-lg font-semibold bg-transparent border-b border-stone-600 focus:outline-none w-full" />
+            ) : (
+              <div className="text-lg font-semibold">{project.title}</div>
+            )}
+            <div className="flex gap-1 shrink-0">
               <button type="button" onClick={() => setEditing(!editing)} className="size-7 rounded-full bg-stone-700 hover:bg-stone-600 grid place-items-center text-xs" title="Редактировать">✎</button>
               {mapsUrl && <a href={mapsUrl} target="_blank" rel="noopener" className="size-7 rounded-full bg-stone-700 hover:bg-stone-600 grid place-items-center text-xs" title="Маршрут">↗</a>}
               <button type="button" onClick={() => setShowActions(!showActions)} className="size-7 rounded-full bg-stone-700 hover:bg-stone-600 grid place-items-center text-xs">⋮</button>
@@ -304,16 +310,15 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
             </form>
           )}
           {editing ? (
-            <form className="space-y-2 mb-3" onSubmit={async (e) => { e.preventDefault(); const fd = new FormData(e.currentTarget); await fetch("/api/admin/projects", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: project.id, title: fd.get("title"), address: fd.get("address"), estimate: fd.get("estimate") }) }); setEditing(false); window.location.reload(); }}>
-              <input name="title" defaultValue={project.title} className="w-full rounded bg-stone-900 px-2 py-1 text-sm" />
-              <input name="address" defaultValue={project.address ?? ""} className="w-full rounded bg-stone-900 px-2 py-1 text-sm" />
-              <textarea name="estimate" defaultValue={project.estimate ?? ""} rows={3} className="w-full rounded bg-stone-900 px-2 py-1 text-sm resize-none" />
-              <div className="flex gap-2"><button type="submit" className="flex-1 rounded bg-white text-stone-950 py-1 text-sm">Сохранить</button><button type="button" onClick={() => setEditing(false)} className="px-3 text-sm text-stone-400">Отмена</button></div>
-            </form>
+            <>
+              <input defaultValue={project.address ?? ""} onBlur={(e) => fetch("/api/admin/projects", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: project.id, address: e.target.value }) })} className="w-full text-sm text-stone-400 bg-transparent border-b border-stone-600 focus:outline-none mb-3" />
+              <textarea defaultValue={project.estimate ?? ""} onBlur={(e) => fetch("/api/admin/projects", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: project.id, estimate: e.target.value }) })} rows={4} className="w-full text-sm bg-transparent border border-stone-600 rounded p-2 focus:outline-none mb-3 resize-none" />
+            </>
           ) : (
             <>
               <div className="text-sm text-stone-400 mb-3">{project.city ?? "—"} · {project.address ?? ""}</div>
               <div className="text-xs text-stone-500 mb-2">{project.start_date ?? "—"} → {project.end_date ?? "—"}</div>
+              {project.estimate && <div className="text-sm mb-3 whitespace-pre-line">{project.estimate}</div>}
             </>
           )}
           <PhotoSlider projectId={project.id} initialPhotos={(project as { photos?: string }).photos} />

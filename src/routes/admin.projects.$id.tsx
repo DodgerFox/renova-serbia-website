@@ -1,14 +1,12 @@
-import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
-import { getAdminSession, getProjectFormData, saveProjectFn, listWorkItemsFn } from "@/lib/admin/admin.functions";
-import { useEffect, useRef, useState } from "react";
+import { createFileRoute, redirect } from "@tanstack/react-router";
+import { getAdminSession } from "@/lib/admin/admin.functions";
 
 export const Route = createFileRoute("/admin/projects/$id")({
-  beforeLoad: async () => {
+  beforeLoad: async ({ params }) => {
     const { authed } = await getAdminSession();
     if (!authed) throw redirect({ to: "/admin" });
+    throw redirect({ to: "/admin/projects", search: { selected: params.id } });
   },
-  loader: ({ params }) => getProjectFormData({ data: params.id }),
-  component: ProjectForm,
 });
 
 function ProjectForm() {
