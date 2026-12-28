@@ -298,7 +298,7 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
           )}
           <div className="text-sm text-stone-400 mb-3">{project.city ?? "—"} · {project.address ?? ""}</div>
           <div className="text-xs text-stone-500 mb-2">{project.start_date ?? "—"} → {project.end_date ?? "—"}</div>
-          <PhotoSlider projectId={project.id} />
+          <PhotoSlider projectId={project.id} initialPhotos={(project as { photos?: string }).photos} />
           {project.estimate && <div className="text-sm mb-3 whitespace-pre-line">{project.estimate}</div>}
           <div className="text-xs text-stone-500 mb-2">Мастера ({assigned.length})</div>
           <div className="space-y-2 mb-4">
@@ -331,9 +331,17 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
   );
 }
 
-function PhotoSlider({ projectId }: { projectId: string }) {
-  const [photos, setPhotos] = useState<string[]>([]);
+function PhotoSlider({ projectId, initialPhotos }: { projectId: string; initialPhotos?: string }) {
+  const [photos, setPhotos] = useState<string[]>(initialPhotos ? JSON.parse(initialPhotos) : []);
   const [uploading, setUploading] = useState(false);
+
+  async function savePhotos(newPhotos: string[]) {
+    await fetch("/api/admin/projects", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: projectId, photos: JSON.stringify(newPhotos) }),
+    });
+  }
 
   async function handleUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const files = e.target.files;
@@ -348,8 +356,16 @@ function PhotoSlider({ projectId }: { projectId: string }) {
       });
       newPhotos.push(data);
     }
-    setPhotos((p) => [...p, ...newPhotos]);
+    const updated = [...photos, ...newPhotos];
+    setPhotos(updated);
+    await savePhotos(updated);
     setUploading(false);
+  }
+
+  async function removePhoto(index: number) {
+    const updated = photos.filter((_, j) => j !== index);
+    setPhotos(updated);
+    await savePhotos(updated);
   }
 
   return (
@@ -358,7 +374,7 @@ function PhotoSlider({ projectId }: { projectId: string }) {
         {photos.map((src, i) => (
           <div key={i} className="relative aspect-square">
             <img src={src} alt="" className="w-full h-full object-cover rounded-lg" />
-            <button type="button" onClick={() => setPhotos((p) => p.filter((_, j) => j !== i))} className="absolute top-1 right-1 size-5 rounded-full bg-black/60 text-white text-xs">×</button>
+            <button type="button" onClick={() => removePhoto(i)} className="absolute top-1 right-1 size-5 rounded-full bg-black/60 text-white text-xs">×</button>
           </div>
         ))}
         <label className="aspect-square rounded-lg border border-dashed border-stone-700 grid place-items-center cursor-pointer hover:border-stone-500">

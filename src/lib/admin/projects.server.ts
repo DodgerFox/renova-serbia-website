@@ -49,16 +49,16 @@ export async function getProject(id: string): Promise<Project | null> {
   return rows[0] ?? null;
 }
 
-export async function upsertProject(p: Partial<Project> & { title: string }): Promise<string> {
+export async function upsertProject(p: Partial<Project> & { title: string; photos?: string }): Promise<string> {
   const sql = await getSql();
   const id = p.id ?? crypto.randomUUID();
   await sql`
-    insert into projects (id, title, address, city, lat, lng, estimate, start_date, end_date, status, notes, master_ids, updated_at)
+    insert into projects (id, title, address, city, lat, lng, estimate, start_date, end_date, status, notes, master_ids, photos, updated_at)
     values (
       ${id}, ${p.title}, ${p.address ?? null}, ${p.city ?? null},
       ${p.lat ?? null}, ${p.lng ?? null}, ${p.estimate ?? null},
       ${p.start_date ?? null}, ${p.end_date ?? null}, ${p.status ?? "planned"},
-      ${p.notes ?? null}, ${p.master_ids ?? []}, now()
+      ${p.notes ?? null}, ${p.master_ids ?? []}, ${p.photos ?? null}, now()
     )
     on conflict (id) do update set
       title = excluded.title,
@@ -72,6 +72,7 @@ export async function upsertProject(p: Partial<Project> & { title: string }): Pr
       status = excluded.status,
       notes = excluded.notes,
       master_ids = excluded.master_ids,
+      photos = coalesce(excluded.photos, projects.photos),
       updated_at = now()
   `;
   return id;
