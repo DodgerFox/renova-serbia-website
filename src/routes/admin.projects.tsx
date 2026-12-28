@@ -248,7 +248,8 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
   const [showActions, setShowActions] = useState(false);
   const [action, setAction] = useState<"work" | "event" | "master" | null>(null);
   const [editing, setEditing] = useState(false);
-  const [works, setWorks] = useState<{ id: string; master_id: string | null; client_amount: number | null; status: string; description: string | null }[]>([]);
+  const [selectedWork, setSelectedWork] = useState<string | null>(null);
+  const [works, setWorks] = useState<{ id: string; master_id: string | null; client_amount: number | null; status: string; description: string | null; rate: number | null; start_date: string | null; deadline: string | null }[]>([]);
   const [services, setServices] = useState<{ id: string; name: string }[]>([]);
   const mapsUrl = project?.lat && project?.lng ? `https://www.google.com/maps/dir/?api=1&destination=${project.lat},${project.lng}` : null;
 
@@ -323,17 +324,39 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
             </>
           )}
           <PhotoSlider projectId={project.id} initialPhotos={(project as { photos?: string }).photos} />
+          {selectedWork && (() => {
+            const w = works.find((x) => x.id === selectedWork);
+            if (!w) return null;
+            const master = masters.find((m) => m.id === w.master_id);
+            return (
+              <div className="mb-3 p-3 rounded-lg bg-stone-800/50 space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm font-medium">{w.description || master?.name || "Работа"}</span>
+                  <button type="button" onClick={() => setSelectedWork(null)} className="text-xs text-stone-400">✕</button>
+                </div>
+                <div className="grid grid-cols-2 gap-2 text-xs">
+                  <div><span className="text-stone-500">Мастер:</span> {master?.name ?? "—"}</div>
+                  <div><span className="text-stone-500">Статус:</span> {w.status}</div>
+                  <div><span className="text-stone-500">Мастеру:</span> {w.rate ?? "—"}€</div>
+                  <div><span className="text-stone-500">Сумма:</span> {w.client_amount ?? "—"}€</div>
+                  <div><span className="text-stone-500">Старт:</span> {w.start_date ?? "—"}</div>
+                  <div><span className="text-stone-500">Дедлайн:</span> {w.deadline ?? "—"}</div>
+                </div>
+                <textarea defaultValue={w.description ?? ""} placeholder="Описание" onBlur={(e) => saveWorkItemFn({ data: { id: w.id, project_id: project.id, description: e.target.value } })} rows={2} className="w-full rounded bg-stone-900 px-2 py-1 text-sm resize-none" />
+              </div>
+            );
+          })()}
           {works.length > 0 && (
             <Widget title="Работы" count={works.length}>
               {works.map((w) => {
                 const master = masters.find((m) => m.id === w.master_id);
                 const statusColor = w.status === "done" ? "bg-emerald-400" : w.status === "active" ? "bg-blue-400" : "bg-stone-500";
                 return (
-                  <div key={w.id} className="flex items-center gap-2 py-1 text-sm">
+                  <button key={w.id} type="button" onClick={() => setSelectedWork(w.id)} className="flex items-center gap-2 py-1 text-sm w-full text-left hover:bg-stone-800/30 rounded px-1 -mx-1">
                     <span className={`size-2 rounded-full ${statusColor}`} />
                     <span className="flex-1 truncate">{w.description || master?.name || "—"}</span>
                     <span className="text-xs text-stone-500">{w.client_amount ? `${w.client_amount}€` : ""}</span>
-                  </div>
+                  </button>
                 );
               })}
             </Widget>
