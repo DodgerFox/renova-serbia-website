@@ -303,8 +303,19 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
               <div className="flex gap-2"><button type="submit" className="flex-1 rounded bg-white text-stone-950 py-1 text-sm">Назначить</button><button type="button" onClick={() => setAction(null)} className="px-3 text-sm text-stone-400">Отмена</button></div>
             </form>
           )}
-          <div className="text-sm text-stone-400 mb-3">{project.city ?? "—"} · {project.address ?? ""}</div>
-          <div className="text-xs text-stone-500 mb-2">{project.start_date ?? "—"} → {project.end_date ?? "—"}</div>
+          {editing ? (
+            <form className="space-y-2 mb-3" onSubmit={async (e) => { e.preventDefault(); const fd = new FormData(e.currentTarget); await fetch("/api/admin/projects", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: project.id, title: fd.get("title"), address: fd.get("address"), estimate: fd.get("estimate") }) }); setEditing(false); window.location.reload(); }}>
+              <input name="title" defaultValue={project.title} className="w-full rounded bg-stone-900 px-2 py-1 text-sm" />
+              <input name="address" defaultValue={project.address ?? ""} className="w-full rounded bg-stone-900 px-2 py-1 text-sm" />
+              <textarea name="estimate" defaultValue={project.estimate ?? ""} rows={3} className="w-full rounded bg-stone-900 px-2 py-1 text-sm resize-none" />
+              <div className="flex gap-2"><button type="submit" className="flex-1 rounded bg-white text-stone-950 py-1 text-sm">Сохранить</button><button type="button" onClick={() => setEditing(false)} className="px-3 text-sm text-stone-400">Отмена</button></div>
+            </form>
+          ) : (
+            <>
+              <div className="text-sm text-stone-400 mb-3">{project.city ?? "—"} · {project.address ?? ""}</div>
+              <div className="text-xs text-stone-500 mb-2">{project.start_date ?? "—"} → {project.end_date ?? "—"}</div>
+            </>
+          )}
           <PhotoSlider projectId={project.id} initialPhotos={(project as { photos?: string }).photos} />
           {project.estimate && <div className="text-sm mb-3 whitespace-pre-line">{project.estimate}</div>}
           {works.length > 0 && (
@@ -346,7 +357,6 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
             ))}
             {projectEvents.length === 0 && <div className="text-xs text-stone-500">Нет событий</div>}
           </div>
-          <Link to="/admin/projects/$id" params={{ id: project.id }} className="block text-center text-sm rounded-lg bg-white text-stone-950 py-2">Открыть</Link>
         </>
       )}
       {master && (
