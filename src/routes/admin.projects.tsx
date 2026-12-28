@@ -313,21 +313,53 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
         </>
       )}
       {master && (
-        <>
-          <div className="flex items-center gap-3 mb-3">
-            {master.avatar ? <img src={master.avatar} alt="" className="size-12 rounded-xl object-cover" /> : <span className="size-12 rounded-xl bg-stone-700 grid place-items-center text-lg">{master.name[0]}</span>}
-            <div>
-              <div className="font-semibold">{master.name}</div>
-              <div className="text-xs text-stone-500">{master.specs.join(", ") || "—"}</div>
-            </div>
-          </div>
-          {master.telegram && <a href={`https://t.me/${master.telegram.replace("@", "")}`} className="text-sm text-blue-400 block mb-2">{master.telegram}</a>}
-          {master.phone && <a href={`tel:${master.phone}`} className="text-sm text-stone-400 block mb-3">{master.phone}</a>}
-          <div className="text-xs text-stone-500 mb-2">Объекты ({masterProjects.length})</div>
-          {masterProjects.map((p) => <div key={p.id} className="text-sm py-1">{p.title} · {p.city}</div>)}
-        </>
+        <MasterCard master={master} projects={masterProjects} />
       )}
     </div>
+  );
+}
+
+function MasterCard({ master, projects }: {
+  master: { id: string; name: string; status: string | null; telegram: string | null; specs: string[]; avatar: string | null; phone: string | null };
+  projects: { id: string; title: string; city: string | null }[];
+}) {
+  const [editing, setEditing] = useState(false);
+  const [form, setForm] = useState({ name: master.name, telegram: master.telegram || "", phone: master.phone || "", specs: master.specs.join(", "), avatar: master.avatar || "" });
+
+  if (editing) {
+    return (
+      <form className="space-y-2" onSubmit={(e) => { e.preventDefault(); setEditing(false); }}>
+        <div className="flex items-center gap-3 mb-2">
+          {form.avatar ? <img src={form.avatar} alt="" className="size-12 rounded-xl object-cover" /> : <span className="size-12 rounded-xl bg-stone-700 grid place-items-center text-lg">{form.name[0]}</span>}
+          <input value={form.avatar} onChange={(e) => setForm({ ...form, avatar: e.target.value })} placeholder="URL аватара" className="flex-1 rounded bg-stone-900 px-2 py-1 text-xs" />
+        </div>
+        <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full rounded bg-stone-900 px-2 py-1 text-sm" />
+        <input value={form.telegram} onChange={(e) => setForm({ ...form, telegram: e.target.value })} placeholder="@telegram" className="w-full rounded bg-stone-900 px-2 py-1 text-sm" />
+        <input value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="Телефон" className="w-full rounded bg-stone-900 px-2 py-1 text-sm" />
+        <input value={form.specs} onChange={(e) => setForm({ ...form, specs: e.target.value })} placeholder="Специальности через запятую" className="w-full rounded bg-stone-900 px-2 py-1 text-sm" />
+        <div className="flex gap-2">
+          <button type="submit" className="flex-1 rounded bg-white text-stone-950 py-1 text-sm">Сохранить</button>
+          <button type="button" onClick={() => setEditing(false)} className="px-3 text-sm text-stone-400">Отмена</button>
+        </div>
+      </form>
+    );
+  }
+
+  return (
+    <>
+      <div className="flex items-center gap-3 mb-3">
+        {master.avatar ? <img src={master.avatar} alt="" className="size-12 rounded-xl object-cover" /> : <span className="size-12 rounded-xl bg-stone-700 grid place-items-center text-lg">{master.name[0]}</span>}
+        <div className="flex-1">
+          <div className="font-semibold">{master.name}</div>
+          <div className="text-xs text-stone-500">{master.specs.join(", ") || "—"}</div>
+        </div>
+        <button type="button" onClick={() => setEditing(true)} className="text-xs text-stone-400 hover:text-white">✎</button>
+      </div>
+      {master.telegram && <a href={`https://t.me/${master.telegram.replace("@", "")}`} className="text-sm text-blue-400 block mb-2">{master.telegram}</a>}
+      {master.phone && <a href={`tel:${master.phone}`} className="text-sm text-stone-400 block mb-3">{master.phone}</a>}
+      <div className="text-xs text-stone-500 mb-2">Объекты ({projects.length})</div>
+      {projects.map((p) => <div key={p.id} className="text-sm py-1">{p.title} · {p.city}</div>)}
+    </>
   );
 }
 
