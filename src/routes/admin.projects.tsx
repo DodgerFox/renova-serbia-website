@@ -287,6 +287,7 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
           )}
           <div className="text-sm text-stone-400 mb-3">{project.city ?? "—"} · {project.address ?? ""}</div>
           <div className="text-xs text-stone-500 mb-2">{project.start_date ?? "—"} → {project.end_date ?? "—"}</div>
+          <PhotoSlider projectId={project.id} />
           {project.estimate && <div className="text-sm mb-3 whitespace-pre-line">{project.estimate}</div>}
           <div className="text-xs text-stone-500 mb-2">Мастера ({assigned.length})</div>
           <div className="space-y-2 mb-4">
@@ -315,6 +316,52 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
       {master && (
         <MasterCard master={master} projects={masterProjects} />
       )}
+    </div>
+  );
+}
+
+function PhotoSlider({ projectId }: { projectId: string }) {
+  const [photos, setPhotos] = useState<string[]>([]);
+  const [current, setCurrent] = useState(0);
+  const [uploading, setUploading] = useState(false);
+
+  async function handleUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploading(true);
+    const reader = new FileReader();
+    reader.onload = () => {
+      setPhotos((p) => [...p, reader.result as string]);
+      setUploading(false);
+    };
+    reader.readAsDataURL(file);
+  }
+
+  if (photos.length === 0) {
+    return (
+      <label className="block mb-3 p-4 rounded-lg border border-dashed border-stone-700 text-center cursor-pointer hover:border-stone-500">
+        <input type="file" accept="image/*" onChange={handleUpload} className="hidden" />
+        <span className="text-xs text-stone-500">{uploading ? "Загрузка..." : "+ Добавить фото"}</span>
+      </label>
+    );
+  }
+
+  return (
+    <div className="mb-3 relative">
+      <img src={photos[current]} alt="" className="w-full h-40 object-cover rounded-lg" />
+      {photos.length > 1 && (
+        <>
+          <button type="button" onClick={() => setCurrent((c) => (c - 1 + photos.length) % photos.length)} className="absolute left-2 top-1/2 -translate-y-1/2 size-6 rounded-full bg-black/50 text-white text-xs">‹</button>
+          <button type="button" onClick={() => setCurrent((c) => (c + 1) % photos.length)} className="absolute right-2 top-1/2 -translate-y-1/2 size-6 rounded-full bg-black/50 text-white text-xs">›</button>
+          <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1">
+            {photos.map((_, i) => <span key={i} className={`size-1.5 rounded-full ${i === current ? "bg-white" : "bg-white/40"}`} />)}
+          </div>
+        </>
+      )}
+      <label className="absolute top-2 right-2 size-6 rounded-full bg-black/50 text-white text-xs grid place-items-center cursor-pointer">
+        <input type="file" accept="image/*" onChange={handleUpload} className="hidden" />
+        +
+      </label>
     </div>
   );
 }
