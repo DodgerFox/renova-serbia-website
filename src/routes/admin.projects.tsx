@@ -146,7 +146,6 @@ function ProjectsList() {
                   return (
                     <button key={p.id} type="button" onClick={async () => { 
                       setSelected({ type: "project", id: p.id }); 
-                      window.history.pushState({}, "", `/admin/projects/${p.id}`); 
                       const map = mapInstance.current; 
                       console.log("map:", !!map, "lat:", p.lat, "lng:", p.lng);
                       if (!map) { console.log("no map"); return; }
@@ -339,11 +338,19 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
                 </div>
                 <div className="grid grid-cols-2 gap-2 text-xs">
                   <div><span className="text-stone-500">Мастер:</span> {master?.name ?? "—"}</div>
-                  <div><span className="text-stone-500">Статус:</span> {w.status}</div>
-                  <div><span className="text-stone-500">Мастеру:</span> {w.rate ?? "—"}€</div>
-                  <div><span className="text-stone-500">Сумма:</span> {w.client_amount ?? "—"}€</div>
-                  <div><span className="text-stone-500">Старт:</span> {w.start_date ?? "—"}</div>
-                  <div><span className="text-stone-500">Дедлайн:</span> {w.deadline ?? "—"}</div>
+                  <select defaultValue={w.status} onChange={(e) => saveWorkItemFn({ data: { id: w.id, project_id: project.id, status: e.target.value } })} className="bg-stone-900 rounded px-1 text-xs">
+                    <option value="planned">Планируется</option>
+                    <option value="active">В работе</option>
+                    <option value="done">Готово</option>
+                  </select>
+                  <input type="number" defaultValue={w.rate ?? ""} placeholder="Мастеру €" onBlur={(e) => saveWorkItemFn({ data: { id: w.id, project_id: project.id, rate: Number(e.target.value) } })} className="bg-stone-900 rounded px-1 text-xs" />
+                  <input type="number" defaultValue={w.client_amount ?? ""} placeholder="Сумма €" onBlur={(e) => saveWorkItemFn({ data: { id: w.id, project_id: project.id, client_amount: Number(e.target.value) } })} className="bg-stone-900 rounded px-1 text-xs" />
+                  <input type="date" defaultValue={w.start_date ?? ""} onBlur={(e) => saveWorkItemFn({ data: { id: w.id, project_id: project.id, start_date: e.target.value } })} className="bg-stone-900 rounded px-1 text-xs [color-scheme:dark]" />
+                  <input type="date" defaultValue={w.deadline ?? ""} onBlur={(e) => saveWorkItemFn({ data: { id: w.id, project_id: project.id, deadline: e.target.value } })} className="bg-stone-900 rounded px-1 text-xs [color-scheme:dark]" />
+                </div>
+                <div className="flex gap-2 text-xs">
+                  <label className="flex items-center gap-1"><input type="checkbox" className="rounded" /> Предоплата 50%</label>
+                  <label className="flex items-center gap-1"><input type="checkbox" className="rounded" /> Постоплата</label>
                 </div>
                 <textarea defaultValue={w.description ?? ""} placeholder="Описание" onBlur={(e) => saveWorkItemFn({ data: { id: w.id, project_id: project.id, description: e.target.value } })} rows={2} className="w-full rounded bg-stone-900 px-2 py-1 text-sm resize-none" />
                 <WorkPhotos workId={w.id} />
