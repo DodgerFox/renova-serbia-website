@@ -146,6 +146,7 @@ function ProjectsList() {
                   return (
                     <button key={p.id} type="button" onClick={async () => { 
                       setSelected({ type: "project", id: p.id }); 
+                      window.history.pushState({}, "", `/admin/projects/${p.id}`); 
                       const map = mapInstance.current; 
                       console.log("map:", !!map, "lat:", p.lat, "lng:", p.lng);
                       if (!map) { console.log("no map"); return; }
@@ -322,46 +323,40 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
             </>
           )}
           <PhotoSlider projectId={project.id} initialPhotos={(project as { photos?: string }).photos} />
-          {project.estimate && <div className="text-sm mb-3 whitespace-pre-line">{project.estimate}</div>}
           {works.length > 0 && (
-            <div className="mb-4">
-              <div className="text-xs text-stone-500 mb-2">Работы ({works.length})</div>
-              <div className="space-y-1">
-                {works.map((w) => {
-                  const master = masters.find((m) => m.id === w.master_id);
-                  const statusColor = w.status === "done" ? "bg-emerald-400" : w.status === "active" ? "bg-blue-400" : "bg-stone-500";
-                  return (
-                    <div key={w.id} className="flex items-center gap-2 text-sm">
-                      <span className={`size-2 rounded-full ${statusColor}`} />
-                      <span className="flex-1 truncate">{w.description || master?.name || "—"}</span>
-                      <span className="text-xs text-stone-500">{w.client_amount ? `${w.client_amount}€` : ""}</span>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
+            <Widget title="Работы" count={works.length}>
+              {works.map((w) => {
+                const master = masters.find((m) => m.id === w.master_id);
+                const statusColor = w.status === "done" ? "bg-emerald-400" : w.status === "active" ? "bg-blue-400" : "bg-stone-500";
+                return (
+                  <div key={w.id} className="flex items-center gap-2 py-1 text-sm">
+                    <span className={`size-2 rounded-full ${statusColor}`} />
+                    <span className="flex-1 truncate">{w.description || master?.name || "—"}</span>
+                    <span className="text-xs text-stone-500">{w.client_amount ? `${w.client_amount}€` : ""}</span>
+                  </div>
+                );
+              })}
+            </Widget>
           )}
-          <div className="text-xs text-stone-500 mb-2">Мастера ({assigned.length})</div>
-          <div className="space-y-2 mb-4">
+          <Widget title="Мастера" count={assigned.length}>
             {assigned.map((m) => (
-              <div key={m.id} className="flex items-center gap-2">
-                {m.avatar ? <img src={m.avatar} alt="" className="size-7 rounded-full object-cover" /> : <span className="size-7 rounded-full bg-stone-700 grid place-items-center text-xs">{m.name[0]}</span>}
-                <span className="text-sm">{m.name}</span>
-                {m.telegram && <a href={`https://t.me/${m.telegram.replace("@", "")}`} className="text-xs text-blue-400 ml-auto">{m.telegram}</a>}
+              <div key={m.id} className="flex items-center gap-2 py-1">
+                {m.avatar ? <img src={m.avatar} alt="" className="size-6 rounded-full object-cover" /> : <span className="size-6 rounded-full bg-stone-700 grid place-items-center text-xs">{m.name[0]}</span>}
+                <span className="text-sm flex-1">{m.name}</span>
+                {m.telegram && <a href={`https://t.me/${m.telegram.replace("@", "")}`} className="text-xs text-blue-400">{m.telegram}</a>}
               </div>
             ))}
-          </div>
-          <div className="text-xs text-stone-500 mb-2">События ({projectEvents.length})</div>
-          <div className="space-y-1 mb-4">
+          </Widget>
+          <Widget title="События" count={projectEvents.length}>
             {projectEvents.map((e, i) => (
-              <div key={i} className="flex items-center gap-2 text-sm">
+              <div key={i} className="flex items-center gap-2 py-1 text-sm">
                 <span className="size-2 rounded-full bg-blue-400" />
                 <span className="flex-1 truncate">{e.title}</span>
                 <span className="text-xs text-stone-500">{e.date}</span>
               </div>
             ))}
-            {projectEvents.length === 0 && <div className="text-xs text-stone-500">Нет событий</div>}
-          </div>
+            {projectEvents.length === 0 && <div className="text-xs text-stone-500 py-1">Нет событий</div>}
+          </Widget>
         </>
       )}
       {master && (
