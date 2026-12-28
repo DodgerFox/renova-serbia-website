@@ -109,7 +109,17 @@ function ProjectsList() {
         <Link to="/admin/projects/new" className="text-xs px-3 py-1.5 rounded-full bg-white text-stone-950 font-medium">+ Объект</Link>
       </header>
       <div className="flex flex-1 min-h-0">
-        <div ref={mapRef} className="w-[55%]" />
+        <div ref={mapRef} className="w-[55%] relative">
+          <div className="absolute top-3 left-3 z-10">
+            <input
+              type="text"
+              placeholder="Поиск объекта..."
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              className="w-56 rounded-lg bg-stone-900/90 border border-stone-700 px-3 py-2 text-sm placeholder:text-stone-500 focus:outline-none focus:border-stone-500"
+            />
+          </div>
+        </div>
         <div className="w-[45%] flex flex-col min-h-0 bg-[#111] border-l border-stone-800/50 overflow-y-auto p-3 space-y-3">
           <div className="flex items-center gap-2 shrink-0">
             <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="text-xs rounded-full bg-stone-800 border-0 px-3 py-1 text-stone-300">
