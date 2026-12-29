@@ -439,10 +439,12 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
             ) : (
               <>
                 {projectEvents.map((e, i) => (
-                  <div key={i} className="flex items-center gap-2 py-1 text-sm">
+                  <div key={i} className="flex items-center gap-2 py-1 text-sm group">
                     <span className="size-2 rounded-full bg-blue-400" />
                     <span className="flex-1 truncate">{e.title}</span>
                     <span className="text-xs text-stone-500">{e.date}</span>
+                    <button type="button" className="opacity-0 group-hover:opacity-100 text-xs text-stone-400 hover:text-white">✎</button>
+                    <button type="button" className="opacity-0 group-hover:opacity-100 text-xs text-red-400 hover:text-red-300">×</button>
                   </div>
                 ))}
                 {works.filter((w) => w.start_date || w.deadline).map((w) => (
