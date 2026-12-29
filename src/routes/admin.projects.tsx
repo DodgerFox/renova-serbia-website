@@ -492,11 +492,16 @@ function PhotoSlider({ projectId, initialPhotos }: { projectId: string; initialP
   const [uploading, setUploading] = useState(false);
 
   async function savePhotos(newPhotos: string[]) {
-    await fetch("/api/admin/projects", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id: projectId, photos: JSON.stringify(newPhotos) }),
-    });
+    try {
+      const res = await fetch("/api/admin/projects", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: projectId, photos: JSON.stringify(newPhotos) }),
+      });
+      if (!res.ok) console.error("Failed to save photos");
+    } catch (e) {
+      console.error("Save photos error:", e);
+    }
   }
 
   async function handleUpload(e: React.ChangeEvent<HTMLInputElement>) {
