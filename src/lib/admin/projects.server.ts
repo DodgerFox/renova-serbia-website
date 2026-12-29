@@ -31,22 +31,40 @@ export type Master = {
 
 export async function listProjects(): Promise<Project[]> {
   const sql = await getSql();
-  return sql<Project>`
-    select id, title, address, city, lat, lng, estimate, start_date, end_date,
-           status, notes, master_ids, photos, created_at, updated_at
-    from projects
-    order by updated_at desc
-  `;
+  try {
+    return await sql<Project>`
+      select id, title, address, city, lat, lng, estimate, start_date, end_date,
+             status, notes, master_ids, photos, created_at, updated_at
+      from projects
+      order by updated_at desc
+    `;
+  } catch {
+    return sql<Project>`
+      select id, title, address, city, lat, lng, estimate, start_date, end_date,
+             status, notes, master_ids, created_at, updated_at
+      from projects
+      order by updated_at desc
+    `;
+  }
 }
 
 export async function getProject(id: string): Promise<Project | null> {
   const sql = await getSql();
-  const rows = await sql<Project>`
-    select id, title, address, city, lat, lng, estimate, start_date, end_date,
-           status, notes, master_ids, photos, created_at, updated_at
-    from projects where id = ${id}
-  `;
-  return rows[0] ?? null;
+  try {
+    const rows = await sql<Project>`
+      select id, title, address, city, lat, lng, estimate, start_date, end_date,
+             status, notes, master_ids, photos, created_at, updated_at
+      from projects where id = ${id}
+    `;
+    return rows[0] ?? null;
+  } catch {
+    const rows = await sql<Project>`
+      select id, title, address, city, lat, lng, estimate, start_date, end_date,
+             status, notes, master_ids, created_at, updated_at
+      from projects where id = ${id}
+    `;
+    return rows[0] ?? null;
+  }
 }
 
 export async function upsertProject(p: Partial<Project> & { title: string; photos?: string }): Promise<string> {

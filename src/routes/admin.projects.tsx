@@ -515,16 +515,15 @@ function PhotoSlider({ projectId, initialPhotos }: { projectId: string; initialP
     const files = e.target.files;
     if (!files?.length) return;
     setUploading(true);
-    const newPhotos: string[] = [];
+    const newUrls: string[] = [];
     for (const file of Array.from(files)) {
-      const data = await new Promise<string>((resolve) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result as string);
-        reader.readAsDataURL(file);
-      });
-      newPhotos.push(data);
+      const form = new FormData();
+      form.append("file", file);
+      const res = await fetch("/api/admin/upload", { method: "POST", body: form });
+      const { url } = await res.json();
+      if (url) newUrls.push(url);
     }
-    const updated = [...photos, ...newPhotos];
+    const updated = [...photos, ...newUrls];
     setPhotos(updated);
     await savePhotos(updated);
     setUploading(false);
