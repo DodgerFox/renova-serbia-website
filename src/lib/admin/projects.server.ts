@@ -84,7 +84,7 @@ export async function upsertProject(p: Partial<Project> & { title: string; photo
       ${p.notes ?? null}, ${p.master_ids ?? []}, ${p.photos ?? null}, now()
     )
     on conflict (id) do update set
-      title = coalesce(excluded.title, projects.title),
+      title = case when excluded.title = '' then projects.title else coalesce(excluded.title, projects.title) end,
       address = coalesce(excluded.address, projects.address),
       city = coalesce(excluded.city, projects.city),
       lat = coalesce(excluded.lat, projects.lat),
