@@ -326,21 +326,12 @@ export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView
           <h2 className="font-display text-4xl font-bold">{lang === "ru" ? "До и после" : lang === "sr" ? "Pre i posle" : "Before and after"}</h2>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {[
-              { src: "/photos/before-after-1.jpg", alt: lang === "ru" ? "Комната до и после покраски" : lang === "sr" ? "Soba pre i posle" : "Room before and after", title: lang === "ru" ? "Красносельское" : "Krasnoselskoe" },
-              { src: "/photos/before-after-2.jpg", alt: lang === "ru" ? "Прихожая до и после" : lang === "sr" ? "Hodnik pre i posle" : "Hallway before and after", title: lang === "ru" ? "Динская" : "Dinskaya" },
-              { src: "/photos/before-after-1.jpg", alt: lang === "ru" ? "Студия под аренду" : lang === "sr" ? "Studio za izdavanje" : "Rental studio", title: lang === "ru" ? "Студия под аренду" : lang === "sr" ? "Studio za izdavanje" : "Rental studio" },
+              { src: "/photos/portfolio/krasnoselskoe/1. Красносельское/001.jpg", title: lang === "ru" ? "Красносельское" : "Krasnoselskoe" },
+              { src: "/photos/portfolio/dinskaya/2. Динская/001.jpg", title: lang === "ru" ? "Динская" : "Dinskaya" },
+              { src: "/photos/portfolio/studio/3. Студия под аренду/1.jpg", title: lang === "ru" ? "Студия под аренду" : lang === "sr" ? "Studio za izdavanje" : "Rental studio" },
             ].map((item) => (
               <figure key={item.title} className="overflow-hidden rounded-card border border-line">
-                <img
-                  src={item.src}
-                  srcSet={beforeAfterSrcSet(item.src)}
-                  sizes={beforeAfterSizes}
-                  alt={item.alt}
-                  width={1492}
-                  height={2000}
-                  className="h-auto w-full"
-                  loading="lazy"
-                />
+                <img src={item.src} alt={item.title} className="h-64 w-full object-cover" loading="lazy" />
                 <figcaption className="p-3 text-sm font-medium">{item.title}</figcaption>
               </figure>
             ))}
