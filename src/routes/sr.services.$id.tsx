@@ -18,6 +18,6 @@ export const Route = createFileRoute("/sr/services/$id")({
 });
 
 function Page() {
-  const { cards, id } = Route.useLoaderData();
-  return <ServiceLanding lang="sr" id={id} articles={cards} />;
+  const { cards, id, copy } = Route.useLoaderData();
+  return <ServiceLanding lang="sr" id={id} articles={cards} copy={copy} />;
 }

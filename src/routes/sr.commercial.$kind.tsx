@@ -15,6 +15,6 @@ export const Route = createFileRoute("/sr/commercial/$kind")({
 });
 
 function Page() {
-  const { cards, kind } = Route.useLoaderData();
-  return <CommercialLanding lang="sr" id={kind} articles={cards} />;
+  const data = Route.useLoaderData();
+  return <CommercialLanding lang="sr" id={data.kind} articles={data.cards} view={data} />;
 }

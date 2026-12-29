@@ -24,5 +24,21 @@ export const getServiceData = createServerFn({ method: "GET" })
       return article ? [articleCardView(article, data.lang)] : [];
     });
     const head = serviceHead(data.lang, new URL(getRequestUrl()).origin, data.id);
-    return { head, cards };
+    // Only this page's copy goes to the browser, not every service in all three languages.
+    return { head, cards, copy: services[data.id][data.lang] };
+  });
+
+/** Services hub: head tags plus the short labels of the commercial landings linked from the hub. */
+export const getServicesHubData = createServerFn({ method: "GET" })
+  .validator((input: unknown): Lang => (input === "en" || input === "sr" ? input : "ru"))
+  .handler(async ({ data: lang }) => {
+    const [{ servicesHubHead }, { landings }] = await Promise.all([
+      import("@/data/services-hub"),
+      import("@/data/commercial"),
+    ]);
+    const { commercialKinds } = await import("@/data/commercial-paths");
+    return {
+      head: servicesHubHead(lang, new URL(getRequestUrl()).origin),
+      commercial: commercialKinds.map((kind) => ({ kind, label: landings[kind][lang].nav })),
+    };
   });

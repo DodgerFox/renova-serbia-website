@@ -1,17 +1,23 @@
 import { useEffect } from "react";
 import { ArrowUpRight, Calculator } from "lucide-react";
 import { Contacts } from "@/components/renova/home";
-import { commercialPath } from "@/data/commercial-paths";
+import { commercialPath, type CommercialKind } from "@/data/commercial-paths";
 import { photoCreditLabel } from "@/data/photo-credits";
 import { serviceCard, serviceIds, serviceNav, servicePath, servicesHubPath, servicesLabel } from "@/data/service-paths";
 import { servicesHubCopy } from "@/data/services-hub";
-import { serviceUi } from "@/data/services";
+import { serviceUi } from "@/data/service-ui";
 import type { Lang } from "@/data/site";
 
 const langs: Lang[] = ["ru", "en", "sr"];
 const homeOf: Record<Lang, string> = { ru: "/", en: "/en", sr: "/sr" };
 
-export function ServicesHub({ lang }: { lang: Lang }) {
+export function ServicesHub({
+  lang,
+  commercial,
+}: {
+  lang: Lang;
+  commercial: { kind: CommercialKind; label: string }[];
+}) {
   const copy = servicesHubCopy[lang];
   const ui = serviceUi[lang];
 
@@ -88,6 +94,18 @@ export function ServicesHub({ lang }: { lang: Lang }) {
             {ui.commercial}
             <ArrowUpRight className="size-4" aria-hidden="true" />
           </a>
+          <ul className="mt-1 flex flex-wrap gap-2" aria-label={ui.commercial}>
+            {commercial.map(({ kind, label }) => (
+              <li key={kind}>
+                <a
+                  href={commercialPath(lang, kind)}
+                  className="inline-flex min-h-11 items-center rounded-full border border-line bg-cream px-4 text-sm font-semibold transition-colors hover:border-ink"
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section className="border-y border-line bg-sand/60">

@@ -1,20 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { createServerFn } from "@tanstack/react-start";
-import { getRequestUrl } from "@tanstack/react-start/server";
 import { ServicesHub } from "@/components/renova/services-hub";
-
-// The hub copy and SEO live on the server so they stay out of the shared browser bundle.
-const getHubHead = createServerFn({ method: "GET" }).handler(async () => {
-  const { servicesHubHead } = await import("@/data/services-hub");
-  return servicesHubHead("sr", new URL(getRequestUrl()).origin);
-});
+import { getServicesHubData } from "@/lib/services-data";
 
 export const Route = createFileRoute("/sr/services/")({
-  loader: () => getHubHead(),
-  head: ({ loaderData }) => loaderData ?? { meta: [] },
+  loader: () => getServicesHubData({ data: "sr" }),
+  head: ({ loaderData }) => loaderData?.head ?? { meta: [] },
   component: Page,
 });
 
 function Page() {
-  return <ServicesHub lang="sr" />;
+  const { commercial } = Route.useLoaderData();
+  return <ServicesHub lang="sr" commercial={commercial} />;
 }

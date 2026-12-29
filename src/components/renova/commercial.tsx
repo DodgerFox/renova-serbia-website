@@ -3,9 +3,9 @@ import { useEffect, useState } from "react";
 import { ArrowUpRight, Check, Phone } from "lucide-react";
 import { CommercialEstimator } from "@/components/renova/commercial-estimate";
 import { ContactModal, Contacts, Request, type RequestKinds } from "@/components/renova/home";
-import { commercialUi, landings } from "@/data/commercial";
-import { commercialKinds, commercialPath, type LandingId } from "@/data/commercial-paths";
-import { heroSizes, srcSet } from "@/data/commercial-seo";
+import type { CommercialUi, LandingCopy } from "@/data/commercial";
+import { commercialKinds, commercialPath, type CommercialKind, type LandingId } from "@/data/commercial-paths";
+import { heroSizes, srcSet } from "@/data/landing-images";
 import { categories, getArticlePath, type ArticleCardView } from "@/data/journal";
 import { contactCopy, type Lang } from "@/data/site";
 
@@ -13,9 +13,24 @@ const langs: Lang[] = ["ru", "en", "sr"];
 const homeOf: Record<Lang, string> = { ru: "/", en: "/en", sr: "/sr" };
 const sectionTitle = "font-display text-[clamp(1.75rem,7vw,2.25rem)] font-bold leading-tight break-words";
 
-export function CommercialLanding({ lang, id, articles }: { lang: Lang; id: LandingId; articles: ArticleCardView[] }) {
-  const copy = landings[id][lang];
-  const ui = commercialUi[lang];
+export type CommercialView = {
+  copy: LandingCopy;
+  ui: CommercialUi;
+  kindCards: Record<CommercialKind, { nav: string; image: string; lead: string }>;
+};
+
+export function CommercialLanding({
+  lang,
+  id,
+  articles,
+  view,
+}: {
+  lang: Lang;
+  id: LandingId;
+  articles: ArticleCardView[];
+  view: CommercialView;
+}) {
+  const { copy, ui, kindCards } = view;
   const [contactOpen, setContactOpen] = useState(false);
   const [savedQuote, setSavedQuote] = useState<string | null>(null);
 
@@ -46,7 +61,7 @@ export function CommercialLanding({ lang, id, articles }: { lang: Lang; id: Land
                 aria-current={key === id ? "page" : undefined}
                 className={key === id ? "font-semibold text-ink" : "transition-colors hover:text-ink"}
               >
-                {key === "hub" ? ui.hub : landings[key][lang].nav}
+                {key === "hub" ? ui.hub : kindCards[key].nav}
               </a>
             ))}
           </nav>
@@ -166,7 +181,7 @@ export function CommercialLanding({ lang, id, articles }: { lang: Lang; id: Land
               <p className="mt-3 max-w-xl text-muted">{ui.typesLead}</p>
               <ul className="mt-10 grid gap-4 md:grid-cols-3">
                 {commercialKinds.map((kind) => {
-                  const item = landings[kind][lang];
+                  const item = kindCards[kind];
                   return (
                     <li key={kind}>
                       <a href={commercialPath(lang, kind)} className="flex h-full flex-col rounded-card border border-line bg-paper p-5 transition-colors hover:border-ink">
@@ -352,7 +367,7 @@ export function CommercialLanding({ lang, id, articles }: { lang: Lang; id: Land
             <div className="mt-4 flex flex-wrap gap-2">
               {others.map((kind) => (
                 <a key={kind} href={commercialPath(lang, kind)} className="inline-flex h-11 items-center rounded-full border border-line bg-cream px-4 text-sm font-semibold">
-                  {landings[kind][lang].nav}
+                  {kindCards[kind].nav}
                 </a>
               ))}
               <a href={commercialPath(lang)} className="inline-flex h-11 items-center rounded-full border border-line bg-cream px-4 text-sm font-semibold">

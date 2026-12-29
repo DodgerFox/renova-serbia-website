@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getRequestUrl } from "@tanstack/react-start/server";
 import type { Lang } from "@/data/site";
-import { isCommercialKind, type LandingId } from "@/data/commercial-paths";
+import { commercialKinds, isCommercialKind, type CommercialKind, type LandingId } from "@/data/commercial-paths";
 
 function readInput(input: unknown) {
   const raw = (input && typeof input === "object" ? input : {}) as Record<string, unknown>;
@@ -18,7 +18,7 @@ function readInput(input: unknown) {
 export const getCommercialData = createServerFn({ method: "GET" })
   .validator(readInput)
   .handler(async ({ data }) => {
-    const [{ articleCardView, getArticle }, { landings }, { commercialHead }] = await Promise.all([
+    const [{ articleCardView, getArticle }, { landings, commercialUi }, { commercialHead }] = await Promise.all([
       import("@/data/articles"),
       import("@/data/commercial"),
       import("@/data/commercial-seo"),
@@ -28,5 +28,18 @@ export const getCommercialData = createServerFn({ method: "GET" })
       return article ? [articleCardView(article, data.lang)] : [];
     });
     const head = commercialHead(data.lang, new URL(getRequestUrl()).origin, data.id);
-    return { head, cards };
+    const landing = landings[data.id][data.lang];
+    // The browser gets only this landing and the short fields needed for links to the other ones.
+    const kinds = Object.fromEntries(
+      commercialKinds.map((kind) => {
+        const item = landings[kind][data.lang];
+        return [
+          kind,
+          data.id === "hub"
+            ? { nav: item.nav, image: item.image, lead: item.lead }
+            : { nav: item.nav, image: "", lead: "" },
+        ];
+      }),
+    ) as Record<CommercialKind, { nav: string; image: string; lead: string }>;
+    return { head, cards, copy: landing, ui: commercialUi[data.lang], kindCards: kinds };
   });

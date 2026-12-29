@@ -2,19 +2,29 @@ import { useEffect, useState } from "react";
 import { ArrowUpRight, Calculator, Check, Phone } from "lucide-react";
 import { ContactModal, Contacts, Request } from "@/components/renova/home";
 import { commercialPath } from "@/data/commercial-paths";
-import { heroSizes, srcSet } from "@/data/commercial-seo";
+import { heroSizes, srcSet } from "@/data/landing-images";
 import { categories, getArticlePath, photoSrcSet, type ArticleCardView } from "@/data/journal";
 import { photoCreditLabel } from "@/data/photo-credits";
 import { serviceIds, serviceNav, servicePath, servicesHubPath, servicesLabel, type ServiceId } from "@/data/service-paths";
-import { serviceUi, services } from "@/data/services";
+import type { ServiceCopy } from "@/data/services";
+import { serviceUi } from "@/data/service-ui";
 import { contactCopy, type Lang } from "@/data/site";
 
 const langs: Lang[] = ["ru", "en", "sr"];
 const homeOf: Record<Lang, string> = { ru: "/", en: "/en", sr: "/sr" };
 const sectionTitle = "font-display text-[clamp(1.75rem,7vw,2.25rem)] font-bold leading-tight break-words";
 
-export function ServiceLanding({ lang, id, articles }: { lang: Lang; id: ServiceId; articles: ArticleCardView[] }) {
-  const copy = services[id][lang];
+export function ServiceLanding({
+  lang,
+  id,
+  articles,
+  copy,
+}: {
+  lang: Lang;
+  id: ServiceId;
+  articles: ArticleCardView[];
+  copy: ServiceCopy;
+}) {
   const ui = serviceUi[lang];
   const [contactOpen, setContactOpen] = useState(false);
   const others = serviceIds.filter((item) => item !== id);
