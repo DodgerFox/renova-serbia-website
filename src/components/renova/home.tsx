@@ -325,11 +325,11 @@ export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView
         <Estimate lang={lang} onOpenQuote={() => setQuoteOpen(true)} onLock={lockQuote} />
 
         <section className="mx-auto max-w-6xl px-5 py-16">
-          <h2 className="font-display text-4xl font-bold">{lang === "ru" ? "До и после" : lang === "sr" ? "Pre i posle" : "Before and after"}</h2>
+          <h2 className="font-display text-4xl font-bold">{lang === "ru" ? "Примеры работ" : lang === "sr" ? "Primeri radova" : "Work examples"}</h2>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {[
-              { folder: "krasnoselskoe/1. Красносельское", count: 13, title: lang === "ru" ? "Красносельское" : "Krasnoselskoe" },
-              { folder: "dinskaya/2. Динская", count: 17, title: lang === "ru" ? "Динская" : "Dinskaya" },
+              { folder: "krasnoselskoe/1. Красносельское", count: 13, title: lang === "ru" ? "Ремонт квартиры" : lang === "sr" ? "Renoviranje stana" : "Apartment renovation" },
+              { folder: "dinskaya/2. Динская", count: 17, title: lang === "ru" ? "Отделка под ключ" : lang === "sr" ? "Ključ u ruke" : "Turnkey finishing" },
               { folder: "studio/3. Студия под аренду", count: 9, title: lang === "ru" ? "Студия под аренду" : lang === "sr" ? "Studio za izdavanje" : "Rental studio" },
             ].map((item) => (
               <button key={item.title} type="button" onClick={() => setPortfolioGallery(item)} className="overflow-hidden rounded-card border border-line text-left">
