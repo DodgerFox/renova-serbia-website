@@ -32,7 +32,8 @@ function ProjectsList() {
   const [selected, setSelected] = useState<{ type: "project" | "master"; id: string } | null>(selectedId ? { type: "project", id: selectedId } : null);
   const [mapCenter, setMapCenter] = useState<[number, number]>([20.5, 44.8]);
   const [mapZoom, setMapZoom] = useState(10);
-  const [expanded, setExpanded] = useState<"projects" | "masters" | "events" | null>(null);
+  const [notifications, setNotifications] = useState<{ id: string; text: string; type: string; workId?: string }[]>([]);
+  const [showNotifs, setShowNotifs] = useState(false);
   const mapRef = useRef<HTMLDivElement>(null);
   const mapInstance = useRef<import("maplibre-gl").Map | null>(null);
 
@@ -108,6 +109,23 @@ function ProjectsList() {
           />
         </div>
         <Link to="/admin/services" className="text-xs px-3 py-1.5 rounded-full bg-stone-800/80 hover:bg-stone-700">Услуги</Link>
+        <div className="relative">
+          <button type="button" onClick={() => setShowNotifs(!showNotifs)} className="size-8 rounded-full bg-stone-800/80 hover:bg-stone-700 grid place-items-center relative">
+            🔔
+            {notifications.length > 0 && <span className="absolute -top-1 -right-1 size-4 rounded-full bg-red-500 text-[10px] grid place-items-center">{notifications.length}</span>}
+          </button>
+          {showNotifs && (
+            <div className="absolute right-0 top-10 w-72 bg-stone-900 border border-stone-700 rounded-xl p-2 shadow-xl z-50">
+              {notifications.length === 0 && <div className="text-xs text-stone-500 p-2">Нет уведомлений</div>}
+              {notifications.map((n) => (
+                <div key={n.id} className="p-2 text-sm border-b border-stone-800 last:border-0">
+                  <div>{n.text}</div>
+                  {n.type === "prepay" && <button type="button" onClick={() => { setNotifications((ns) => ns.filter((x) => x.id !== n.id)); }} className="text-xs text-emerald-400 mt-1">Получена ✓</button>}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
         <Link to="/admin/projects/new" className="text-xs px-3 py-1.5 rounded-full bg-white text-stone-950 font-medium">+ Объект</Link>
       </header>
       <div className="flex flex-1 min-h-0">
@@ -213,6 +231,14 @@ function ProjectsList() {
         </div>
       </div>
       {showAdd && <AddModal projects={projects} masters={masters} onClose={() => setShowAdd(false)} />}
+      <div className="fixed bottom-4 left-4 space-y-2 z-50">
+        {notifications.slice(0, 3).map((n) => (
+          <div key={n.id} className="bg-stone-900 border border-stone-700 rounded-xl p-3 shadow-xl max-w-xs animate-slide-in">
+            <div className="text-sm">{n.text}</div>
+            <button type="button" onClick={() => setNotifications((ns) => ns.filter((x) => x.id !== n.id))} className="text-xs text-stone-400 mt-1">Закрыть</button>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
