@@ -28,7 +28,14 @@ function ProjectsList() {
   const [tab, setTab] = useState<"projects" | "masters">("projects");
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
-  const [showAdd, setShowAdd] = useState(false);
+  const [allWorks, setAllWorks] = useState<{ master_id: string | null; status: string; start_date: string | null; deadline: string | null }[]>([]);
+  
+  useEffect(() => {
+    // Load works for all projects to determine busy masters
+    Promise.all(projects.map((p) => listWorkItemsFn({ data: p.id }))).then((results) => {
+      setAllWorks(results.flat());
+    });
+  }, [projects]);
   const [selected, setSelected] = useState<{ type: "project" | "master"; id: string } | null>(selectedId ? { type: "project", id: selectedId } : null);
   const [mapCenter, setMapCenter] = useState<[number, number]>([20.5, 44.8]);
   const [mapZoom, setMapZoom] = useState(10);
@@ -199,7 +206,8 @@ function ProjectsList() {
               {(expanded === null || expanded === "masters") && (
               <Widget title="Мастера" count={filteredMasters.length} onAdd={() => setShowAdd(true)} expanded={expanded === "masters"} onToggle={() => setExpanded(expanded === "masters" ? null : "masters")}>
                 {filteredMasters.slice(0, 5).map((m: { id: string; name: string; status: string | null; telegram: string | null; specs: string[]; avatar: string | null; city: string | null }) => {
-                  const isBusy = projects.some((p) => p.master_ids?.includes(m.id) && p.status === "active");
+                  const now = new Date();
+                  const isBusy = allWorks.some((w) => w.master_id === m.id && w.status === "active" && w.start_date && w.deadline && new Date(w.start_date) <= now && new Date(w.deadline) >= now);
                   const statusColor = isBusy ? "bg-red-400" : m.status === "Доступен" ? "bg-emerald-400" : "bg-amber-400";
                   return (
                     <button key={m.id} type="button" onClick={() => setSelected({ type: "master", id: m.id })} className="flex items-center gap-3 py-2 hover:bg-stone-800/30 rounded-lg px-1 -mx-1 w-full text-left">
