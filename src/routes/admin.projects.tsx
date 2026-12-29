@@ -30,6 +30,7 @@ function ProjectsList() {
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [allWorks, setAllWorks] = useState<{ master_id: string | null; status: string; start_date: string | null; deadline: string | null }[]>([]);
   const [showAdd, setShowAdd] = useState(false);
+  const [paymentWork, setPaymentWork] = useState<{ id: string; amount: number; title: string } | null>(null);
   
   useEffect(() => {
     // Load works for all projects to determine busy masters
@@ -162,7 +163,7 @@ function ProjectsList() {
           </div>
 
           {selected ? (
-            <DetailCard selected={selected} projects={projects} masters={masters} events={events} onClose={() => setSelected(null)} />
+            <DetailCard selected={selected} projects={projects} masters={masters} events={events} onClose={() => setSelected(null)} onPayment={setPaymentWork} />
           ) : (
             <>
               {(expanded === null || expanded === "projects") && (
@@ -290,12 +291,13 @@ function Widget({ title, count, onAdd, expanded, onToggle, children }: { title: 
   );
 }
 
-function DetailCard({ selected, projects, masters, events, onClose }: {
+function DetailCard({ selected, projects, masters, events, onClose, onPayment }: {
   selected: { type: "project" | "master"; id: string };
   projects: { id: string; title: string; city: string | null; status: string; address: string | null; estimate: string | null; start_date: string | null; end_date: string | null; master_ids: string[]; lat: number | null; lng: number | null }[];
   masters: { id: string; name: string; status: string | null; telegram: string | null; specs: string[]; avatar: string | null; phone: string | null }[];
   events: { type: string; title: string; date: string; projectId?: string }[];
   onClose: () => void;
+  onPayment: (w: { id: string; amount: number; title: string } | null) => void;
 }) {
   const project = selected.type === "project" ? projects.find((p) => p.id === selected.id) : null;
   const master = selected.type === "master" ? masters.find((m) => m.id === selected.id) : null;
@@ -305,7 +307,6 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
   const [showActions, setShowActions] = useState(false);
   const [action, setAction] = useState<"work" | "event" | "master" | null>(null);
   const [editing, setEditing] = useState(false);
-  const [paymentWork, setPaymentWork] = useState<{ id: string; amount: number; title: string } | null>(null);
   const [showCalendar, setShowCalendar] = useState(false);
   const [works, setWorks] = useState<{ id: string; master_id: string | null; client_amount: number | null; status: string; description: string | null; rate: number | null; start_date: string | null; deadline: string | null }[]>([]);
   const workMasters = masters.filter((m) => works.some((w) => w.master_id === m.id) || project?.master_ids?.includes(m.id));
@@ -449,7 +450,7 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
                       <div className="text-xs text-stone-500">{master?.name ?? "—"}</div>
                     </div>
                     <span className="relative text-xs font-medium text-stone-300">{w.client_amount ? `${w.client_amount}€` : ""}</span>
-                    <button type="button" onClick={(e) => { e.stopPropagation(); setPaymentWork({ id: w.id, amount: w.client_amount ?? 0, title: service?.name || w.description || "Работа" }); }} className="relative size-6 rounded-full bg-stone-700 hover:bg-stone-600 grid place-items-center text-xs">⋮</button>
+                    <button type="button" onClick={(e) => { e.stopPropagation(); onPayment({ id: w.id, amount: w.client_amount ?? 0, title: service?.name || w.description || "Работа" }); }} className="relative size-6 rounded-full bg-stone-700 hover:bg-stone-600 grid place-items-center text-xs">⋮</button>
                   </button>
                 );
               })}
