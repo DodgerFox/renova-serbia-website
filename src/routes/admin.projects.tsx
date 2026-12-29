@@ -245,6 +245,24 @@ function ProjectsList() {
         </div>
       </div>
       {showAdd && <AddModal projects={projects} masters={masters} onClose={() => setShowAdd(false)} />}
+      {paymentWork && (
+        <div className="fixed inset-0 bg-black/60 grid place-items-center z-50" onClick={() => setPaymentWork(null)}>
+          <form className="bg-stone-900 rounded-xl p-4 w-72 space-y-3" onClick={(e) => e.stopPropagation()} onSubmit={async (e) => {
+            e.preventDefault();
+            const amount = Number(new FormData(e.currentTarget).get("amount"));
+            await savePaymentFn({ data: { work_item_id: paymentWork.id, type: "payment", amount, date: new Date().toISOString().split("T")[0], note: `Получение выплаты: ${paymentWork.title}` } });
+            setPaymentWork(null);
+          }}>
+            <div className="font-medium">Получение выплаты</div>
+            <div className="text-xs text-stone-400">{paymentWork.title} · Сумма: {paymentWork.amount}€</div>
+            <input name="amount" type="number" placeholder="Сумма €" required className="w-full rounded bg-stone-800 px-3 py-2 text-sm" />
+            <div className="flex gap-2">
+              <button type="submit" className="flex-1 rounded bg-white text-stone-950 py-2 text-sm font-medium">Сохранить</button>
+              <button type="button" onClick={() => setPaymentWork(null)} className="px-3 text-sm text-stone-400">Отмена</button>
+            </div>
+          </form>
+        </div>
+      )}
       <div className="fixed bottom-4 left-4 space-y-2 z-50">
         {notifications.slice(0, 3).map((n) => (
           <div key={n.id} className="bg-stone-900 border border-stone-700 rounded-xl p-3 shadow-xl max-w-xs animate-slide-in">
@@ -287,7 +305,7 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
   const [showActions, setShowActions] = useState(false);
   const [action, setAction] = useState<"work" | "event" | "master" | null>(null);
   const [editing, setEditing] = useState(false);
-  const [selectedWork, setSelectedWork] = useState<string | null>(null);
+  const [paymentWork, setPaymentWork] = useState<{ id: string; amount: number; title: string } | null>(null);
   const [showCalendar, setShowCalendar] = useState(false);
   const [works, setWorks] = useState<{ id: string; master_id: string | null; client_amount: number | null; status: string; description: string | null; rate: number | null; start_date: string | null; deadline: string | null }[]>([]);
   const workMasters = masters.filter((m) => works.some((w) => w.master_id === m.id) || project?.master_ids?.includes(m.id));
@@ -431,6 +449,7 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
                       <div className="text-xs text-stone-500">{master?.name ?? "—"}</div>
                     </div>
                     <span className="relative text-xs font-medium text-stone-300">{w.client_amount ? `${w.client_amount}€` : ""}</span>
+                    <button type="button" onClick={(e) => { e.stopPropagation(); setPaymentWork({ id: w.id, amount: w.client_amount ?? 0, title: service?.name || w.description || "Работа" }); }} className="relative size-6 rounded-full bg-stone-700 hover:bg-stone-600 grid place-items-center text-xs">⋮</button>
                   </button>
                 );
               })}
