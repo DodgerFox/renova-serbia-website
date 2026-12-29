@@ -307,6 +307,7 @@ function DetailCard({ selected, projects, masters, events, onClose, onPayment }:
   const [showActions, setShowActions] = useState(false);
   const [action, setAction] = useState<"work" | "event" | "master" | null>(null);
   const [editing, setEditing] = useState(false);
+  const [selectedWork, setSelectedWork] = useState<string | null>(null);
   const [showCalendar, setShowCalendar] = useState(false);
   const [works, setWorks] = useState<{ id: string; master_id: string | null; client_amount: number | null; status: string; description: string | null; rate: number | null; start_date: string | null; deadline: string | null }[]>([]);
   const workMasters = masters.filter((m) => works.some((w) => w.master_id === m.id) || project?.master_ids?.includes(m.id));
