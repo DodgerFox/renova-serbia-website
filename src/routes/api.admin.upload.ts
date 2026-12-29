@@ -32,9 +32,7 @@ export const Route = createFileRoute("/api/admin/upload")({
           ContentType: file.type,
         }));
 
-        const url = process.env.S3_PUBLIC_URL 
-          ? `${process.env.S3_PUBLIC_URL}/${key}`
-          : `${process.env.S3_ENDPOINT}/${bucket}/${key}`;
+        const url = `/api/admin/files/${key.replace("uploads/", "")}`;
 
         return Response.json({ url });
       },
