@@ -34,6 +34,7 @@ function ProjectsList() {
   const [mapZoom, setMapZoom] = useState(10);
   const [notifications, setNotifications] = useState<{ id: string; text: string; type: string; workId?: string }[]>([]);
   const [showNotifs, setShowNotifs] = useState(false);
+  const [expanded, setExpanded] = useState<"projects" | "masters" | "events" | null>(null);
   const mapRef = useRef<HTMLDivElement>(null);
   const mapInstance = useRef<import("maplibre-gl").Map | null>(null);
 
