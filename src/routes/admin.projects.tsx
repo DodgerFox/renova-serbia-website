@@ -258,7 +258,10 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
   }
 
   useEffect(() => {
-    if (project?.id) listWorkItemsFn({ data: project.id }).then(setWorks);
+    if (project?.id) {
+      listWorkItemsFn({ data: project.id }).then(setWorks);
+      listServicesFn().then(setServices);
+    }
   }, [project?.id]);
 
   return (
@@ -369,12 +372,16 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
             <Widget title="Работы" count={works.length}>
               {works.map((w) => {
                 const master = masters.find((m) => m.id === w.master_id);
-                const statusColor = w.status === "done" ? "bg-emerald-400" : w.status === "active" ? "bg-blue-400" : "bg-stone-500";
+                const service = services.find((s) => s.id === (w as { service_id?: string }).service_id);
+                const progress = w.start_date && w.deadline ? Math.min(100, Math.max(0, Math.round(((Date.now() - new Date(w.start_date).getTime()) / (new Date(w.deadline).getTime() - new Date(w.start_date).getTime())) * 100))) : 0;
                 return (
-                  <button key={w.id} type="button" onClick={() => setSelectedWork(w.id)} className="flex items-center gap-2 py-1 text-sm w-full text-left hover:bg-stone-800/30 rounded px-1 -mx-1">
-                    <span className={`size-2 rounded-full ${statusColor}`} />
-                    <span className="flex-1 truncate">{w.description || master?.name || "—"}</span>
-                    <span className="text-xs text-stone-500">{w.client_amount ? `${w.client_amount}€` : ""}</span>
+                  <button key={w.id} type="button" onClick={() => setSelectedWork(w.id)} className="relative flex items-center gap-2 py-2 text-sm w-full text-left rounded overflow-hidden">
+                    <div className="absolute inset-0 bg-blue-500/20" style={{ width: `${progress}%` }} />
+                    <div className="relative flex-1 min-w-0">
+                      <div className="font-medium truncate">{service?.name || w.description || "Работа"}</div>
+                      <div className="text-xs text-stone-500">{master?.name ?? "—"}</div>
+                    </div>
+                    <span className="relative text-xs text-stone-400">{w.client_amount ? `${w.client_amount}€` : ""}</span>
                   </button>
                 );
               })}
