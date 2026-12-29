@@ -274,7 +274,6 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
             )}
             <div className="flex gap-1 shrink-0">
               <button type="button" onClick={() => setEditing(!editing)} className="size-7 rounded-full bg-stone-700 hover:bg-stone-600 grid place-items-center text-xs" title="Редактировать">✎</button>
-              {mapsUrl && <a href={mapsUrl} target="_blank" rel="noopener" className="size-7 rounded-full bg-stone-700 hover:bg-stone-600 grid place-items-center text-xs" title="Маршрут">↗</a>}
               <button type="button" onClick={() => setShowActions(!showActions)} className="size-7 rounded-full bg-stone-700 hover:bg-stone-600 grid place-items-center text-xs">⋮</button>
             </div>
           </div>
@@ -318,7 +317,10 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
             </>
           ) : (
             <>
-              <div className="text-sm text-stone-400 mb-3">{project.city ?? "—"} · {project.address ?? ""}</div>
+              <div className="flex items-center gap-2 mb-3">
+                <div className="text-sm text-stone-400 truncate flex-1">{project.city ?? "—"} · {(project.address ?? "").split(",")[0]}</div>
+                {mapsUrl && <a href={mapsUrl} target="_blank" rel="noopener" className="text-xs text-blue-400 shrink-0">Маршрут ↗</a>}
+              </div>
               <div className="text-xs text-stone-500 mb-2">{project.start_date ?? "—"} → {project.end_date ?? "—"}</div>
               {project.estimate && <div className="text-sm mb-3 whitespace-pre-line">{project.estimate}</div>}
             </>
