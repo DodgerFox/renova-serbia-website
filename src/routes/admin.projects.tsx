@@ -321,7 +321,7 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
                 <div className="text-sm text-stone-400 truncate flex-1">{project.city ?? "—"} · {(project.address ?? "").split(",")[0]}</div>
                 {mapsUrl && <a href={mapsUrl} target="_blank" rel="noopener" className="text-xs text-blue-400 shrink-0">Маршрут ↗</a>}
               </div>
-              <div className="text-xs text-stone-500 mb-2">{project.start_date ?? "—"} → {project.end_date ?? "—"}</div>
+              <Timeline start={project.start_date} end={project.end_date} />
               {project.estimate && <div className="text-sm mb-3 whitespace-pre-line">{project.estimate}</div>}
             </>
           )}
@@ -425,6 +425,30 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
       {master && (
         <MasterCard master={master} projects={masterProjects} />
       )}
+    </div>
+  );
+}
+
+function Timeline({ start, end }: { start: string | null; end: string | null }) {
+  if (!start || !end) return <div className="text-xs text-stone-500 mb-2">{start ?? "—"} → {end ?? "—"}</div>;
+  const startDate = new Date(start);
+  const endDate = new Date(end);
+  const now = new Date();
+  const total = endDate.getTime() - startDate.getTime();
+  const elapsed = Math.max(0, Math.min(total, now.getTime() - startDate.getTime()));
+  const progress = total > 0 ? Math.round((elapsed / total) * 100) : 0;
+  const daysLeft = Math.ceil((endDate.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
+
+  return (
+    <div className="mb-3">
+      <div className="flex justify-between text-xs text-stone-500 mb-1">
+        <span>{start}</span>
+        <span className={daysLeft < 0 ? "text-red-400" : daysLeft < 7 ? "text-amber-400" : ""}>{daysLeft < 0 ? "Завершено" : `${daysLeft} дн.`}</span>
+        <span>{end}</span>
+      </div>
+      <div className="h-1.5 bg-stone-800 rounded-full overflow-hidden">
+        <div className={`h-full rounded-full ${progress >= 100 ? "bg-emerald-400" : "bg-blue-400"}`} style={{ width: `${progress}%` }} />
+      </div>
     </div>
   );
 }
