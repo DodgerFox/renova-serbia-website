@@ -268,7 +268,9 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
 }) {
   const project = selected.type === "project" ? projects.find((p) => p.id === selected.id) : null;
   const master = selected.type === "master" ? masters.find((m) => m.id === selected.id) : null;
-  const assigned = project ? masters.filter((m) => project.master_ids?.includes(m.id)) : [];
+  const workMasterIds = works.map((w) => w.master_id).filter(Boolean) as string[];
+  const allMasterIds = [...new Set([...(project?.master_ids ?? []), ...workMasterIds])];
+  const assigned = project ? masters.filter((m) => allMasterIds.includes(m.id)) : [];
   const masterProjects = master ? projects.filter((p) => p.master_ids?.includes(master.id)) : [];
   const projectEvents = project ? events.filter((e) => e.title.includes(project.title)) : [];
   const [showActions, setShowActions] = useState(false);
