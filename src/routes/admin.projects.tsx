@@ -1,5 +1,4 @@
 import { createFileRoute, redirect, Link, Outlet, useRouterState } from "@tanstack/react-router";
-import { getMasterPrices } from "@/lib/admin/master-prices";
 import { useEffect, useRef, useState } from "react";
 
 export const Route = createFileRoute("/admin/projects")({
@@ -618,8 +617,8 @@ function MasterCard({ master, projects }: {
       </div>
       {master.telegram && <a href={`https://t.me/${master.telegram.replace("@", "")}`} className="text-sm text-blue-400 block mb-2">{master.telegram}</a>}
       {master.phone && <a href={`tel:${master.phone}`} className="text-sm text-stone-400 block mb-3">{master.phone}</a>}
-      {getMasterPrices(master.name) && (
-        <div className="text-xs text-stone-400 mb-3 whitespace-pre-line bg-stone-800/50 rounded p-2">{getMasterPrices(master.name)}</div>
+      {master.prices && (
+        <div className="text-xs text-stone-400 mb-3 whitespace-pre-line bg-stone-800/50 rounded p-2">{master.prices}</div>
       )}
       <div className="text-xs text-stone-500 mb-2">Объекты ({projects.length})</div>
       {projects.map((p) => <div key={p.id} className="text-sm py-1">{p.title} · {p.city}</div>)}

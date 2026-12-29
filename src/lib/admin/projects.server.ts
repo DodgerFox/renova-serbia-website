@@ -136,6 +136,7 @@ export async function fetchMasters(): Promise<Master[]> {
       avatar,
       category: props["Категория"]?.select?.name ?? null,
       telegram: props["Telegram"]?.rich_text?.[0]?.plain_text ?? null,
+      prices: props["Цены"]?.rich_text?.[0]?.plain_text ?? null,
     };
   });
 }
