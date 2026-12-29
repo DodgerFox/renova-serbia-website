@@ -594,10 +594,11 @@ function PhotoSlider({ projectId, initialPhotos }: { projectId: string; initialP
 }
 
 function MasterCard({ master, projects }: {
-  master: { id: string; name: string; status: string | null; telegram: string | null; specs: string[]; avatar: string | null; phone: string | null };
-  projects: { id: string; title: string; city: string | null }[];
+  master: { id: string; name: string; status: string | null; telegram: string | null; specs: string[]; avatar: string | null; phone: string | null; prices?: string };
+  projects: { id: string; title: string; city: string | null; start_date?: string | null }[];
 }) {
   const [editing, setEditing] = useState(false);
+  const [showCal, setShowCal] = useState(false);
   const [form, setForm] = useState({ name: master.name, telegram: master.telegram || "", phone: master.phone || "", specs: master.specs.join(", "), avatar: master.avatar || "" });
 
   if (editing) {
@@ -634,8 +635,22 @@ function MasterCard({ master, projects }: {
       {master.prices && (
         <div className="text-xs text-stone-400 mb-3 whitespace-pre-line bg-stone-800/50 rounded p-2">{master.prices}</div>
       )}
-      <div className="text-xs text-stone-500 mb-2">Объекты ({projects.length})</div>
-      {projects.map((p) => <div key={p.id} className="text-sm py-1">{p.title} · {p.city}</div>)}
+      <div className="flex items-center justify-between mb-2">
+        <span className="text-xs text-stone-500">Работы ({projects.length})</span>
+        <button type="button" onClick={() => setShowCal(!showCal)} className="text-xs text-stone-400 hover:text-white">{showCal ? "Список" : "Календарь"}</button>
+      </div>
+      {showCal ? (
+        <div className="grid grid-cols-7 gap-1 text-xs mb-3">
+          {["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"].map((d) => <div key={d} className="text-center text-stone-500">{d}</div>)}
+          {Array.from({ length: 31 }, (_, i) => {
+            const day = i + 1;
+            const hasWork = projects.some((p) => p.start_date?.endsWith(`-${String(day).padStart(2, "0")}`));
+            return <div key={day} className={`text-center py-1 rounded ${hasWork ? "bg-emerald-500/30" : ""}`}>{day}</div>;
+          })}
+        </div>
+      ) : (
+        projects.map((p) => <div key={p.id} className="text-sm py-1">{p.title} · {p.city}</div>)
+      )}
     </>
   );
 }
