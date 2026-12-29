@@ -268,9 +268,7 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
 }) {
   const project = selected.type === "project" ? projects.find((p) => p.id === selected.id) : null;
   const master = selected.type === "master" ? masters.find((m) => m.id === selected.id) : null;
-  const workMasterIds = works.map((w) => w.master_id).filter(Boolean) as string[];
-  const allMasterIds = [...new Set([...(project?.master_ids ?? []), ...workMasterIds])];
-  const assigned = project ? masters.filter((m) => allMasterIds.includes(m.id)) : [];
+  const assigned = project ? masters.filter((m) => project.master_ids?.includes(m.id)) : [];
   const masterProjects = master ? projects.filter((p) => p.master_ids?.includes(master.id)) : [];
   const projectEvents = project ? events.filter((e) => e.title.includes(project.title)) : [];
   const [showActions, setShowActions] = useState(false);
@@ -279,6 +277,7 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
   const [selectedWork, setSelectedWork] = useState<string | null>(null);
   const [showCalendar, setShowCalendar] = useState(false);
   const [works, setWorks] = useState<{ id: string; master_id: string | null; client_amount: number | null; status: string; description: string | null; rate: number | null; start_date: string | null; deadline: string | null }[]>([]);
+  const workMasters = masters.filter((m) => works.some((w) => w.master_id === m.id) || project?.master_ids?.includes(m.id));
   const [services, setServices] = useState<{ id: string; name: string }[]>([]);
   const mapsUrl = project?.lat && project?.lng ? `https://www.google.com/maps/dir/?api=1&destination=${project.lat},${project.lng}` : null;
 
@@ -416,8 +415,8 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
               })}
             </Widget>
           )}
-          <Widget title="Мастера" count={assigned.length}>
-            {assigned.map((m) => (
+          <Widget title="Мастера" count={workMasters.length}>
+            {workMasters.map((m) => (
               <div key={m.id} className="flex items-center gap-2 py-1">
                 {m.avatar ? <img src={m.avatar} alt="" className="size-6 rounded-full object-cover" /> : <span className="size-6 rounded-full bg-stone-700 grid place-items-center text-xs">{m.name[0]}</span>}
                 <span className="text-sm flex-1">{m.name}</span>
