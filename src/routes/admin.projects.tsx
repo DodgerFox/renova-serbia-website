@@ -55,10 +55,10 @@ function ProjectsList() {
     m.name.toLowerCase().includes(q) || m.specs.some((s) => s.toLowerCase().includes(q)) || (m.telegram ?? "").toLowerCase().includes(q)
   );
 
-  const events = projects
-    .filter((p: { start_date: string | null; status: string }) => p.start_date && p.status === "planned")
-    .map((p: { title: string; start_date: string }) => ({ type: "start" as const, title: `Старт: ${p.title}`, date: p.start_date }))
-    .sort((a: { date: string }, b: { date: string }) => a.date.localeCompare(b.date));
+  const events = [
+    ...projects.filter((p: { start_date: string | null; status: string }) => p.start_date && p.status === "planned").map((p: { title: string; start_date: string }) => ({ type: "start" as const, title: `Старт: ${p.title}`, date: p.start_date })),
+    ...allWorks.filter((w) => w.deadline).map((w) => ({ type: "deadline" as const, title: `Дедлайн работы`, date: w.deadline! })),
+  ].sort((a, b) => a.date.localeCompare(b.date));
 
   useEffect(() => {
     if (!mapRef.current) return;
@@ -208,7 +208,7 @@ function ProjectsList() {
               <Widget title="Мастера" count={filteredMasters.length} onAdd={() => setShowAdd(true)} expanded={expanded === "masters"} onToggle={() => setExpanded(expanded === "masters" ? null : "masters")}>
                 {filteredMasters.slice(0, 5).map((m: { id: string; name: string; status: string | null; telegram: string | null; specs: string[]; avatar: string | null; city: string | null }) => {
                   const now = new Date();
-                  const isBusy = allWorks.some((w) => w.master_id === m.id && w.status === "active" && w.start_date && w.deadline && new Date(w.start_date) <= now && new Date(w.deadline) >= now);
+                  const isBusy = allWorks.some((w) => w.master_id === m.id && w.start_date && w.deadline && new Date(w.start_date) <= now && new Date(w.deadline) >= now);
                   const statusColor = isBusy ? "bg-red-400" : m.status === "Доступен" ? "bg-emerald-400" : "bg-amber-400";
                   return (
                     <button key={m.id} type="button" onClick={() => setSelected({ type: "master", id: m.id })} className="flex items-center gap-3 py-2 hover:bg-stone-800/30 rounded-lg px-1 -mx-1 w-full text-left">
@@ -424,7 +424,7 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
                 const service = services.find((s) => s.id === (w as { service_id?: string }).service_id);
                 const progress = w.start_date && w.deadline ? Math.min(100, Math.max(0, Math.round(((Date.now() - new Date(w.start_date).getTime()) / (new Date(w.deadline).getTime() - new Date(w.start_date).getTime())) * 100))) : 0;
                 return (
-                  <button key={w.id} type="button" onClick={() => setSelectedWork(w.id)} className="relative flex items-center gap-2 py-2 px-2 text-sm w-full text-left rounded-lg overflow-hidden bg-stone-800/30">
+                  <button key={w.id} type="button" onClick={() => setSelectedWork(w.id)} className="relative flex items-center gap-2 py-2 px-2 text-sm w-full text-left rounded-lg overflow-hidden bg-stone-800/30 mb-2">
                     <div className="absolute inset-y-0 left-0 bg-gradient-to-r from-emerald-500/30 to-emerald-400/10" style={{ width: `${progress}%` }} />
                     <div className="relative flex-1 min-w-0">
                       <div className="font-medium truncate">{service?.name || w.description || "Работа"}</div>
