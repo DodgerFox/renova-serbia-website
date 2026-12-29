@@ -345,9 +345,9 @@ export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView
                 <button type="button" onClick={() => setPortfolioGallery(null)}>✕</button>
               </div>
               <div className="flex-1 flex items-center justify-center" onClick={(e) => e.stopPropagation()}>
-                <button type="button" onClick={() => setPhotoIdx((i) => Math.max(0, i - 1))} className="p-4 text-white text-2xl">←</button>
+                <button type="button" onClick={() => setPhotoIdx((i) => (i - 1 + portfolioGallery.count) % portfolioGallery.count)} className="p-4 text-white text-2xl">←</button>
                 <img src={`/photos/portfolio/${portfolioGallery.folder}/${portfolioGallery.folder.includes("studio") ? photoIdx + 1 : String(photoIdx + 1).padStart(3, "0")}.webp`} alt="" className="max-h-[70vh] max-w-[80vw] object-contain" />
-                <button type="button" onClick={() => setPhotoIdx((i) => Math.min(portfolioGallery.count - 1, i + 1))} className="p-4 text-white text-2xl">→</button>
+                <button type="button" onClick={() => setPhotoIdx((i) => (i + 1) % portfolioGallery.count)} className="p-4 text-white text-2xl">→</button>
               </div>
               <div className="flex gap-2 p-4 overflow-x-auto justify-center">
                 {Array.from({ length: portfolioGallery.count }, (_, i) => (
