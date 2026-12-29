@@ -76,7 +76,7 @@ export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView
   const [quoteOpen, setQuoteOpen] = useState(false);
   const [savedQuote, setSavedQuote] = useState<string | null>(null);
   const [notice, setNotice] = useState(false);
-  const [gallery, setGallery] = useState<{ folder: string; count: number; title: string } | null>(null);
+  const [portfolioGallery, setPortfolioGallery] = useState<{ folder: string; count: number; title: string } | null>(null);
   const [photoIdx, setPhotoIdx] = useState(0);
   const [contactMessage, setContactMessage] = useState<string | null>(null);
   const copy = ui[lang];
@@ -332,27 +332,27 @@ export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView
               { folder: "dinskaya/2. Динская", count: 17, title: lang === "ru" ? "Динская" : "Dinskaya" },
               { folder: "studio/3. Студия под аренду", count: 9, title: lang === "ru" ? "Студия под аренду" : lang === "sr" ? "Studio za izdavanje" : "Rental studio" },
             ].map((item) => (
-              <button key={item.title} type="button" onClick={() => setGallery(item)} className="overflow-hidden rounded-card border border-line text-left">
+              <button key={item.title} type="button" onClick={() => setPortfolioGallery(item)} className="overflow-hidden rounded-card border border-line text-left">
                 <img src={`/photos/portfolio/${item.folder}/${item.folder.includes("studio") ? "1" : "001"}.webp`} alt={item.title} className="h-64 w-full object-cover" loading="lazy" />
                 <div className="p-3 text-sm font-medium">{item.title} · {item.count} фото</div>
               </button>
             ))}
           </div>
-          {gallery && (
-            <div className="fixed inset-0 z-50 bg-black/90 flex flex-col" onClick={() => setGallery(null)}>
+          {portfolioGallery && (
+            <div className="fixed inset-0 z-50 bg-black/90 flex flex-col" onClick={() => setPortfolioGallery(null)}>
               <div className="flex justify-between p-4 text-white">
-                <span>{gallery.title}</span>
-                <button type="button" onClick={() => setGallery(null)}>✕</button>
+                <span>{portfolioGallery.title}</span>
+                <button type="button" onClick={() => setPortfolioGallery(null)}>✕</button>
               </div>
               <div className="flex-1 flex items-center justify-center" onClick={(e) => e.stopPropagation()}>
                 <button type="button" onClick={() => setPhotoIdx((i) => Math.max(0, i - 1))} className="p-4 text-white text-2xl">←</button>
-                <img src={`/photos/portfolio/${gallery.folder}/${gallery.folder.includes("studio") ? photoIdx + 1 : String(photoIdx + 1).padStart(3, "0")}.webp`} alt="" className="max-h-[70vh] max-w-[80vw] object-contain" />
-                <button type="button" onClick={() => setPhotoIdx((i) => Math.min(gallery.count - 1, i + 1))} className="p-4 text-white text-2xl">→</button>
+                <img src={`/photos/portfolio/${portfolioGallery.folder}/${portfolioGallery.folder.includes("studio") ? photoIdx + 1 : String(photoIdx + 1).padStart(3, "0")}.webp`} alt="" className="max-h-[70vh] max-w-[80vw] object-contain" />
+                <button type="button" onClick={() => setPhotoIdx((i) => Math.min(portfolioGallery.count - 1, i + 1))} className="p-4 text-white text-2xl">→</button>
               </div>
               <div className="flex gap-2 p-4 overflow-x-auto justify-center">
-                {Array.from({ length: gallery.count }, (_, i) => (
+                {Array.from({ length: portfolioGallery.count }, (_, i) => (
                   <button key={i} type="button" onClick={() => setPhotoIdx(i)} className={`size-16 shrink-0 rounded overflow-hidden border-2 ${i === photoIdx ? "border-white" : "border-transparent"}`}>
-                    <img src={`/photos/portfolio/${gallery.folder}/${gallery.folder.includes("studio") ? i + 1 : String(i + 1).padStart(3, "0")}.webp`} alt="" className="size-full object-cover" />
+                    <img src={`/photos/portfolio/${portfolioGallery.folder}/${portfolioGallery.folder.includes("studio") ? i + 1 : String(i + 1).padStart(3, "0")}.webp`} alt="" className="size-full object-cover" />
                   </button>
                 ))}
               </div>
