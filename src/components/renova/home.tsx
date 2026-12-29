@@ -326,9 +326,9 @@ export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView
           <h2 className="font-display text-4xl font-bold">{lang === "ru" ? "До и после" : lang === "sr" ? "Pre i posle" : "Before and after"}</h2>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {[
-              { src: "/photos/portfolio/krasnoselskoe/1. Красносельское/001.jpg", title: lang === "ru" ? "Красносельское" : "Krasnoselskoe" },
-              { src: "/photos/portfolio/dinskaya/2. Динская/001.jpg", title: lang === "ru" ? "Динская" : "Dinskaya" },
-              { src: "/photos/portfolio/studio/3. Студия под аренду/1.jpg", title: lang === "ru" ? "Студия под аренду" : lang === "sr" ? "Studio za izdavanje" : "Rental studio" },
+              { src: "/photos/portfolio/krasnoselskoe/1. Красносельское/001.webp", title: lang === "ru" ? "Красносельское" : "Krasnoselskoe" },
+              { src: "/photos/portfolio/dinskaya/2. Динская/001.webp", title: lang === "ru" ? "Динская" : "Dinskaya" },
+              { src: "/photos/portfolio/studio/3. Студия под аренду/1.webp", title: lang === "ru" ? "Студия под аренду" : lang === "sr" ? "Studio za izdavanje" : "Rental studio" },
             ].map((item) => (
               <figure key={item.title} className="overflow-hidden rounded-card border border-line">
                 <img src={item.src} alt={item.title} className="h-64 w-full object-cover" loading="lazy" />
