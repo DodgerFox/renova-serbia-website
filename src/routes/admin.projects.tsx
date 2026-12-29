@@ -375,13 +375,13 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
                 const service = services.find((s) => s.id === (w as { service_id?: string }).service_id);
                 const progress = w.start_date && w.deadline ? Math.min(100, Math.max(0, Math.round(((Date.now() - new Date(w.start_date).getTime()) / (new Date(w.deadline).getTime() - new Date(w.start_date).getTime())) * 100))) : 0;
                 return (
-                  <button key={w.id} type="button" onClick={() => setSelectedWork(w.id)} className="relative flex items-center gap-2 py-2 text-sm w-full text-left rounded overflow-hidden">
-                    <div className="absolute inset-0 bg-blue-500/20" style={{ width: `${progress}%` }} />
+                  <button key={w.id} type="button" onClick={() => setSelectedWork(w.id)} className="relative flex items-center gap-2 py-2 px-2 text-sm w-full text-left rounded-lg overflow-hidden bg-stone-800/30">
+                    <div className="absolute inset-y-0 left-0 bg-gradient-to-r from-emerald-500/30 to-emerald-400/10" style={{ width: `${progress}%` }} />
                     <div className="relative flex-1 min-w-0">
                       <div className="font-medium truncate">{service?.name || w.description || "Работа"}</div>
                       <div className="text-xs text-stone-500">{master?.name ?? "—"}</div>
                     </div>
-                    <span className="relative text-xs text-stone-400">{w.client_amount ? `${w.client_amount}€` : ""}</span>
+                    <span className="relative text-xs font-medium text-stone-300">{w.client_amount ? `${w.client_amount}€` : ""}</span>
                   </button>
                 );
               })}
@@ -448,13 +448,13 @@ function Timeline({ start, end }: { start: string | null; end: string | null }) 
 
   return (
     <div className="mb-3">
-      <div className="flex justify-between text-xs text-stone-500 mb-1">
+      <div className="flex justify-between text-[10px] text-stone-500 mb-1">
         <span>{start}</span>
-        <span className={daysLeft < 0 ? "text-red-400" : daysLeft < 7 ? "text-amber-400" : ""}>{daysLeft < 0 ? "Завершено" : `${daysLeft} дн.`}</span>
+        <span className={daysLeft < 0 ? "text-red-400" : daysLeft < 7 ? "text-amber-400" : "text-emerald-400"}>{daysLeft < 0 ? "Завершено" : `${daysLeft} дн.`}</span>
         <span>{end}</span>
       </div>
-      <div className="h-1.5 bg-stone-800 rounded-full overflow-hidden">
-        <div className={`h-full rounded-full ${progress >= 100 ? "bg-emerald-400" : "bg-blue-400"}`} style={{ width: `${progress}%` }} />
+      <div className="h-2 bg-stone-800 rounded-full overflow-hidden flex">
+        <div className="h-full bg-gradient-to-r from-emerald-500 to-emerald-400" style={{ width: `${Math.min(progress, 100)}%` }} />
       </div>
     </div>
   );
