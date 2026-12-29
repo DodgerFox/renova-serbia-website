@@ -324,22 +324,24 @@ export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView
 
         <section className="mx-auto max-w-6xl px-5 py-16">
           <h2 className="font-display text-4xl font-bold">{lang === "ru" ? "До и после" : lang === "sr" ? "Pre i posle" : "Before and after"}</h2>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2">
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {[
-              { src: "/photos/before-after-1.jpg", alt: lang === "ru" ? "Комната до и после покраски и укладки пола" : lang === "sr" ? "Soba pre i posle krečenja i poda" : "Room before and after paint and flooring" },
-              { src: "/photos/before-after-2.jpg", alt: lang === "ru" ? "Прихожая до и после ремонта" : lang === "sr" ? "Hodnik pre i posle renoviranja" : "Hallway before and after renovation" },
+              { src: "/photos/before-after-1.jpg", alt: lang === "ru" ? "Комната до и после покраски" : lang === "sr" ? "Soba pre i posle" : "Room before and after", title: lang === "ru" ? "Красносельское" : "Krasnoselskoe" },
+              { src: "/photos/before-after-2.jpg", alt: lang === "ru" ? "Прихожая до и после" : lang === "sr" ? "Hodnik pre i posle" : "Hallway before and after", title: lang === "ru" ? "Динская" : "Dinskaya" },
+              { src: "/photos/before-after-1.jpg", alt: lang === "ru" ? "Студия под аренду" : lang === "sr" ? "Studio za izdavanje" : "Rental studio", title: lang === "ru" ? "Студия под аренду" : lang === "sr" ? "Studio za izdavanje" : "Rental studio" },
             ].map((item) => (
-              <figure key={item.src} className="overflow-hidden rounded-card border border-line">
+              <figure key={item.title} className="overflow-hidden rounded-card border border-line">
                 <img
                   src={item.src}
                   srcSet={beforeAfterSrcSet(item.src)}
                   sizes={beforeAfterSizes}
                   alt={item.alt}
-                  width={item.src.includes("before-after-1") ? 1492 : 1494}
+                  width={1492}
                   height={2000}
                   className="h-auto w-full"
                   loading="lazy"
                 />
+                <figcaption className="p-3 text-sm font-medium">{item.title}</figcaption>
               </figure>
             ))}
           </div>
