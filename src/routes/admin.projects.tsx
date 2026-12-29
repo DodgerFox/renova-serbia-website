@@ -29,6 +29,7 @@ function ProjectsList() {
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [allWorks, setAllWorks] = useState<{ master_id: string | null; status: string; start_date: string | null; deadline: string | null }[]>([]);
+  const [showAdd, setShowAdd] = useState(false);
   
   useEffect(() => {
     // Load works for all projects to determine busy masters
