@@ -302,6 +302,12 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
               <input defaultValue={project.title} onBlur={(e) => fetch("/api/admin/projects", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: project.id, title: e.target.value }) })} className="text-lg font-semibold bg-transparent border-b border-stone-600 focus:outline-none w-full" />
             ) : (
               <div className="text-lg font-semibold">{project.title}</div>
+              <select defaultValue={project.status} onChange={(e) => fetch("/api/admin/projects", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: project.id, status: e.target.value }) })} className="text-xs bg-stone-800 rounded px-2 py-0.5 mt-1">
+                <option value="planned">Планируется</option>
+                <option value="active">В работе</option>
+                <option value="paused">На паузе</option>
+                <option value="done">Завершён</option>
+              </select>
             )}
             <div className="flex gap-1 shrink-0">
               <button type="button" onClick={() => setEditing(!editing)} className="size-7 rounded-full bg-stone-700 hover:bg-stone-600 grid place-items-center text-xs" title="Редактировать">✎</button>
