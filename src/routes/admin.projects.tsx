@@ -456,7 +456,7 @@ function DetailCard({ selected, projects, masters, events, onClose, onPayment }:
                       <div className="text-xs text-stone-500">{master?.name ?? "—"}</div>
                     </div>
                     <span className="relative text-xs font-medium text-stone-300">
-                      {w.client_amount ? `${w.client_amount - payments.filter((p) => p.work_item_id === w.id).reduce((s, p) => s + p.amount, 0)}€` : ""}
+                      {w.client_amount ? `${Number(w.client_amount) - payments.filter((p) => p.work_item_id === w.id).reduce((s, p) => s + Number(p.amount), 0)}€` : ""}
                     </span>
                     <button type="button" onClick={(e) => { e.stopPropagation(); onPayment({ id: w.id, amount: w.client_amount ?? 0, title: service?.name || w.description || "Работа" }); }} className="relative size-6 rounded-full bg-stone-700 hover:bg-stone-600 grid place-items-center text-xs">⋮</button>
                   </button>
