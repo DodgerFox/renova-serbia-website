@@ -70,29 +70,45 @@ export async function getProject(id: string): Promise<Project | null> {
 export async function upsertProject(p: Partial<Project> & { title: string; photos?: string }): Promise<string> {
   const sql = await getSql();
   const id = p.id ?? crypto.randomUUID();
-  await sql`
-    insert into projects (id, title, address, city, lat, lng, estimate, start_date, end_date, status, notes, master_ids, photos, updated_at)
-    values (
-      ${id}, ${p.title}, ${p.address ?? null}, ${p.city ?? null},
-      ${p.lat ?? null}, ${p.lng ?? null}, ${p.estimate ?? null},
-      ${p.start_date ?? null}, ${p.end_date ?? null}, ${p.status ?? "planned"},
-      ${p.notes ?? null}, ${p.master_ids ?? []}, ${p.photos ?? null}, now()
-    )
-    on conflict (id) do update set
-      title = excluded.title,
-      address = excluded.address,
-      city = excluded.city,
-      lat = excluded.lat,
-      lng = excluded.lng,
-      estimate = excluded.estimate,
-      start_date = excluded.start_date,
-      end_date = excluded.end_date,
-      status = excluded.status,
-      notes = excluded.notes,
-      master_ids = excluded.master_ids,
-      photos = coalesce(excluded.photos, projects.photos),
-      updated_at = now()
-  `;
+  try {
+    await sql`
+      insert into projects (id, title, address, city, lat, lng, estimate, start_date, end_date, status, notes, master_ids, photos, updated_at)
+      values (
+        ${id}, ${p.title}, ${p.address ?? null}, ${p.city ?? null},
+        ${p.lat ?? null}, ${p.lng ?? null}, ${p.estimate ?? null},
+        ${p.start_date ?? null}, ${p.end_date ?? null}, ${p.status ?? "planned"},
+        ${p.notes ?? null}, ${p.master_ids ?? []}, ${p.photos ?? null}, now()
+      )
+      on conflict (id) do update set
+        title = coalesce(excluded.title, projects.title),
+        address = coalesce(excluded.address, projects.address),
+        city = coalesce(excluded.city, projects.city),
+        lat = coalesce(excluded.lat, projects.lat),
+        lng = coalesce(excluded.lng, projects.lng),
+        estimate = coalesce(excluded.estimate, projects.estimate),
+        start_date = coalesce(excluded.start_date, projects.start_date),
+        end_date = coalesce(excluded.end_date, projects.end_date),
+        status = coalesce(excluded.status, projects.status),
+        notes = coalesce(excluded.notes, projects.notes),
+        master_ids = coalesce(excluded.master_ids, projects.master_ids),
+        photos = coalesce(excluded.photos, projects.photos),
+        updated_at = now()
+    `;
+  } catch {
+    await sql`
+      insert into projects (id, title, address, city, lat, lng, estimate, start_date, end_date, status, notes, master_ids, updated_at)
+      values (
+        ${id}, ${p.title}, ${p.address ?? null}, ${p.city ?? null},
+        ${p.lat ?? null}, ${p.lng ?? null}, ${p.estimate ?? null},
+        ${p.start_date ?? null}, ${p.end_date ?? null}, ${p.status ?? "planned"},
+        ${p.notes ?? null}, ${p.master_ids ?? []}, now()
+      )
+      on conflict (id) do update set
+        title = coalesce(excluded.title, projects.title),
+        address = coalesce(excluded.address, projects.address),
+        updated_at = now()
+    `;
+  }
   return id;
 }
 

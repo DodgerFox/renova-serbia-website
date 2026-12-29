@@ -218,7 +218,7 @@ function ProjectsList() {
 }
 function Widget({ title, count, onAdd, expanded, onToggle, children }: { title: string; count: number; onAdd?: () => void; expanded?: boolean; onToggle?: () => void; children: React.ReactNode }) {
   return (
-    <div className={`rounded-2xl bg-[#1a1a1a] border border-stone-800/50 p-3 ${expanded ? "flex-1 flex flex-col min-h-0" : ""}`}>
+    <div className={`rounded-xl bg-stone-900/80 backdrop-blur border border-stone-800/30 p-3 ${expanded ? "flex-1 flex flex-col min-h-0" : ""}`}>
       <div className="flex items-center justify-between mb-2 shrink-0">
         <button type="button" onClick={onToggle} className="text-sm font-medium hover:text-white">{title}</button>
         <div className="flex items-center gap-2">
@@ -265,7 +265,7 @@ function DetailCard({ selected, projects, masters, events, onClose }: {
   }, [project?.id]);
 
   return (
-    <div className="rounded-2xl bg-[#1a1a1a] border border-stone-800/50 p-4">
+    <div className="rounded-xl bg-stone-900/80 backdrop-blur border border-stone-800/30 p-4">
       <button type="button" onClick={onClose} className="text-xs text-stone-500 hover:text-white mb-3">← Назад</button>
       {project && (
         <>
