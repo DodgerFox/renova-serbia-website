@@ -1,6 +1,6 @@
 import { createFileRoute, redirect, Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { getAdminSession, listProjectsFn, getProjectFormData, saveWorkItemFn, savePaymentFn, listServicesFn, listWorkItemsFn, deleteWorkItemFn } from "@/lib/admin/admin.functions";
+import { getAdminSession, listProjectsFn, getProjectFormData, saveWorkItemFn, savePaymentFn, listServicesFn, listWorkItemsFn, deleteWorkItemFn, listPaymentsFn } from "@/lib/admin/admin.functions";
 
 export const Route = createFileRoute("/admin/projects")({
   validateSearch: (search: Record<string, unknown>) => ({ selected: search.selected as string | undefined }),
@@ -310,6 +310,7 @@ function DetailCard({ selected, projects, masters, events, onClose, onPayment }:
   const [selectedWork, setSelectedWork] = useState<string | null>(null);
   const [showCalendar, setShowCalendar] = useState(false);
   const [works, setWorks] = useState<{ id: string; master_id: string | null; client_amount: number | null; status: string; description: string | null; rate: number | null; start_date: string | null; deadline: string | null }[]>([]);
+  const [payments, setPayments] = useState<{ work_item_id: string; amount: number }[]>([]);
   const workMasters = masters.filter((m) => works.some((w) => w.master_id === m.id) || project?.master_ids?.includes(m.id));
   const [services, setServices] = useState<{ id: string; name: string }[]>([]);
   const mapsUrl = project?.lat && project?.lng ? `https://www.google.com/maps/dir/?api=1&destination=${project.lat},${project.lng}` : null;
@@ -320,7 +321,11 @@ function DetailCard({ selected, projects, masters, events, onClose, onPayment }:
 
   useEffect(() => {
     if (project?.id) {
-      listWorkItemsFn({ data: project.id }).then(setWorks);
+      listWorkItemsFn({ data: project.id }).then(async (ws) => {
+        setWorks(ws);
+        const allPayments = await Promise.all(ws.map((w) => listPaymentsFn({ data: w.id })));
+        setPayments(allPayments.flat());
+      });
       listServicesFn().then(setServices);
     }
   }, [project?.id]);
@@ -450,7 +455,9 @@ function DetailCard({ selected, projects, masters, events, onClose, onPayment }:
                       <div className="font-medium truncate">{service?.name || w.description || "Работа"}</div>
                       <div className="text-xs text-stone-500">{master?.name ?? "—"}</div>
                     </div>
-                    <span className="relative text-xs font-medium text-stone-300">{w.client_amount ? `${w.client_amount}€` : ""}</span>
+                    <span className="relative text-xs font-medium text-stone-300">
+                      {w.client_amount ? `${w.client_amount - payments.filter((p) => p.work_item_id === w.id).reduce((s, p) => s + p.amount, 0)}€` : ""}
+                    </span>
                     <button type="button" onClick={(e) => { e.stopPropagation(); onPayment({ id: w.id, amount: w.client_amount ?? 0, title: service?.name || w.description || "Работа" }); }} className="relative size-6 rounded-full bg-stone-700 hover:bg-stone-600 grid place-items-center text-xs">⋮</button>
                   </button>
                 );
