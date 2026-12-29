@@ -93,11 +93,19 @@ export async function saveWorkItem(data: Partial<WorkItem> & { project_id: strin
     values (${wid}, ${data.project_id}, ${data.room_id ?? null}, ${data.service_id ?? null}, ${data.master_id ?? null},
       ${data.rate_type ?? "m2"}, ${data.rate ?? 0}, ${data.quantity ?? 1}, ${data.client_amount ?? null},
       ${data.start_date ?? null}, ${data.deadline ?? null}, ${data.status ?? "planned"}, ${data.description ?? null}, ${data.photos ?? null})
-    on conflict (id) do update set room_id = ${data.room_id ?? null}, service_id = ${data.service_id ?? null},
-      master_id = ${data.master_id ?? null}, rate_type = ${data.rate_type ?? "m2"}, rate = ${data.rate ?? 0},
-      quantity = ${data.quantity ?? 1}, client_amount = ${data.client_amount ?? null},
-      start_date = ${data.start_date ?? null}, deadline = ${data.deadline ?? null}, status = ${data.status ?? "planned"},
-      description = ${data.description ?? null}, photos = ${data.photos ?? null}`;
+    on conflict (id) do update set 
+      room_id = coalesce(excluded.room_id, work_items.room_id), 
+      service_id = coalesce(excluded.service_id, work_items.service_id),
+      master_id = coalesce(excluded.master_id, work_items.master_id), 
+      rate_type = coalesce(excluded.rate_type, work_items.rate_type), 
+      rate = coalesce(excluded.rate, work_items.rate),
+      quantity = coalesce(excluded.quantity, work_items.quantity), 
+      client_amount = coalesce(excluded.client_amount, work_items.client_amount),
+      start_date = coalesce(excluded.start_date, work_items.start_date), 
+      deadline = coalesce(excluded.deadline, work_items.deadline), 
+      status = coalesce(excluded.status, work_items.status),
+      description = coalesce(excluded.description, work_items.description), 
+      photos = coalesce(excluded.photos, work_items.photos)`;
   const rows = await sql<WorkItem>`select * from work_items where id = ${wid}`;
   return rows[0];
 }
