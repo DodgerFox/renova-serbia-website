@@ -27,6 +27,7 @@ export type Master = {
   avatar: string | null;
   category: string | null;
   telegram: string | null;
+  prices?: string;
 };
 
 export async function listProjects(): Promise<Project[]> {
