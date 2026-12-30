@@ -591,6 +591,19 @@ function WorkPhotos({ workId }: { workId: string }) {
 function PhotoSlider({ projectId, initialPhotos }: { projectId: string; initialPhotos?: string }) {
   const [photos, setPhotos] = useState<string[]>(initialPhotos ? JSON.parse(initialPhotos) : []);
   const [uploading, setUploading] = useState(false);
+  const [preview, setPreview] = useState<number | null>(null);
+  const touchStart = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (preview === null) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowLeft") setPreview((i) => i !== null ? (i - 1 + photos.length) % photos.length : null);
+      if (e.key === "ArrowRight") setPreview((i) => i !== null ? (i + 1) % photos.length : null);
+      if (e.key === "Escape") setPreview(null);
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [preview, photos.length]);
 
   async function savePhotos(newPhotos: string[]) {
     try {
@@ -634,7 +647,7 @@ function PhotoSlider({ projectId, initialPhotos }: { projectId: string; initialP
       <div className="grid grid-cols-4 gap-1.5">
         {photos.map((src, i) => (
           <div key={i} className="relative aspect-square">
-            <img src={src} alt="" className="w-full h-full object-cover rounded-lg" />
+            <img src={src} alt="" className="w-full h-full object-cover rounded-lg cursor-pointer" onClick={() => setPreview(i)} />
             <button type="button" onClick={() => removePhoto(i)} className="absolute top-1 right-1 size-5 rounded-full bg-black/60 text-white text-xs">×</button>
           </div>
         ))}
@@ -643,6 +656,23 @@ function PhotoSlider({ projectId, initialPhotos }: { projectId: string; initialP
           <span className="text-xs text-stone-500">{uploading ? "..." : "+"}</span>
         </label>
       </div>
+      {preview !== null && (
+        <div className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center" onClick={() => setPreview(null)}
+          onTouchStart={(e) => { touchStart.current = e.touches[0].clientX; }}
+          onTouchEnd={(e) => {
+            if (touchStart.current === null) return;
+            const diff = e.changedTouches[0].clientX - touchStart.current;
+            if (diff > 50) setPreview((i) => i !== null ? (i - 1 + photos.length) % photos.length : null);
+            if (diff < -50) setPreview((i) => i !== null ? (i + 1) % photos.length : null);
+            touchStart.current = null;
+          }}>
+          <button type="button" onClick={(e) => { e.stopPropagation(); setPreview((i) => i !== null ? (i - 1 + photos.length) % photos.length : null); }} className="absolute left-4 text-white text-3xl p-2">←</button>
+          <img src={photos[preview]} alt="" className="max-w-[90vw] max-h-[90vh] object-contain" onClick={(e) => e.stopPropagation()} />
+          <button type="button" onClick={(e) => { e.stopPropagation(); setPreview((i) => i !== null ? (i + 1) % photos.length : null); }} className="absolute right-4 text-white text-3xl p-2">→</button>
+          <button type="button" onClick={() => setPreview(null)} className="absolute top-4 right-4 text-white text-2xl">✕</button>
+          <div className="absolute bottom-4 text-white text-sm">{preview + 1} / {photos.length}</div>
+        </div>
+      )}
     </div>
   );
 }
