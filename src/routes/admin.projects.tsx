@@ -407,38 +407,42 @@ function DetailCard({ selected, projects, masters, events, onClose, onPayment }:
             const w = works.find((x) => x.id === selectedWork);
             if (!w) return null;
             const master = masters.find((m) => m.id === w.master_id);
+            const workPayments = payments.filter((p) => p.work_item_id === w.id);
+            const paid = workPayments.reduce((s, p) => s + Number(p.amount), 0);
             return (
-              <div className="mb-3 p-3 rounded-lg bg-stone-800/50 space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm font-medium">{w.description || master?.name || "Работа"}</span>
-                  <div className="flex gap-1">
-                    <button type="button" onClick={async () => { await deleteWorkItemFn({ data: w.id }); setWorks((ws) => ws.filter((x) => x.id !== w.id)); setSelectedWork(null); }} className="text-xs text-red-400 hover:text-red-300">Удалить</button>
-                    <button type="button" onClick={() => setSelectedWork(null)} className="text-xs text-stone-400">✕</button>
+              <div className="fixed inset-0 bg-black/70 grid place-items-center z-50 p-4" onClick={() => setSelectedWork(null)}>
+                <div className="bg-stone-900 rounded-2xl p-5 w-full max-w-md max-h-[80vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-lg font-semibold">{w.description || master?.name || "Работа"}</span>
+                    <div className="flex gap-2">
+                      <button type="button" onClick={async () => { await deleteWorkItemFn({ data: w.id }); setWorks((ws) => ws.filter((x) => x.id !== w.id)); setSelectedWork(null); }} className="text-xs text-red-400">Удалить</button>
+                      <button type="button" onClick={() => setSelectedWork(null)} className="text-stone-400">✕</button>
+                    </div>
                   </div>
+                  <div className="grid grid-cols-2 gap-3 mb-4">
+                    <div className="text-sm"><span className="text-stone-500 text-xs block">Мастер</span>{master?.name ?? "—"}</div>
+                    <select defaultValue={w.status} onChange={(e) => saveWorkItemFn({ data: { id: w.id, project_id: project.id, status: e.target.value } })} className="bg-stone-800 rounded-lg px-3 py-2 text-sm">
+                      <option value="planned">Планируется</option>
+                      <option value="active">В работе</option>
+                      <option value="done">Готово</option>
+                    </select>
+                    <div><span className="text-stone-500 text-xs block mb-1">Мастеру €</span><input type="number" defaultValue={w.rate ?? ""} onBlur={(e) => saveWorkItemFn({ data: { id: w.id, project_id: project.id, rate: Number(e.target.value) } })} className="w-full bg-stone-800 rounded-lg px-3 py-2 text-sm" /></div>
+                    <div><span className="text-stone-500 text-xs block mb-1">Сумма €</span><input type="number" defaultValue={w.client_amount ?? ""} onBlur={(e) => saveWorkItemFn({ data: { id: w.id, project_id: project.id, client_amount: Number(e.target.value) } })} className="w-full bg-stone-800 rounded-lg px-3 py-2 text-sm" /></div>
+                    <div><span className="text-stone-500 text-xs block mb-1">Старт</span><input type="date" defaultValue={w.start_date ?? ""} onBlur={(e) => saveWorkItemFn({ data: { id: w.id, project_id: project.id, start_date: e.target.value } })} className="w-full bg-stone-800 rounded-lg px-3 py-2 text-sm [color-scheme:dark]" /></div>
+                    <div><span className="text-stone-500 text-xs block mb-1">Дедлайн</span><input type="date" defaultValue={w.deadline ?? ""} onBlur={(e) => saveWorkItemFn({ data: { id: w.id, project_id: project.id, deadline: e.target.value } })} className="w-full bg-stone-800 rounded-lg px-3 py-2 text-sm [color-scheme:dark]" /></div>
+                  </div>
+                  <div className="mb-4 p-3 rounded-lg bg-stone-800/50">
+                    <div className="text-xs text-stone-500 mb-1">Остаток: {Math.max(0, Number(w.client_amount || 0) - paid)}€ из {w.client_amount || 0}€</div>
+                    <div className="h-1.5 bg-stone-700 rounded-full overflow-hidden"><div className="h-full bg-emerald-400" style={{ width: `${w.client_amount ? Math.min(100, (paid / Number(w.client_amount)) * 100) : 0}%` }} /></div>
+                  </div>
+                  <div className="mb-4">
+                    <div className="text-xs text-stone-500 mb-2">Выплаты ({workPayments.length})</div>
+                    {workPayments.map((p, i) => <div key={i} className="text-sm py-1 flex justify-between"><span>Выплата</span><span>{p.amount}€</span></div>)}
+                    {workPayments.length === 0 && <div className="text-xs text-stone-500">Нет выплат</div>}
+                  </div>
+                  <textarea defaultValue={w.description ?? ""} placeholder="Описание" onBlur={(e) => saveWorkItemFn({ data: { id: w.id, project_id: project.id, description: e.target.value } })} rows={2} className="w-full rounded-lg bg-stone-800 px-3 py-2 text-sm resize-none mb-4" />
+                  <WorkPhotos workId={w.id} />
                 </div>
-                <div className="grid grid-cols-2 gap-2 text-xs">
-                  <div><span className="text-stone-500">Мастер:</span> {master?.name ?? "—"}</div>
-                  <select defaultValue={w.status} onChange={(e) => saveWorkItemFn({ data: { id: w.id, project_id: project.id, status: e.target.value } })} className="bg-stone-900 rounded px-1 text-xs">
-                    <option value="planned">Планируется</option>
-                    <option value="active">В работе</option>
-                    <option value="done">Готово</option>
-                  </select>
-                  <input type="number" defaultValue={w.rate ?? ""} placeholder="Мастеру €" onBlur={(e) => saveWorkItemFn({ data: { id: w.id, project_id: project.id, rate: Number(e.target.value) } })} className="bg-stone-900 rounded px-1 text-xs" />
-                  <input type="number" defaultValue={w.client_amount ?? ""} placeholder="Сумма €" onBlur={(e) => saveWorkItemFn({ data: { id: w.id, project_id: project.id, client_amount: Number(e.target.value) } })} className="bg-stone-900 rounded px-1 text-xs" />
-                  <input type="date" defaultValue={w.start_date ?? ""} onBlur={(e) => saveWorkItemFn({ data: { id: w.id, project_id: project.id, start_date: e.target.value } })} className="bg-stone-900 rounded px-1 text-xs [color-scheme:dark]" />
-                  <input type="date" defaultValue={w.deadline ?? ""} onBlur={(e) => saveWorkItemFn({ data: { id: w.id, project_id: project.id, deadline: e.target.value } })} className="bg-stone-900 rounded px-1 text-xs [color-scheme:dark]" />
-                </div>
-                <div className="flex gap-2">
-                  <select onChange={async (e) => { if (!e.target.value) return; const type = e.target.value; const amount = type === "payout" ? (w.rate ?? 0) : Math.round((w.client_amount ?? 0) / 2); await savePaymentFn({ data: { work_item_id: w.id, type, amount, date: new Date().toISOString().split("T")[0], note: `${project.title}: ${type}` } }); e.target.value = ""; }} className="flex-1 bg-stone-900 rounded px-2 py-1 text-xs">
-                    <option value="">Действие...</option>
-                    <option value="payment">Получка (предоплата)</option>
-                    <option value="postpay">Постоплата</option>
-                    <option value="partial">Промежуточная</option>
-                    <option value="payout">Выплата мастеру</option>
-                  </select>
-                </div>
-                <textarea defaultValue={w.description ?? ""} placeholder="Описание" onBlur={(e) => saveWorkItemFn({ data: { id: w.id, project_id: project.id, description: e.target.value } })} rows={2} className="w-full rounded bg-stone-900 px-2 py-1 text-sm resize-none" />
-                <WorkPhotos workId={w.id} />
               </div>
             );
           })()}
