@@ -167,7 +167,7 @@ function ProjectsList() {
           ) : (
             <>
               {(expanded === null || expanded === "projects") && (
-              <Widget title="Объекты" icon="🏢" count={filteredProjects.length} onAdd={() => setShowAdd(true)} expanded={expanded === "projects"} onToggle={() => setExpanded(expanded === "projects" ? null : "projects")}>
+              <Widget title="Объекты" icon="⌂" count={filteredProjects.length} onAdd={() => setShowAdd(true)} expanded={expanded === "projects"} onToggle={() => setExpanded(expanded === "projects" ? null : "projects")}>
                 {filteredProjects.slice(0, 5).map((p: { id: string; title: string; city: string | null; address: string | null; status: string; start_date: string | null; lat: number | null; lng: number | null; master_ids: string[] }) => {
                   const dot = p.status === "active" ? "bg-emerald-400" : p.status === "paused" ? "bg-amber-400" : p.status === "done" ? "bg-stone-600" : "bg-blue-400";
                   const assigned = masters.filter((m: { id: string }) => p.master_ids?.includes(m.id));
@@ -206,7 +206,7 @@ function ProjectsList() {
               )}
 
               {(expanded === null || expanded === "masters") && (
-              <Widget title="Мастера" icon="👷" count={filteredMasters.length} onAdd={() => setShowAdd(true)} expanded={expanded === "masters"} onToggle={() => setExpanded(expanded === "masters" ? null : "masters")}>
+              <Widget title="Мастера" icon="◉" count={filteredMasters.length} onAdd={() => setShowAdd(true)} expanded={expanded === "masters"} onToggle={() => setExpanded(expanded === "masters" ? null : "masters")}>
                 {filteredMasters.slice(0, 5).map((m: { id: string; name: string; status: string | null; telegram: string | null; specs: string[]; avatar: string | null; city: string | null }) => {
                   const now = new Date();
                   const isBusy = allWorks.some((w) => w.master_id === m.id && w.start_date && w.deadline && new Date(w.start_date) <= now && new Date(w.deadline) >= now);
@@ -228,7 +228,7 @@ function ProjectsList() {
               )}
 
               {(expanded === null || expanded === "events") && (
-              <Widget title="События" icon="📅" count={events.length} onAdd={() => setShowAdd(true)} expanded={expanded === "events"} onToggle={() => setExpanded(expanded === "events" ? null : "events")}>
+              <Widget title="События" icon="◷" count={events.length} onAdd={() => setShowAdd(true)} expanded={expanded === "events"} onToggle={() => setExpanded(expanded === "events" ? null : "events")}>
                 {events.slice(0, 5).map((e, i) => (
                   <div key={i} className="flex items-center gap-3 py-2">
                     <span className="size-2 rounded-full bg-blue-400 shrink-0" />
@@ -544,8 +544,11 @@ function Timeline({ start, end }: { start: string | null; end: string | null }) 
         <span className={daysLeft < 0 ? "text-red-400" : daysLeft < 7 ? "text-amber-400" : "text-emerald-400"}>{daysLeft < 0 ? "Завершено" : `${daysLeft} дн.`}</span>
         <span>{end}</span>
       </div>
-      <div className="h-2 bg-stone-800 rounded-full overflow-hidden flex">
-        <div className="h-full bg-gradient-to-r from-emerald-500 to-emerald-400" style={{ width: `${Math.min(progress, 100)}%` }} />
+      <div className="relative h-2 bg-stone-800 rounded-full overflow-hidden">
+        <div className="absolute inset-y-0 left-0 bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400" style={{ width: `${Math.min(progress, 100)}%` }} />
+        <div className="absolute inset-0 flex pointer-events-none">
+          {[...Array(10)].map((_, i) => <div key={i} className="flex-1 border-r border-black/20 last:border-0" />)}
+        </div>
       </div>
     </div>
   );
@@ -628,7 +631,7 @@ function PhotoSlider({ projectId, initialPhotos }: { projectId: string; initialP
 
   return (
     <div className="mb-3">
-      <div className="grid grid-cols-3 gap-2">
+      <div className="grid grid-cols-4 gap-1.5">
         {photos.map((src, i) => (
           <div key={i} className="relative aspect-square">
             <img src={src} alt="" className="w-full h-full object-cover rounded-lg" />
