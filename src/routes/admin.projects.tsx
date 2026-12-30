@@ -167,7 +167,7 @@ function ProjectsList() {
           ) : (
             <>
               {(expanded === null || expanded === "projects") && (
-              <Widget title="Объекты" count={filteredProjects.length} onAdd={() => setShowAdd(true)} expanded={expanded === "projects"} onToggle={() => setExpanded(expanded === "projects" ? null : "projects")}>
+              <Widget title="Объекты" icon="🏢" count={filteredProjects.length} onAdd={() => setShowAdd(true)} expanded={expanded === "projects"} onToggle={() => setExpanded(expanded === "projects" ? null : "projects")}>
                 {filteredProjects.slice(0, 5).map((p: { id: string; title: string; city: string | null; address: string | null; status: string; start_date: string | null; lat: number | null; lng: number | null; master_ids: string[] }) => {
                   const dot = p.status === "active" ? "bg-emerald-400" : p.status === "paused" ? "bg-amber-400" : p.status === "done" ? "bg-stone-600" : "bg-blue-400";
                   const assigned = masters.filter((m: { id: string }) => p.master_ids?.includes(m.id));
@@ -206,7 +206,7 @@ function ProjectsList() {
               )}
 
               {(expanded === null || expanded === "masters") && (
-              <Widget title="Мастера" count={filteredMasters.length} onAdd={() => setShowAdd(true)} expanded={expanded === "masters"} onToggle={() => setExpanded(expanded === "masters" ? null : "masters")}>
+              <Widget title="Мастера" icon="👷" count={filteredMasters.length} onAdd={() => setShowAdd(true)} expanded={expanded === "masters"} onToggle={() => setExpanded(expanded === "masters" ? null : "masters")}>
                 {filteredMasters.slice(0, 5).map((m: { id: string; name: string; status: string | null; telegram: string | null; specs: string[]; avatar: string | null; city: string | null }) => {
                   const now = new Date();
                   const isBusy = allWorks.some((w) => w.master_id === m.id && w.start_date && w.deadline && new Date(w.start_date) <= now && new Date(w.deadline) >= now);
@@ -228,7 +228,7 @@ function ProjectsList() {
               )}
 
               {(expanded === null || expanded === "events") && (
-              <Widget title="События" count={events.length} onAdd={() => setShowAdd(true)} expanded={expanded === "events"} onToggle={() => setExpanded(expanded === "events" ? null : "events")}>
+              <Widget title="События" icon="📅" count={events.length} onAdd={() => setShowAdd(true)} expanded={expanded === "events"} onToggle={() => setExpanded(expanded === "events" ? null : "events")}>
                 {events.slice(0, 5).map((e, i) => (
                   <div key={i} className="flex items-center gap-3 py-2">
                     <span className="size-2 rounded-full bg-blue-400 shrink-0" />
@@ -275,15 +275,18 @@ function ProjectsList() {
     </div>
   );
 }
-function Widget({ title, count, onAdd, expanded, onToggle, children }: { title: string; count: number; onAdd?: () => void; expanded?: boolean; onToggle?: () => void; children: React.ReactNode }) {
+function Widget({ title, count, icon, onAdd, expanded, onToggle, children }: { title: string; count: number; icon?: string; onAdd?: () => void; expanded?: boolean; onToggle?: () => void; children: React.ReactNode }) {
   return (
-    <div className={`rounded-xl bg-stone-900/80 backdrop-blur border border-stone-800/30 p-3 ${expanded ? "flex-1 flex flex-col min-h-0" : ""}`}>
-      <div className="flex items-center justify-between mb-2 shrink-0">
-        <button type="button" onClick={onToggle} className="text-sm font-medium hover:text-white">{title}</button>
-        <div className="flex items-center gap-2">
-          <span className="text-xs text-stone-500">{count}</span>
-          {onAdd && <button type="button" onClick={onAdd} className="size-5 rounded-full bg-stone-700 hover:bg-stone-600 grid place-items-center text-xs">+</button>}
-          {onToggle && <button type="button" onClick={onToggle} className="size-5 rounded-full bg-stone-700 hover:bg-stone-600 grid place-items-center text-xs">{expanded ? "−" : "↗"}</button>}
+    <div className={`rounded-xl bg-[#1c1c1e]/90 backdrop-blur border border-white/5 p-4 ${expanded ? "flex-1 flex flex-col min-h-0" : ""}`}>
+      <div className="flex items-center justify-between mb-3 shrink-0">
+        <button type="button" onClick={onToggle} className="flex items-center gap-2 text-sm font-medium text-stone-300 hover:text-white">
+          {icon && <span className="text-stone-500">{icon}</span>}
+          {title}
+        </button>
+        <div className="flex items-center gap-1">
+          <span className="text-xs text-stone-600 mr-1">{count}</span>
+          {onAdd && <button type="button" onClick={onAdd} className="size-6 rounded-full hover:bg-white/10 grid place-items-center text-stone-500 hover:text-white">+</button>}
+          {onToggle && <button type="button" onClick={onToggle} className="size-6 rounded-full hover:bg-white/10 grid place-items-center text-stone-500 hover:text-white">{expanded ? "−" : "↗"}</button>}
         </div>
       </div>
       <div className={expanded ? "flex-1 overflow-y-auto" : ""}>{children}</div>
