@@ -339,9 +339,9 @@ function DetailCard({ selected, projects, masters, events, onClose, onPayment }:
             {editing ? (
               <input defaultValue={project.title} onBlur={(e) => fetch("/api/admin/projects", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: project.id, title: e.target.value }) })} className="text-lg font-semibold bg-transparent border-b border-stone-600 focus:outline-none w-full" />
             ) : (
-              <div>
+              <div className="flex items-center gap-2">
                 <div className="text-lg font-semibold">{project.title}</div>
-                <select defaultValue={project.status} onChange={(e) => fetch("/api/admin/projects", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: project.id, status: e.target.value }) })} className="text-xs bg-stone-800 rounded px-2 py-0.5 mt-1">
+                <select defaultValue={project.status} onChange={(e) => fetch("/api/admin/projects", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: project.id, status: e.target.value }) })} className={`text-[10px] rounded-full px-2 py-0.5 border-0 cursor-pointer ${project.status === "active" ? "bg-emerald-500/20 text-emerald-400" : project.status === "paused" ? "bg-amber-500/20 text-amber-400" : project.status === "done" ? "bg-stone-600 text-stone-300" : "bg-blue-500/20 text-blue-400"}`}>
                   <option value="planned">Планируется</option>
                   <option value="active">В работе</option>
                   <option value="paused">На паузе</option>
