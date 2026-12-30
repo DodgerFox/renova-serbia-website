@@ -120,7 +120,10 @@ export async function listPayments(workItemId: string): Promise<Payment[]> {
   return sql`select id, work_item_id, type, amount, date, note from payments where work_item_id = ${workItemId} order by date`;
 }
 
-export async function savePayment(data: { id?: string; work_item_id: string; type: string; amount: number; date?: string; note?: string }): Promise<Payment> {
+export async function deletePayment(pid: string): Promise<void> {
+  const sql = await getSql();
+  await sql`delete from payments where id = ${pid}`;
+}
   const sql = await getSql();
   const pid = data.id || id();
   await sql`insert into payments (id, work_item_id, type, amount, date, note)

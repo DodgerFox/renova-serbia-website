@@ -103,12 +103,30 @@ function ProjectsList() {
       <header className="border-b border-stone-800/50 px-4 py-2.5 flex items-center gap-4 shrink-0">
         <span className="font-semibold text-sm">NOVA</span>
         <nav className="flex items-center gap-1 text-xs">
-          <Link to="/admin/projects" className="px-3 py-1.5 rounded-full bg-stone-800 text-white">Обзор</Link>
-          <button type="button" className="px-3 py-1.5 rounded-full text-stone-400 hover:bg-stone-800">Карта</button>
-          <button type="button" className="px-3 py-1.5 rounded-full text-stone-400 hover:bg-stone-800">Объекты</button>
-          <button type="button" className="px-3 py-1.5 rounded-full text-stone-400 hover:bg-stone-800">Мастера</button>
-          <button type="button" className="px-3 py-1.5 rounded-full text-stone-400 hover:bg-stone-800">События</button>
-          <Link to="/admin/services" className="px-3 py-1.5 rounded-full text-stone-400 hover:bg-stone-800">Услуги</Link>
+          <Link to="/admin/projects" className="px-3 py-1.5 rounded-full bg-stone-800 text-white flex items-center gap-1.5">
+            <svg className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg>
+            Обзор
+          </Link>
+          <button type="button" className="px-3 py-1.5 rounded-full text-stone-400 hover:bg-stone-800 flex items-center gap-1.5">
+            <svg className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+            Карта
+          </button>
+          <button type="button" className="px-3 py-1.5 rounded-full text-stone-400 hover:bg-stone-800 flex items-center gap-1.5">
+            <svg className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M3 21h18M9 8h1M9 12h1M9 16h1M14 8h1M14 12h1M14 16h1M5 21V5a2 2 0 012-2h10a2 2 0 012 2v16"/></svg>
+            Объекты
+          </button>
+          <button type="button" className="px-3 py-1.5 rounded-full text-stone-400 hover:bg-stone-800 flex items-center gap-1.5">
+            <svg className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+            Мастера
+          </button>
+          <button type="button" className="px-3 py-1.5 rounded-full text-stone-400 hover:bg-stone-800 flex items-center gap-1.5">
+            <svg className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            События
+          </button>
+          <Link to="/admin/services" className="px-3 py-1.5 rounded-full text-stone-400 hover:bg-stone-800 flex items-center gap-1.5">
+            <svg className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+            Услуги
+          </Link>
         </nav>
         <div className="flex-1 relative">
           <input
@@ -572,20 +590,44 @@ function Timeline({ start, end }: { start: string | null; end: string | null }) 
 
 function WorkPhotos({ workId }: { workId: string }) {
   const [photos, setPhotos] = useState<string[]>([]);
+  const [uploading, setUploading] = useState(false);
+
+  useEffect(() => {
+    fetch(`/api/admin/works/${workId}`).then(r => r.json()).then(d => {
+      if (d.photos) setPhotos(JSON.parse(d.photos));
+    }).catch(() => {});
+  }, [workId]);
+
+  async function savePhotos(newPhotos: string[]) {
+    await fetch(`/api/admin/works/${workId}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ photos: JSON.stringify(newPhotos) }),
+    });
+  }
 
   async function handleUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const files = e.target.files;
     if (!files?.length) return;
-    const newPhotos: string[] = [];
+    setUploading(true);
+    const newUrls: string[] = [];
     for (const file of Array.from(files)) {
-      const data = await new Promise<string>((resolve) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result as string);
-        reader.readAsDataURL(file);
-      });
-      newPhotos.push(data);
+      const form = new FormData();
+      form.append("file", file);
+      const res = await fetch("/api/admin/upload", { method: "POST", body: form });
+      const { url } = await res.json();
+      if (url) newUrls.push(url);
     }
-    setPhotos((p) => [...p, ...newPhotos]);
+    const updated = [...photos, ...newUrls];
+    setPhotos(updated);
+    await savePhotos(updated);
+    setUploading(false);
+  }
+
+  async function removePhoto(index: number) {
+    const updated = photos.filter((_, j) => j !== index);
+    setPhotos(updated);
+    await savePhotos(updated);
   }
 
   return (
@@ -593,12 +635,12 @@ function WorkPhotos({ workId }: { workId: string }) {
       {photos.map((src, i) => (
         <div key={i} className="relative aspect-square">
           <img src={src} alt="" className="w-full h-full object-cover rounded" />
-          <button type="button" onClick={() => setPhotos((p) => p.filter((_, j) => j !== i))} className="absolute top-0.5 right-0.5 size-4 rounded-full bg-black/60 text-white text-[10px]">×</button>
+          <button type="button" onClick={() => removePhoto(i)} className="absolute top-0.5 right-0.5 size-4 rounded-full bg-black/60 text-white text-[10px]">×</button>
         </div>
       ))}
       <label className="aspect-square rounded border border-dashed border-stone-600 grid place-items-center cursor-pointer hover:border-stone-400">
         <input type="file" accept="image/*" multiple onChange={handleUpload} className="hidden" />
-        <span className="text-xs text-stone-500">+</span>
+        <span className="text-xs text-stone-500">{uploading ? "..." : "+"}</span>
       </label>
     </div>
   );
