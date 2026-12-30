@@ -344,7 +344,7 @@ function DetailCard({ selected, projects, masters, events, onClose, onPayment }:
             ) : (
               <div className="flex items-center gap-2">
                 <div className="text-lg font-semibold">{project.title}</div>
-                <select defaultValue={project.status} onChange={(e) => fetch("/api/admin/projects", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: project.id, status: e.target.value }) })} className={`text-[10px] rounded-full px-2 py-0.5 border-0 cursor-pointer ${project.status === "active" ? "bg-emerald-500/20 text-emerald-400" : project.status === "paused" ? "bg-amber-500/20 text-amber-400" : project.status === "done" ? "bg-stone-600 text-stone-300" : "bg-blue-500/20 text-blue-400"}`}>
+                <select defaultValue={project.status} onChange={(e) => fetch("/api/admin/projects", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: project.id, status: e.target.value }) })} className={`text-xs rounded-full px-3 py-1.5 border-0 cursor-pointer ${project.status === "active" ? "bg-emerald-500/20 text-emerald-400" : project.status === "paused" ? "bg-amber-500/20 text-amber-400" : project.status === "done" ? "bg-stone-600 text-stone-300" : "bg-blue-500/20 text-blue-400"}`}>
                   <option value="planned">Планируется</option>
                   <option value="active">В работе</option>
                   <option value="paused">На паузе</option>
@@ -424,7 +424,7 @@ function DetailCard({ selected, projects, masters, events, onClose, onPayment }:
                   </div>
                   <div className="grid grid-cols-2 gap-3 mb-4">
                     <div className="text-sm"><span className="text-stone-500 text-xs block">Мастер</span>{master?.name ?? "—"}</div>
-                    <select defaultValue={w.status} onChange={(e) => saveWorkItemFn({ data: { id: w.id, project_id: project.id, status: e.target.value } })} className="bg-stone-800 rounded-lg px-3 py-2 text-sm">
+                    <select defaultValue={w.status} onChange={(e) => saveWorkItemFn({ data: { id: w.id, project_id: project.id, status: e.target.value } })} className="bg-stone-800 rounded-lg px-3 py-2.5 text-sm h-10">
                       <option value="planned">Планируется</option>
                       <option value="active">В работе</option>
                       <option value="done">Готово</option>
@@ -440,7 +440,15 @@ function DetailCard({ selected, projects, masters, events, onClose, onPayment }:
                   </div>
                   <div className="mb-4">
                     <div className="text-xs text-stone-500 mb-2">Выплаты ({workPayments.length})</div>
-                    {workPayments.map((p, i) => <div key={i} className="text-sm py-1 flex justify-between"><span>Выплата</span><span>{p.amount}€</span></div>)}
+                    {workPayments.map((p, i) => (
+                      <div key={i} className="text-sm py-1.5 flex justify-between items-center group">
+                        <span>Выплата</span>
+                        <div className="flex items-center gap-2">
+                          <span>{p.amount}€</span>
+                          <button type="button" onClick={async () => { await fetch("/api/admin/payments", { method: "DELETE", body: JSON.stringify({ id: p.id }) }); setPayments((ps) => ps.filter((_, j) => j !== i)); }} className="text-red-400 opacity-0 group-hover:opacity-100 text-xs">✕</button>
+                        </div>
+                      </div>
+                    ))}
                     {workPayments.length === 0 && <div className="text-xs text-stone-500">Нет выплат</div>}
                   </div>
                   <textarea defaultValue={w.description ?? ""} placeholder="Описание" onBlur={(e) => saveWorkItemFn({ data: { id: w.id, project_id: project.id, description: e.target.value } })} rows={2} className="w-full rounded-lg bg-stone-800 px-3 py-2 text-sm resize-none mb-4" />
