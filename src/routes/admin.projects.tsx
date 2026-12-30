@@ -358,10 +358,18 @@ function DetailCard({ selected, projects, masters, events, onClose, onPayment }:
             </div>
           </div>
           {showActions && !action && (
-            <div className="mb-3 p-2 rounded-lg bg-stone-800/50 space-y-1">
-              <button type="button" onClick={() => { setAction("work"); loadServices(); }} className="w-full text-left text-sm px-2 py-1.5 rounded hover:bg-stone-700">+ Добавить работу</button>
-              <button type="button" onClick={() => setAction("event")} className="w-full text-left text-sm px-2 py-1.5 rounded hover:bg-stone-700">+ Добавить событие</button>
-              <button type="button" onClick={() => setAction("master")} className="w-full text-left text-sm px-2 py-1.5 rounded hover:bg-stone-700">+ Назначить мастера</button>
+            <div className="fixed inset-0 bg-black/50 z-40" onClick={() => setShowActions(false)}>
+              <div className="absolute right-4 top-20 bg-stone-900 rounded-xl border border-stone-700/50 shadow-2xl p-2 min-w-[180px]" onClick={(e) => e.stopPropagation()}>
+                <button type="button" onClick={() => { setAction("work"); loadServices(); setShowActions(false); }} className="w-full text-left text-sm px-3 py-2.5 rounded-lg hover:bg-stone-800 flex items-center gap-2">
+                  <span className="text-emerald-400">+</span> Добавить работу
+                </button>
+                <button type="button" onClick={() => { setAction("event"); setShowActions(false); }} className="w-full text-left text-sm px-3 py-2.5 rounded-lg hover:bg-stone-800 flex items-center gap-2">
+                  <span className="text-blue-400">+</span> Добавить событие
+                </button>
+                <button type="button" onClick={() => { setAction("master"); setShowActions(false); }} className="w-full text-left text-sm px-3 py-2.5 rounded-lg hover:bg-stone-800 flex items-center gap-2">
+                  <span className="text-amber-400">+</span> Назначить мастера
+                </button>
+              </div>
             </div>
           )}
           {action === "work" && project && (
