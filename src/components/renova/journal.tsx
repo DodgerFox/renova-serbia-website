@@ -118,6 +118,13 @@ export function JournalArticle({ lang, article, related }: { lang: Lang; article
   const copy = journalCopy[lang];
   const category = categories.find((item) => item.id === article.category)!;
   const inlineAt = inlinePhotoIndex(article.body);
+  const sections = new Map<number, { id: string; text: string }>();
+  article.body.forEach((block, index) => {
+    if (block.type === "h2") {
+      sections.set(index, { id: `article-section-${sections.size + 1}`, text: block.text });
+    }
+  });
+  const contentsLabel = { ru: "Содержание статьи", en: "Table of contents", sr: "Sadržaj članka" }[lang];
   return (
     <Shell lang={lang} tail="" langHref={(code) => getArticlePath(article, code)}>
       <nav className="text-sm text-muted">
@@ -157,6 +164,22 @@ export function JournalArticle({ lang, article, related }: { lang: Lang; article
         decoding="async"
         className="mt-8 aspect-video w-full max-w-3xl rounded-card bg-line object-cover"
       />
+      {sections.size >= 3 ? (
+        <details className="mt-8 max-w-2xl rounded-card border border-line bg-cream px-5 py-4">
+          <summary className="cursor-pointer font-semibold">{contentsLabel}</summary>
+          <nav aria-label={contentsLabel}>
+            <ol className="mt-3 list-decimal space-y-1 pl-5 text-muted">
+              {[...sections.values()].map((section) => (
+                <li key={section.id} className="break-words">
+                  <a href={`#${section.id}`} className="block py-1 text-copper-text underline underline-offset-2 hover:text-ink">
+                    {section.text}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        </details>
+      ) : null}
       <div className="mt-8 max-w-2xl">
         {article.body.map((block, index) => {
           const photo = index === inlineAt && article.inlinePhoto ? <ArticleFigure key={`photo-${index}`} photo={article.inlinePhoto} /> : null;
@@ -164,7 +187,7 @@ export function JournalArticle({ lang, article, related }: { lang: Lang; article
             return (
               <Fragment key={index}>
                 {photo}
-                <h2 className="mt-8 font-display text-2xl font-bold">{block.text}</h2>
+                <h2 id={sections.get(index)?.id} className="mt-8 scroll-mt-4 font-display text-2xl font-bold">{block.text}</h2>
               </Fragment>
             );
           }

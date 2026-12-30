@@ -71,6 +71,21 @@ function collageSrcSet(src: string) {
 }
 const collageSizes = "(min-width: 1152px) 272px, (min-width: 640px) calc((100vw - 64px) / 4), calc((100vw - 48px) / 2)";
 
+function portfolioPhotoLabel(lang: Lang, count: number) {
+  if (lang === "ru") return "фото";
+  if (lang === "sr") {
+    const few = [2, 3, 4].includes(count % 10) && ![12, 13, 14].includes(count % 100);
+    return few ? "fotografije" : "fotografija";
+  }
+  return count === 1 ? "photo" : "photos";
+}
+
+const portfolioControls: Record<Lang, { close: string; prev: string; next: string; photo: string }> = {
+  ru: { close: "Закрыть галерею", prev: "Предыдущее фото", next: "Следующее фото", photo: "Фото" },
+  en: { close: "Close gallery", prev: "Previous photo", next: "Next photo", photo: "Photo" },
+  sr: { close: "Zatvori galeriju", prev: "Prethodna fotografija", next: "Sledeća fotografija", photo: "Fotografija" },
+};
+
 export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView[] }) {
   const [open, setOpen] = useState(false);
   const [quoteOpen, setQuoteOpen] = useState(false);
@@ -98,6 +113,40 @@ export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
+
+  useEffect(() => {
+    if (!portfolioGallery) return;
+    const previousFocus = document.activeElement as HTMLElement | null;
+    const dialog = document.getElementById("portfolio-gallery");
+    dialog?.querySelector<HTMLButtonElement>("button")?.focus({ preventScroll: true });
+    const count = portfolioGallery.count;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setPortfolioGallery(null);
+      else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        setPhotoIdx((i) => (i - 1 + count) % count);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        setPhotoIdx((i) => (i + 1) % count);
+      } else if (event.key === "Tab" && dialog) {
+        const buttons = [...dialog.querySelectorAll<HTMLButtonElement>("button")];
+        const first = buttons[0];
+        const last = buttons[buttons.length - 1];
+        if (event.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
+          event.preventDefault();
+          last?.focus();
+        } else if (!event.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
+          event.preventDefault();
+          first?.focus();
+        }
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      previousFocus?.focus({ preventScroll: true });
+    };
+  }, [portfolioGallery]);
 
   return (
     <div className="min-h-screen bg-paper text-ink">
@@ -332,27 +381,35 @@ export function HomePage({ lang, latest }: { lang: Lang; latest: ArticleCardView
               { folder: "dinskaya/2. Динская", count: 17, title: lang === "ru" ? "Отделка под ключ" : lang === "sr" ? "Ključ u ruke" : "Turnkey finishing" },
               { folder: "studio/3. Студия под аренду", count: 9, title: lang === "ru" ? "Студия под аренду" : lang === "sr" ? "Studio za izdavanje" : "Rental studio" },
             ].map((item) => (
-              <button key={item.title} type="button" onClick={() => setPortfolioGallery(item)} className="overflow-hidden rounded-card border border-line text-left">
-                <img src={`/photos/portfolio/${item.folder}/${item.folder.includes("studio") ? "1" : "001"}.webp`} alt={item.title} className="h-64 w-full object-cover" loading="lazy" />
-                <div className="p-3 text-sm font-medium">{item.title} · {item.count} фото</div>
+              <button
+                key={item.title}
+                type="button"
+                onClick={() => {
+                  setPhotoIdx(0);
+                  setPortfolioGallery(item);
+                }}
+                className="overflow-hidden rounded-card border border-line text-left"
+              >
+                <img src={`/photos/portfolio/${item.folder}/${item.folder.includes("studio") ? "1" : "001"}.webp`} alt={item.title} width={640} height={800} decoding="async" className="h-64 w-full object-cover" loading="lazy" />
+                <div className="p-3 text-sm font-medium">{item.title} · {item.count} {portfolioPhotoLabel(lang, item.count)}</div>
               </button>
             ))}
           </div>
           {portfolioGallery && (
-            <div className="fixed inset-0 z-50 bg-black/90 flex flex-col" onClick={() => setPortfolioGallery(null)}>
+            <div id="portfolio-gallery" role="dialog" aria-modal="true" aria-label={portfolioGallery.title} className="fixed inset-0 z-50 bg-black/90 flex flex-col" onClick={() => setPortfolioGallery(null)}>
               <div className="flex justify-between p-4 text-white">
                 <span>{portfolioGallery.title}</span>
-                <button type="button" onClick={() => setPortfolioGallery(null)}>✕</button>
+                <button type="button" aria-label={portfolioControls[lang].close} className="grid size-10 place-items-center" onClick={() => setPortfolioGallery(null)}><span aria-hidden="true">✕</span></button>
               </div>
               <div className="flex-1 flex items-center justify-center" onClick={(e) => e.stopPropagation()}>
-                <button type="button" onClick={() => setPhotoIdx((i) => (i - 1 + portfolioGallery.count) % portfolioGallery.count)} className="p-4 text-white text-2xl">←</button>
-                <img src={`/photos/portfolio/${portfolioGallery.folder}/${portfolioGallery.folder.includes("studio") ? photoIdx + 1 : String(photoIdx + 1).padStart(3, "0")}.webp`} alt="" className="max-h-[70vh] max-w-[80vw] object-contain" />
-                <button type="button" onClick={() => setPhotoIdx((i) => (i + 1) % portfolioGallery.count)} className="p-4 text-white text-2xl">→</button>
+                <button type="button" aria-label={portfolioControls[lang].prev} onClick={() => setPhotoIdx((i) => (i - 1 + portfolioGallery.count) % portfolioGallery.count)} className="p-4 text-white text-2xl">←</button>
+                <img src={`/photos/portfolio/${portfolioGallery.folder}/${portfolioGallery.folder.includes("studio") ? photoIdx + 1 : String(photoIdx + 1).padStart(3, "0")}.webp`} alt={`${portfolioGallery.title} · ${photoIdx + 1} / ${portfolioGallery.count}`} className="max-h-[70vh] max-w-[80vw] object-contain" />
+                <button type="button" aria-label={portfolioControls[lang].next} onClick={() => setPhotoIdx((i) => (i + 1) % portfolioGallery.count)} className="p-4 text-white text-2xl">→</button>
               </div>
-              <div className="flex gap-2 p-4 overflow-x-auto justify-center">
+              <div className="flex gap-2 p-4 overflow-x-auto" onClick={(e) => e.stopPropagation()}>
                 {Array.from({ length: portfolioGallery.count }, (_, i) => (
-                  <button key={i} type="button" onClick={() => setPhotoIdx(i)} className={`size-16 shrink-0 rounded overflow-hidden border-2 ${i === photoIdx ? "border-white" : "border-transparent"}`}>
-                    <img src={`/photos/portfolio/${portfolioGallery.folder}/${portfolioGallery.folder.includes("studio") ? i + 1 : String(i + 1).padStart(3, "0")}.webp`} alt="" className="size-full object-cover" />
+                  <button key={i} type="button" aria-label={`${portfolioControls[lang].photo} ${i + 1}`} aria-current={i === photoIdx ? "true" : undefined} onClick={() => setPhotoIdx(i)} className={`size-16 shrink-0 first:ms-auto last:me-auto rounded overflow-hidden border-2 ${i === photoIdx ? "border-white" : "border-transparent"}`}>
+                    <img src={`/photos/portfolio/${portfolioGallery.folder}/${portfolioGallery.folder.includes("studio") ? i + 1 : String(i + 1).padStart(3, "0")}.webp`} alt="" width={64} height={80} className="size-full object-cover" />
                   </button>
                 ))}
               </div>
