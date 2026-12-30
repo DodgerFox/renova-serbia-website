@@ -124,15 +124,12 @@ export async function deletePayment(pid: string): Promise<void> {
   const sql = await getSql();
   await sql`delete from payments where id = ${pid}`;
 }
+
+export async function savePayment(data: { id?: string; work_item_id: string; type: string; amount: number; date?: string; note?: string }): Promise<Payment> {
   const sql = await getSql();
   const pid = data.id || id();
   await sql`insert into payments (id, work_item_id, type, amount, date, note)
     values (${pid}, ${data.work_item_id}, ${data.type}, ${data.amount}, ${data.date ?? new Date().toISOString().slice(0, 10)}, ${data.note ?? null})`;
   const rows = await sql<Payment>`select id, work_item_id, type, amount, date, note from payments where id = ${pid}`;
   return rows[0];
-}
-
-export async function deletePayment(pid: string): Promise<void> {
-  const sql = await getSql();
-  await sql`delete from payments where id = ${pid}`;
 }
