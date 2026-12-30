@@ -1,4 +1,4 @@
-import { createFileRoute, redirect, Link, Outlet, useRouterState } from "@tanstack/react-router";
+import { createFileRoute, redirect, Link, Outlet, useRouterState, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { getAdminSession, listProjectsFn, getProjectFormData, saveWorkItemFn, savePaymentFn, listServicesFn, listWorkItemsFn, deleteWorkItemFn, listPaymentsFn } from "@/lib/admin/admin.functions";
 
@@ -23,6 +23,7 @@ function ProjectsLayout() {
 }
 
 function ProjectsList() {
+  const navigate = useNavigate();
   const { projects, masters } = Route.useLoaderData();
   const { selected: selectedId } = Route.useSearch();
   const [tab, setTab] = useState<"projects" | "masters">("projects");
@@ -191,7 +192,8 @@ function ProjectsList() {
                   const assigned = masters.filter((m: { id: string }) => p.master_ids?.includes(m.id));
                   return (
                     <button key={p.id} type="button" onClick={async () => { 
-                      setSelected({ type: "project", id: p.id }); 
+                      setSelected({ type: "project", id: p.id });
+                      navigate({ to: "/admin/projects/$id", params: { id: p.id } }); 
                       const map = mapInstance.current; 
                       console.log("map:", !!map, "lat:", p.lat, "lng:", p.lng);
                       if (!map) { console.log("no map"); return; }
@@ -230,7 +232,7 @@ function ProjectsList() {
                   const isBusy = allWorks.some((w) => w.master_id === m.id && w.start_date && w.deadline && new Date(w.start_date) <= now && new Date(w.deadline) >= now);
                   const statusColor = isBusy ? "bg-red-400" : m.status === "Доступен" ? "bg-emerald-400" : "bg-amber-400";
                   return (
-                    <button key={m.id} type="button" onClick={() => setSelected({ type: "master", id: m.id })} className="flex items-center gap-3 py-2 hover:bg-stone-800/30 rounded-lg px-1 -mx-1 w-full text-left">
+                    <button key={m.id} type="button" onClick={() => { setSelected({ type: "master", id: m.id }); navigate({ to: "/admin/masters/$id", params: { id: m.id } }); }} className="flex items-center gap-3 py-2 hover:bg-stone-800/30 rounded-lg px-1 -mx-1 w-full text-left">
                       {m.avatar ? <img src={m.avatar} alt="" className="size-9 rounded-lg object-cover shrink-0" /> : <span className="size-9 rounded-lg bg-stone-800 grid place-items-center text-sm shrink-0">{m.name[0]}</span>}
                       <div className="min-w-0 flex-1">
                         <div className="text-sm font-medium truncate">{m.name}</div>
