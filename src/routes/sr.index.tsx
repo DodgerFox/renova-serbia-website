@@ -1,11 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { HomePage } from "@/components/renova/home";
-import { seoHead } from "@/data/seo";
 import { getHomeJournal } from "@/lib/journal-data";
 
 export const Route = createFileRoute("/sr/")({
   loader: () => getHomeJournal({ data: "sr" }),
-  head: ({ loaderData }) => seoHead("sr", loaderData?.origin ?? ""),
+  head: ({ loaderData }) => loaderData?.head ?? { meta: [] },
   component: Home,
 });
 

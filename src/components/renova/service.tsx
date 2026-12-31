@@ -8,7 +8,8 @@ import { photoCreditLabel } from "@/data/photo-credits";
 import { serviceIds, serviceNav, servicePath, servicesHubPath, servicesLabel, type ServiceId } from "@/data/service-paths";
 import type { ServiceCopy } from "@/data/services";
 import { serviceUi } from "@/data/service-ui";
-import { contactCopy, type Lang } from "@/data/site";
+import type { Lang } from "@/data/site";
+import { contactCopy } from "@/data/site-shared";
 
 const langs: Lang[] = ["ru", "en", "sr"];
 const homeOf: Record<Lang, string> = { ru: "/", en: "/en", sr: "/sr" };

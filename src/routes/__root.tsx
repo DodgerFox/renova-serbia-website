@@ -1,7 +1,7 @@
 import { createRootRoute, HeadContent, Outlet, Scripts, useRouterState } from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
-import { langFromPath } from "@/data/seo";
+import { langFromPath } from "@/data/lang";
 import appCss from "../styles.css?url";
 import manropeLatin from "../assets/fonts/manrope-latin.woff2?url";
 import manropeCyrillic from "../assets/fonts/manrope-cyrillic.woff2?url";

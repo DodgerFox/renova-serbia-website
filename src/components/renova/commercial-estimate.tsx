@@ -16,7 +16,8 @@ import {
   type Scope,
 } from "@/data/commercial-estimate";
 import type { LandingId } from "@/data/commercial-paths";
-import { jobKinds, type Lang } from "@/data/site";
+import type { Lang } from "@/data/site";
+import { jobKinds } from "@/data/site-shared";
 
 const sectionTitle = "font-display text-[clamp(1.75rem,7vw,2.25rem)] font-bold leading-tight break-words";
 

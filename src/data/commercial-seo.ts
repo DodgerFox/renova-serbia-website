@@ -1,4 +1,5 @@
-import { EMAIL, PHONE_DISPLAY, TELEGRAM_URL, type Lang } from "@/data/site";
+import type { Lang } from "@/data/site";
+import { EMAIL, PHONE_DISPLAY, TELEGRAM_URL } from "@/data/site-shared";
 import { landings, commercialUi } from "@/data/commercial";
 import { commercialPath, type LandingId } from "@/data/commercial-paths";
 

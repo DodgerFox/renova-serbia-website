@@ -12,7 +12,8 @@ import {
   referralPath,
 } from "@/data/clients";
 import { sendLead } from "@/lib/lead";
-import { PHONE_DISPLAY, PHONE_E164, type Lang } from "@/data/site";
+import type { Lang } from "@/data/site";
+import { PHONE_DISPLAY, PHONE_E164 } from "@/data/site-shared";
 
 const homeOf = { ru: "/", en: "/en", sr: "/sr" } as const;
 

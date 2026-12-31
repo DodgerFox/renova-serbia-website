@@ -7,7 +7,8 @@ import type { CommercialUi, LandingCopy } from "@/data/commercial";
 import { commercialKinds, commercialPath, type CommercialKind, type LandingId } from "@/data/commercial-paths";
 import { heroSizes, srcSet } from "@/data/landing-images";
 import { categories, getArticlePath, type ArticleCardView } from "@/data/journal";
-import { contactCopy, type Lang } from "@/data/site";
+import type { Lang } from "@/data/site";
+import { contactCopy } from "@/data/site-shared";
 
 const langs: Lang[] = ["ru", "en", "sr"];
 const homeOf: Record<Lang, string> = { ru: "/", en: "/en", sr: "/sr" };

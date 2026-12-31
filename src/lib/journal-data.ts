@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getRequestUrl } from "@tanstack/react-start/server";
 import type { Lang } from "@/data/site";
+import type { Article } from "@/data/journal";
 
 // The article archive is large and grows every day, so it is read only here,
 // on the server. Pages get just the one language and the fields they render.
@@ -27,8 +28,18 @@ function origin() {
 export const getHomeJournal = createServerFn({ method: "GET" })
   .validator(readLang)
   .handler(async ({ data: lang }) => {
-    const { articles, articleCardView } = await import("@/data/articles");
-    return { origin: origin(), latest: articles.slice(0, 3).map((item) => articleCardView(item, lang)) };
+    const [{ articles, articleCardView }, { seoHead }] = await Promise.all([
+      import("@/data/articles"),
+      import("@/data/seo"),
+    ]);
+    const requestOrigin = origin();
+    // Route heads are part of the shared router bundle; generate the home head here so other pages
+    // don't download the home page copy.
+    return {
+      origin: requestOrigin,
+      latest: articles.slice(0, 3).map((item) => articleCardView(item, lang)),
+      head: seoHead(lang, requestOrigin),
+    };
   });
 
 /** All articles for the journal index. */
@@ -54,16 +65,9 @@ export const getJournalCategory = createServerFn({ method: "GET" })
     };
   });
 
-// Slug words that say nothing about the topic (most slugs contain them).
-const slugStop = new Set(["remont", "remonta", "kvartiry", "kvartire", "kvartiru", "kvartira", "dlya", "chto", "beograd", "belgrade", "serbii"]);
-
-function slugWords(slug: string) {
-  return new Set(slug.split("-").filter((word) => word.length > 3 && !slugStop.has(word)));
-}
-
 /**
- * Up to four related articles, deterministic: same category first (+2), then shared slug words,
- * newest first, slug as the last tie-break. Never the current article.
+ * Up to four related articles: pinned article first, then content similarity.
+ * Newest first and slug break ties. Never the current article.
  */
 // Overview guides whose slug shares no words with the newer price article on the same job.
 const relatedPins: Record<string, string> = {
@@ -79,17 +83,14 @@ const relatedPins: Record<string, string> = {
   "cena-zameny-okon-pvc-v-belgrade": "zamena-okon-v-kvartire",
 };
 
-function pickRelated<T extends { slug: string; category: string; updated: string }>(current: T, all: T[], limit = 4) {
-  const own = slugWords(current.slug);
+function pickRelated(current: Article, all: Article[], scores: Map<string, number>, limit = 4) {
   const pinned = relatedPins[current.slug];
   const related = all
     .filter((item) => item.slug !== current.slug)
-    .map((item) => {
-      let score = item.category === current.category ? 2 : 0;
-      for (const word of slugWords(item.slug)) if (own.has(word)) score += 1;
-      if (pinned && item.slug === pinned) score += 10;
-      return { item, score };
-    })
+    .map((item) => ({
+      item,
+      score: (scores.get(item.slug) ?? 0) + (pinned && item.slug === pinned ? 10 : 0),
+    }))
     .sort((a, b) => b.score - a.score || b.item.updated.localeCompare(a.item.updated) || a.item.slug.localeCompare(b.item.slug))
     .slice(0, limit)
     .map(({ item }) => item);
@@ -122,10 +123,13 @@ export const getJournalArticle = createServerFn({ method: "GET" })
     const { articles, articleCardView, articleView, findArticleBySlug, getArticlePath } = await import("@/data/articles");
     const found = findArticleBySlug(data.slug, data.lang);
     const article = found?.canonical ? found.article : undefined;
+    const related = article
+      ? pickRelated(article, articles, (await import("@/lib/related-articles.server")).contentScores(article, articles))
+      : [];
     return {
       origin: origin(),
       redirect: found && !found.canonical ? getArticlePath(found.article, data.lang) : null,
       article: article ? articleView(article, data.lang) : null,
-      related: article ? pickRelated(article, articles).map((item) => articleCardView(item, data.lang)) : [],
+      related: related.map((item) => articleCardView(item, data.lang)),
     };
   });

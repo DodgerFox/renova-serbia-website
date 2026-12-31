@@ -11,11 +11,7 @@ import {
 
 const paths: Record<Lang, string> = { ru: "/", en: "/en", sr: "/sr" };
 
-export function langFromPath(pathname: string): Lang {
-  if (pathname === "/en" || pathname.startsWith("/en/")) return "en";
-  if (pathname === "/sr" || pathname.startsWith("/sr/")) return "sr";
-  return "ru";
-}
+export { langFromPath } from "@/data/lang";
 
 export function seoHead(lang: Lang, origin: string) {
   const copy = ui[lang];
