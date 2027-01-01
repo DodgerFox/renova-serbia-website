@@ -1,4 +1,5 @@
-import { services, type Lang } from "@/data/site";
+import type { Lang } from "@/data/site";
+import { services } from "@/data/service-rates";
 import type { LandingId } from "@/data/commercial-paths";
 
 /**

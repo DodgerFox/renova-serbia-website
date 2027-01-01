@@ -118,7 +118,12 @@ export type ArticleView = {
 };
 
 /** One article in one language — what the client gets for lists and cards. */
-export type ArticleCardView = Pick<ArticleView, "cover" | "slug" | "slugs" | "category" | "updated" | "title" | "description">;
+export type ArticleCardView = Pick<ArticleView, "cover" | "slug" | "category" | "title" | "description"> & {
+  /** Only the slug for the language in which this card is rendered. */
+  slugs: Partial<ArticleSlugs>;
+};
+
+type ArticleLink = { slug: string; slugs: ArticleSlugs } | ArticleCardView;
 
 type ArticleHeadData = Pick<ArticleView, "cover" | "slug" | "slugs" | "category" | "updated" | "title" | "seoTitle" | "description" | "faq">;
 
@@ -189,12 +194,16 @@ export function articlePath(lang: Lang, slug: string) {
 }
 
 /** URL slug of an article in one language (RU = the canonical slug). */
-export function getArticleSlug(article: { slug: string; slugs: ArticleSlugs }, lang: Lang) {
-  return lang === "ru" ? article.slug : article.slugs[lang];
+export function getArticleSlug(article: ArticleLink, lang: Lang): string {
+  if (lang === "ru") return article.slug;
+  const slugs: Partial<ArticleSlugs> = article.slugs;
+  const slug = slugs[lang];
+  // Full articles carry every language; cards carry the language they are rendered in.
+  return slug === undefined ? article.slug : slug;
 }
 
 /** Localized path of an article, e.g. /en/articles/bathroom-renovation-timeline. */
-export function getArticlePath(article: { slug: string; slugs: ArticleSlugs }, lang: Lang) {
+export function getArticlePath(article: ArticleLink, lang: Lang) {
   return articlePath(lang, getArticleSlug(article, lang));
 }
 

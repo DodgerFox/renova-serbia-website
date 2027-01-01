@@ -1,5 +1,5 @@
 import type { Lang } from "@/data/site";
-import { getArticleSlug, type Article, type ArticlePhoto, type Block, type CategoryId } from "@/data/journal";
+import { getArticleSlug, type Article, type ArticleCardView, type ArticlePhoto, type Block, type CategoryId } from "@/data/journal";
 import { articlePhoto } from "@/data/article-photos";
 
 // Article texts. Server-only: import this file from server functions
@@ -18003,13 +18003,12 @@ export function articleView(article: Article, lang: Lang) {
   };
 }
 
-export function articleCardView(article: Article, lang: Lang) {
+export function articleCardView(article: Article, lang: Lang): ArticleCardView {
   return {
     cover: photoView(article.cover, lang),
     slug: article.slug,
-    slugs: article.slugs,
+    slugs: lang === "ru" ? {} : lang === "en" ? { en: article.slugs.en } : { sr: article.slugs.sr },
     category: article.category,
-    updated: article.updated,
     title: article.title[lang],
     description: article.description[lang],
   };

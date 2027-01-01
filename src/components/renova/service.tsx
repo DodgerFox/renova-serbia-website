@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Calculator, Check, Phone } from "lucide-react";
-import { ContactModal, Contacts, Request } from "@/components/renova/home";
+import { ContactModal, Contacts } from "@/components/renova/contacts";
+import { Request } from "@/components/renova/request";
 import { commercialPath } from "@/data/commercial-paths";
 import { heroSizes, srcSet } from "@/data/landing-images";
 import { categories, getArticlePath, photoSrcSet, type ArticleCardView } from "@/data/journal";

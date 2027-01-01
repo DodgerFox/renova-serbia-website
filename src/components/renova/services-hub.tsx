@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { ArrowUpRight, Calculator } from "lucide-react";
-import { Contacts } from "@/components/renova/home";
+import { Contacts } from "@/components/renova/contacts";
 import { commercialPath, type CommercialKind } from "@/data/commercial-paths";
 import { photoCreditLabel } from "@/data/photo-credits";
 import { serviceCard, serviceIds, serviceNav, servicePath, servicesHubPath, servicesLabel } from "@/data/service-paths";
