@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, KeyRound, Phone, Wallet } from "lucide-react";
 import type { Lang } from "@/data/site";
 import { PHONE_DISPLAY, PHONE_E164 } from "@/data/site-shared";
@@ -6,10 +6,10 @@ import { PHONE_DISPLAY, PHONE_E164 } from "@/data/site-shared";
 const homeOf = { ru: "/", en: "/en", sr: "/sr" } as const;
 
 const heroSlides = [
-  { src: "/photos/pinterest/living.jpg", alt: "Living room" },
-  { src: "/photos/pinterest/kitchen.jpg", alt: "Kitchen" },
-  { src: "/photos/pinterest/bath.jpg", alt: "Bathroom" },
-  { src: "/photos/pinterest/bedroom.jpg", alt: "Bedroom" },
+  { src: "/photos/pinterest/living.jpg" },
+  { src: "/photos/pinterest/kitchen.jpg" },
+  { src: "/photos/pinterest/bath.jpg" },
+  { src: "/photos/pinterest/bedroom.jpg" },
 ];
 
 // React 19 turns this srcset/sizes + fetchPriority into a matching <link rel=preload imagesrcset imagesizes fetchpriority=high>.
@@ -22,7 +22,20 @@ export const heroLcpSrcSet = slideSrcSet(heroSlides[0].src);
 /** main is max-w-3xl (768 px) with px-5 (20 px each side). */
 export const heroLcpSizes = "(min-width: 768px) 728px, calc(100vw - 40px)";
 
-function HeroSlider() {
+const galleryLabels: Record<Lang, { close: string; prev: string; next: string; slide: string; gallery: string }> = {
+  ru: { close: "Закрыть галерею", prev: "Предыдущее фото", next: "Следующее фото", slide: "Слайд", gallery: "Интерьерные референсы" },
+  en: { close: "Close gallery", prev: "Previous photo", next: "Next photo", slide: "Slide", gallery: "Interior references" },
+  sr: { close: "Zatvori galeriju", prev: "Prethodna fotografija", next: "Sledeća fotografija", slide: "Slajd", gallery: "Reference enterijera" },
+};
+
+const slideAlts: Record<Lang, string[]> = {
+  ru: ["Гостиная", "Кухня", "Ванная", "Спальня"],
+  en: ["Living room", "Kitchen", "Bathroom", "Bedroom"],
+  sr: ["Dnevna soba", "Kuhinja", "Kupatilo", "Spavaća soba"],
+};
+
+function HeroSlider({ lang }: { lang: Lang }) {
+  const labels = galleryLabels[lang];
   const [index, setIndex] = useState(0);
   const [startX, setStartX] = useState<number | null>(null);
   const prev = () => setIndex((i) => (i === 0 ? heroSlides.length - 1 : i - 1));
@@ -47,7 +60,7 @@ function HeroSlider() {
         srcSet={slideSrcSet(heroSlides[index].src)}
         sizes={heroLcpSizes}
         fetchPriority={index === 0 ? "high" : undefined}
-        alt={heroSlides[index].alt}
+        alt={slideAlts[lang][index]}
         width={1792}
         height={1008}
         className="aspect-[4/3] w-full object-cover sm:aspect-[16/9]"
@@ -56,14 +69,14 @@ function HeroSlider() {
         <div className="-my-2 -ml-2 flex gap-0">
           {heroSlides.map((_, i) => (
             // 24×24 hit area (Lighthouse target-size) around the same 8 px dot; negative margins keep the first dot in place. The 24 px hit areas sit edge to edge: overlapping them makes Lighthouse count them as obscured, so the dot centres move from 14 px to 24 px apart.
-            <button key={i} type="button" onClick={() => setIndex(i)} className="grid size-6 place-items-center rounded-full" aria-label={`Slide ${i + 1}`}>
+            <button key={i} type="button" onClick={() => setIndex(i)} className="grid size-6 place-items-center rounded-full" aria-label={`${labels.slide} ${i + 1}`} aria-current={i === index ? "true" : undefined}>
               <span className={`size-2 rounded-full ${i === index ? "bg-white" : "bg-white/40"}`} />
             </button>
           ))}
         </div>
         <div className="flex gap-2">
-          <button type="button" onClick={prev} className="grid size-10 place-items-center rounded-full bg-white/90 text-ink" aria-label="Prev"><ArrowLeft className="size-5" /></button>
-          <button type="button" onClick={next} className="grid size-10 place-items-center rounded-full bg-white/90 text-ink" aria-label="Next"><ArrowRight className="size-5" /></button>
+          <button type="button" onClick={prev} className="grid size-10 place-items-center rounded-full bg-white/90 text-ink" aria-label={labels.prev}><ArrowLeft className="size-5" /></button>
+          <button type="button" onClick={next} className="grid size-10 place-items-center rounded-full bg-white/90 text-ink" aria-label={labels.next}><ArrowRight className="size-5" /></button>
         </div>
       </div>
     </div>
@@ -157,9 +170,14 @@ function pinAlt(lang: Lang, url: string) {
   return home ? "Home interior reference" : "Apartment interior reference";
 }
 
+const pinGalleryUrls = [
+  ...Array.from({ length: 8 }, (_, i) => "/pins/apt-" + i + ".webp"),
+  ...Array.from({ length: 8 }, (_, i) => "/pins/home-" + i + ".webp"),
+];
+
 function PinterestPins({ lang }: { lang: Lang }) {
   const [open, setOpen] = useState<string | null>(null);
-  const all = [...Array.from({ length: 8 }, (_, i) => `/pins/apt-${i}.webp`), ...Array.from({ length: 8 }, (_, i) => `/pins/home-${i}.webp`)];
+  const all = pinGalleryUrls;
 
   function masonry(prefix: string) {
     const urls = Array.from({ length: 8 }, (_, i) => `/pins/${prefix}-${i}.webp`);
@@ -174,6 +192,48 @@ function PinterestPins({ lang }: { lang: Lang }) {
     );
   }
 
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const isOpen = open !== null;
+  const labels = galleryLabels[lang];
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const previousFocus = document.activeElement as HTMLElement | null;
+    const dialog = dialogRef.current;
+    dialog?.querySelector<HTMLButtonElement>("button")?.focus({ preventScroll: true });
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const urls = pinGalleryUrls;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(null);
+      else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        const step = event.key === "ArrowLeft" ? -1 : 1;
+        setOpen((value) => {
+          if (!value) return value;
+          return urls[urls.indexOf(value) + step] ?? value;
+        });
+      } else if (event.key === "Tab" && dialog) {
+        const buttons = [...dialog.querySelectorAll<HTMLButtonElement>("button")];
+        const first = buttons[0];
+        const last = buttons[buttons.length - 1];
+        if (event.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
+          event.preventDefault();
+          last?.focus();
+        } else if (!event.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
+          event.preventDefault();
+          first?.focus();
+        }
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previousOverflow;
+      previousFocus?.focus({ preventScroll: true });
+    };
+  }, [isOpen]);
+
   const current = open ? all.indexOf(open) : -1;
   const prev = () => current > 0 && setOpen(all[current - 1]);
   const next = () => current < all.length - 1 && setOpen(all[current + 1]);
@@ -185,11 +245,11 @@ function PinterestPins({ lang }: { lang: Lang }) {
       {masonry("home")}
 
       {open ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/95" onClick={() => setOpen(null)}>
-          <button type="button" onClick={() => setOpen(null)} className="absolute left-4 top-4 grid size-11 place-items-center rounded-full bg-white text-ink" aria-label="Close">✕</button>
-          <button type="button" onClick={(e) => { e.stopPropagation(); prev(); }} className="absolute left-4 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20" aria-label="Prev"><ArrowLeft className="size-6" /></button>
+        <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={labels.gallery} className="fixed inset-0 z-50 flex items-center justify-center bg-black/95" onClick={() => setOpen(null)}>
+          <button type="button" onClick={() => setOpen(null)} className="absolute left-4 top-4 grid size-11 place-items-center rounded-full bg-white text-ink" aria-label={labels.close}>✕</button>
+          <button type="button" onClick={(e) => { e.stopPropagation(); prev(); }} className="absolute left-4 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20" aria-label={labels.prev}><ArrowLeft className="size-6" /></button>
           <img src={open} alt={pinAlt(lang, open)} width={pinSize[open][0]} height={pinSize[open][1]} className="max-h-[85vh] max-w-[85vw] rounded-2xl" onClick={(e) => e.stopPropagation()} />
-          <button type="button" onClick={(e) => { e.stopPropagation(); next(); }} className="absolute right-4 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20" aria-label="Next"><ArrowRight className="size-6" /></button>
+          <button type="button" onClick={(e) => { e.stopPropagation(); next(); }} className="absolute right-4 top-1/2 grid size-12 -translate-y-1/2 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20" aria-label={labels.next}><ArrowRight className="size-6" /></button>
         </div>
       ) : null}
     </div>
@@ -324,7 +384,7 @@ export function PinterestLanding({ lang }: { lang: Lang }) {
         </h1>
         <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">{c.lead}</p>
 
-        <HeroSlider />
+        <HeroSlider lang={lang} />
 
         <a href="#request" className="mt-6 flex h-12 items-center justify-center rounded-full bg-copper font-semibold text-cream">
           {c.cta}

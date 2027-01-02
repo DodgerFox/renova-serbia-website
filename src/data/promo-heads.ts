@@ -1,0 +1,137 @@
+// Server-only metadata for the Pinterest and referral landing pages.
+// Loaded through src/lib/promo-data.ts so other pages do not download it.
+const origin = "https://renovaserbia.team";
+
+export const promoHeads = {
+  "pinterest-ru": {
+    meta: [
+      { title: "Ремонт квартиры как в Pinterest — Белград и Нови-Сад | NOVA" },
+      { name: "description", content: "Соберём референсы с Pinterest, переведём в реальные материалы и сделаем квартиру как на картинке. Под ключ, Белград и Нови-Сад. Замер бесплатно, оплата 50/50." },
+      { name: "keywords", content: "ремонт как в Pinterest, ремонт квартиры Белград, интерьер под ключ, ремонт Нови-Сад, референсы Pinterest, NOVA" },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
+      { property: "og:title", content: "Ремонт как в Pinterest — NOVA" },
+      { property: "og:description", content: "Соберём референсы и сделаем квартиру как на картинке. Белград и Нови-Сад." },
+      { property: "og:url", content: `${origin}/pinterest` },
+      { property: "og:image", content: `${origin}/og-nova.jpg` },
+      { property: "og:locale", content: "ru_RU" },
+      { property: "og:site_name", content: "NOVA" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [
+      { rel: "canonical", href: `${origin}/pinterest` },
+      { rel: "alternate", hrefLang: "ru", href: `${origin}/pinterest` },
+      { rel: "alternate", hrefLang: "en", href: `${origin}/en/pinterest` },
+      { rel: "alternate", hrefLang: "sr", href: `${origin}/sr/pinterest` },
+      { rel: "alternate", hrefLang: "x-default", href: `${origin}/pinterest` },
+    ],
+  },
+  "pinterest-en": {
+    meta: [
+      { title: "Apartment renovation like on Pinterest, Belgrade | NOVA" },
+      { name: "description", content: "We collect Pinterest references, turn them into real materials, and make the apartment look like the picture. Turnkey in Belgrade and Novi Sad." },
+      { name: "keywords", content: "Pinterest renovation, apartment renovation Belgrade, turnkey interior, Novi Sad renovation, Pinterest references, NOVA" },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
+      { property: "og:title", content: "Renovation like on Pinterest — NOVA" },
+      { property: "og:description", content: "We collect references and make the apartment look like the picture. Belgrade and Novi Sad." },
+      { property: "og:url", content: `${origin}/en/pinterest` },
+      { property: "og:image", content: `${origin}/og-nova.jpg` },
+      { property: "og:locale", content: "en_GB" },
+      { property: "og:site_name", content: "NOVA" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [
+      { rel: "canonical", href: `${origin}/en/pinterest` },
+      { rel: "alternate", hrefLang: "ru", href: `${origin}/pinterest` },
+      { rel: "alternate", hrefLang: "en", href: `${origin}/en/pinterest` },
+      { rel: "alternate", hrefLang: "sr", href: `${origin}/sr/pinterest` },
+      { rel: "alternate", hrefLang: "x-default", href: `${origin}/pinterest` },
+    ],
+  },
+  "pinterest-sr": {
+    meta: [
+      { title: "Renoviranje stana kao na Pinterestu — Beograd i Novi Sad | NOVA" },
+      { name: "description", content: "Skupljamo reference sa Pinteresta, pretvaramo ih u stvarne materijale i pravimo stan kao na slici. Ključ u ruke, Beograd i Novi Sad." },
+      { name: "keywords", content: "renoviranje kao na Pinterestu, renoviranje stana Beograd, enterijer ključ u ruke, Novi Sad, reference Pinterest, NOVA" },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
+      { property: "og:title", content: "Renoviranje kao na Pinterestu — NOVA" },
+      { property: "og:description", content: "Skupljamo reference i pravimo stan kao na slici. Beograd i Novi Sad." },
+      { property: "og:url", content: `${origin}/sr/pinterest` },
+      { property: "og:image", content: `${origin}/og-nova.jpg` },
+      { property: "og:locale", content: "sr_RS" },
+      { property: "og:site_name", content: "NOVA" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [
+      { rel: "canonical", href: `${origin}/sr/pinterest` },
+      { rel: "alternate", hrefLang: "ru", href: `${origin}/pinterest` },
+      { rel: "alternate", hrefLang: "en", href: `${origin}/en/pinterest` },
+      { rel: "alternate", hrefLang: "sr", href: `${origin}/sr/pinterest` },
+      { rel: "alternate", hrefLang: "x-default", href: `${origin}/pinterest` },
+    ],
+  },
+  "referral-ru": {
+    meta: [
+      { title: "Реферальная программа — 5% за клиента | NOVA" },
+      { name: "description", content: "Приведи клиента на ремонт и получи 5% от стоимости работ после оплаты. Белград и Нови-Сад. Пример: с ремонта на 4 000 € выплата 200 €." },
+      { property: "og:title", content: "Реферальная программа — 5% за клиента | NOVA" },
+      { property: "og:description", content: "Приведи клиента на ремонт и получи 5% от стоимости работ после оплаты. Белград и Нови-Сад. Пример: с ремонта на 4 000 € выплата 200 €." },
+      { property: "og:url", content: `${origin}/referral` },
+      { property: "og:image", content: `${origin}/og-nova.jpg` },
+      { property: "og:locale", content: "ru_RU" },
+      { property: "og:site_name", content: "NOVA" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [
+      { rel: "canonical", href: "https://renovaserbia.team/referral" },
+      { rel: "alternate", hrefLang: "ru", href: "https://renovaserbia.team/referral" },
+      { rel: "alternate", hrefLang: "en", href: "https://renovaserbia.team/en/referral" },
+      { rel: "alternate", hrefLang: "sr", href: "https://renovaserbia.team/sr/referral" },
+      { rel: "alternate", hrefLang: "x-default", href: "https://renovaserbia.team/referral" },
+    ],
+    scripts: [{ type: "application/ld+json", children: "{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"name\": \"Реферальная программа — 5% за клиента | NOVA\", \"description\": \"Приведи клиента на ремонт и получи 5% от стоимости работ после оплаты. Белград и Нови-Сад. Пример: с ремонта на 4 000 € выплата 200 €.\", \"url\": \"https://renovaserbia.team/referral\", \"inLanguage\": \"ru\", \"isPartOf\": {\"@type\": \"WebSite\", \"name\": \"NOVA\", \"url\": \"https://renovaserbia.team/\"}}" }],
+  },
+  "referral-en": {
+    meta: [
+      { title: "Referral program — 5% for a client | NOVA" },
+      { name: "description", content: "Refer a renovation client and get 5% of the job cost after they pay. Belgrade and Novi Sad. Example: a €4,000 job pays you €200." },
+      { property: "og:title", content: "Referral program — 5% for a client | NOVA" },
+      { property: "og:description", content: "Refer a renovation client and get 5% of the job cost after they pay. Belgrade and Novi Sad. Example: a €4,000 job pays you €200." },
+      { property: "og:url", content: `${origin}/en/referral` },
+      { property: "og:image", content: `${origin}/og-nova.jpg` },
+      { property: "og:locale", content: "en_GB" },
+      { property: "og:site_name", content: "NOVA" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [
+      { rel: "canonical", href: "https://renovaserbia.team/en/referral" },
+      { rel: "alternate", hrefLang: "ru", href: "https://renovaserbia.team/referral" },
+      { rel: "alternate", hrefLang: "en", href: "https://renovaserbia.team/en/referral" },
+      { rel: "alternate", hrefLang: "sr", href: "https://renovaserbia.team/sr/referral" },
+      { rel: "alternate", hrefLang: "x-default", href: "https://renovaserbia.team/referral" },
+    ],
+    scripts: [{ type: "application/ld+json", children: "{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"name\": \"Referral program — 5% for a client | NOVA\", \"description\": \"Refer a renovation client and get 5% of the job cost after they pay. Belgrade and Novi Sad. Example: a €4,000 job pays you €200.\", \"url\": \"https://renovaserbia.team/en/referral\", \"inLanguage\": \"en\", \"isPartOf\": {\"@type\": \"WebSite\", \"name\": \"NOVA\", \"url\": \"https://renovaserbia.team/\"}}" }],
+  },
+  "referral-sr": {
+    meta: [
+      { title: "Referalni program — 5% za klijenta | NOVA" },
+      { name: "description", content: "Dovedite klijenta na renoviranje i dobijte 5% od cene radova nakon plaćanja. Beograd i Novi Sad. Primer: renoviranje od 4.000 € donosi 200 €." },
+      { property: "og:title", content: "Referalni program — 5% za klijenta | NOVA" },
+      { property: "og:description", content: "Dovedite klijenta na renoviranje i dobijte 5% od cene radova nakon plaćanja. Beograd i Novi Sad. Primer: renoviranje od 4.000 € donosi 200 €." },
+      { property: "og:url", content: `${origin}/sr/referral` },
+      { property: "og:image", content: `${origin}/og-nova.jpg` },
+      { property: "og:locale", content: "sr_RS" },
+      { property: "og:site_name", content: "NOVA" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [
+      { rel: "canonical", href: "https://renovaserbia.team/sr/referral" },
+      { rel: "alternate", hrefLang: "ru", href: "https://renovaserbia.team/referral" },
+      { rel: "alternate", hrefLang: "en", href: "https://renovaserbia.team/en/referral" },
+      { rel: "alternate", hrefLang: "sr", href: "https://renovaserbia.team/sr/referral" },
+      { rel: "alternate", hrefLang: "x-default", href: "https://renovaserbia.team/referral" },
+    ],
+    scripts: [{ type: "application/ld+json", children: "{\"@context\": \"https://schema.org\", \"@type\": \"WebPage\", \"name\": \"Referalni program — 5% za klijenta | NOVA\", \"description\": \"Dovedite klijenta na renoviranje i dobijte 5% od cene radova nakon plaćanja. Beograd i Novi Sad. Primer: renoviranje od 4.000 € donosi 200 €.\", \"url\": \"https://renovaserbia.team/sr/referral\", \"inLanguage\": \"sr\", \"isPartOf\": {\"@type\": \"WebSite\", \"name\": \"NOVA\", \"url\": \"https://renovaserbia.team/\"}}" }],
+  },
+};
+
+export type PromoHeadKey = keyof typeof promoHeads;

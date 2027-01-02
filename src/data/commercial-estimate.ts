@@ -1,5 +1,5 @@
 import type { Lang } from "@/data/site";
-import { services } from "@/data/service-rates";
+import { serviceRate } from "@/data/service-rate-values";
 import type { LandingId } from "@/data/commercial-paths";
 
 /**
@@ -16,7 +16,7 @@ import type { LandingId } from "@/data/commercial-paths";
  * No commercial-specific timelines were found, so none are shown.
  */
 const rate = (id: string) => {
-  const item = services.find((s) => s.n === id)!;
+  const item = serviceRate(id);
   return { low: item.low, high: item.high };
 };
 
